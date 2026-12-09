@@ -30,6 +30,9 @@ class Reel {
     this.goals = const [],
     this.language = ReelLanguage.vi,
     this.flags = const [],
+    this.author = '',
+    this.topic = ReelTopic.none,
+    this.energy = ReelEnergy.unknown,
   });
 
   final String id;
@@ -57,6 +60,11 @@ class Reel {
   final ReelLanguage language;
   final List<ReelFlag> flags;
 
+  /// Spec 025: the creator's handle (empty when unknown), so one creator does not fill a dose.
+  final String author;
+  final ReelTopic topic;
+  final ReelEnergy energy;
+
   /// Các trường khác trong JSON (source, creditUrl) không dùng nên được bỏ qua.
   factory Reel.fromMap(Map<String, dynamic> map) => Reel(
     id: map['id'] as String,
@@ -75,5 +83,8 @@ class Reel {
     goals: namesToList(StudyGoal.values, map['goal']),
     language: ReelLanguage.fromName(map['language'] as String?),
     flags: namesToList(ReelFlag.values, map['flags']),
+    author: map['author'] as String? ?? '',
+    topic: ReelTopic.fromName(map['topic'] as String?),
+    energy: ReelEnergy.fromName(map['energy'] as String?),
   );
 }

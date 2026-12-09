@@ -137,3 +137,37 @@ enum ReelFlag {
   const ReelFlag(this.label);
   final String label;
 }
+
+/// Spec 025: what a clip is about, asked in quiz q12 ("Bạn thích xem clip về chủ đề gì?").
+/// [none] never matches.
+enum ReelTopic {
+  study('Học tập, thi cử'),
+  neverGiveUp('Không bỏ cuộc'),
+  discipline('Kỷ luật'),
+  money('Tiền và sự nghiệp'),
+  sport('Thể thao'),
+  talk('Bài nói truyền cảm hứng'),
+  stoic('Triết lý sống'),
+  anime('Anime, phim'),
+  gentle('Nhẹ nhàng, chữa lành'),
+  family('Gia đình'),
+  none('Chưa rõ');
+
+  const ReelTopic(this.label);
+  final String label;
+
+  static ReelTopic fromName(String? name) => _byName(values, name, none);
+}
+
+/// Spec 025: how much energy a clip has. Used to avoid loud clips for users who want calm ones.
+enum ReelEnergy {
+  calm('Nhẹ nhàng'),
+  warm('Ấm áp'),
+  intense('Hừng hực'),
+  unknown('Chưa rõ');
+
+  const ReelEnergy(this.label);
+  final String label;
+
+  static ReelEnergy fromName(String? name) => _byName(values, name, unknown);
+}

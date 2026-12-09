@@ -34,6 +34,25 @@ class ReelRecommender {
   static const int freshPoints = 1;
   static const int lastWatchedPenalty = 3;
 
+  /// Spec 025: a clip on a topic chosen in q12, or with the energy chosen in q13.
+  static const int topicPoints = 2;
+  static const int energyPoints = 2;
+
+  /// Spec 025: a loud clip for someone who asked for calm ones (or the reverse).
+  static const int energyMismatchPenalty = 2;
+
+  /// Spec 025 shuffle: a clip among the last [repeatViews] watched, or watched within
+  /// [repeatWindow], is not shown again while other clips are left.
+  static const int repeatViews = 40;
+  static const Duration repeatWindow = Duration(hours: 72);
+
+  /// Spec 025 shuffle: the draw is among the best [drawPool] clips, each weighted by
+  /// exp(score / [drawTemperature]); a clip by the same creator or on the same topic as one
+  /// already in the dose has its weight multiplied by [sameSourceFactor].
+  static const int drawPool = 24;
+  static const double drawTemperature = 2;
+  static const double sameSourceFactor = 0.25;
+
   /// At most this many reason or theme matches count.
   static const int maxMatches = 2;
 
@@ -43,10 +62,24 @@ class ReelRecommender {
   /// Themes that bring a user back after a distraction (§5.3 context bonus).
   static const Set<ReelTheme> distractedThemes = {ReelTheme.digitalDetox, ReelTheme.startSmall};
 
-  /// §5.2: a reel with a flag or language the user never wants to see is never shown.
-  static bool isAvoided(Reel reel, ReelPreferences preferences) =>
+  /// §5.2: a reel with a flag or language the user never wants to see is never shown, nor one
+  /// the user marked "Không hợp" (spec 025).
+  static bool isAvoided(
+    Reel reel,
+    ReelPreferences preferences, {
+    Set<String> hiddenIds = const {},
+  }) =>
+      hiddenIds.contains(reel.id) ||
       reel.flags.any(preferences.avoidFlags.contains) ||
       preferences.avoidLanguages.contains(reel.language);
+
+  /// Spec 025: + for the energy the user asked for, − for the opposite end (calm ↔ intense).
+  static int energyScore(ReelEnergy reel, ReelEnergy wanted) {
+    if (reel == ReelEnergy.unknown || wanted == ReelEnergy.unknown) return 0;
+    if (reel == wanted) return energyPoints;
+    final opposite = {reel, wanted}.containsAll({ReelEnergy.calm, ReelEnergy.intense});
+    return opposite ? -energyMismatchPenalty : 0;
+  }
 
   /// §5.3. Every part is a whole number so the result can be explained ("vì bạn chọn …").
   static int score(
@@ -68,6 +101,8 @@ class ReelRecommender {
     if (context == ReelContext.distracted && reel.themes.any(distractedThemes.contains)) {
       points += contextThemePoints;
     }
+    if (preferences.topics.contains(reel.topic)) points += topicPoints;
+    points += energyScore(reel.energy, preferences.energy);
     if (!recentlyWatchedIds.contains(reel.id)) points += freshPoints;
     if (reel.id == lastWatchedId) points -= lastWatchedPenalty;
     return points;
@@ -81,12 +116,18 @@ class ReelRecommender {
   /// Spec 015: reels the user avoids are dropped first (pinned ones too), and the next slots
   /// prefer a format not shown yet (§5.4).
   /// Returns at most [limit] reels, by default [limitFor] the context.
+  ///
+  /// Spec 025: with a [random], the dose is shuffled instead of always the top scores: clips seen
+  /// lately are left out ([repeatViews], [repeatWindow]), a pinned clip leads at most once per
+  /// [recentWindow], and each slot is drawn from the best clips weighted by score, so better fits
+  /// come more often but every opening brings new clips.
   List<Reel> recommend(
     UserProfile? profile,
     String context,
     List<Event> history, {
     DateTime? now,
     int? limit,
+    Random? random,
   }) {
     final currentTime = now ?? DateTime.now();
     final watched = history
@@ -104,7 +145,28 @@ class ReelRecommender {
 
     final motivationTypes = profile?.motivationTypes ?? const <MotivationType>[];
     final preferences = profile?.preferences ?? ReelPreferences.none;
-    final allowed = reels.where((reel) => !isAvoided(reel, preferences)).toList();
+    final hiddenIds = {...?profile?.hiddenReelIds};
+    final allowed = reels
+        .where((reel) => !isAvoided(reel, preferences, hiddenIds: hiddenIds))
+        .toList();
+    if (random != null) {
+      return _shuffled(
+        allowed,
+        context: context,
+        watched: watched,
+        now: currentTime,
+        count: limit ?? limitFor(context),
+        random: random,
+        scoreOf: (reel) => score(
+          reel,
+          motivationTypes: motivationTypes,
+          recentlyWatchedIds: recentlyWatchedIds,
+          lastWatchedId: lastWatchedId,
+          preferences: preferences,
+          context: context,
+        ),
+      );
+    }
     final pinned = allowed.where((reel) => reel.pinFirst.contains(context)).toList();
     final candidates = allowed
         .where((reel) => reel.context.contains(context) && !pinned.contains(reel))
@@ -144,6 +206,74 @@ class ReelRecommender {
       ranked.remove(next);
     }
     return playlist;
+  }
+
+  List<Reel> _shuffled(
+    List<Reel> allowed, {
+    required String context,
+    required List<Event> watched,
+    required DateTime now,
+    required int count,
+    required Random random,
+    required int Function(Reel reel) scoreOf,
+  }) {
+    // Newest first.
+    final views = [...watched]..sort((a, b) => b.time.compareTo(a.time));
+    final lastSeen = <String, DateTime>{};
+    for (final event in views) {
+      lastSeen.putIfAbsent(_reelIdOf(event), () => event.time);
+    }
+    final blocked = {
+      for (final event in views.take(repeatViews)) _reelIdOf(event),
+      for (final event in views)
+        if (now.difference(event.time) < repeatWindow) _reelIdOf(event),
+    };
+
+    final playlist = <Reel>[];
+    for (final reel in allowed) {
+      if (playlist.length >= count) break;
+      final seen = lastSeen[reel.id];
+      final seenLately = seen != null && now.difference(seen) < recentWindow;
+      if (reel.pinFirst.contains(context) && !seenLately) playlist.add(reel);
+    }
+
+    final candidates = allowed
+        .where((reel) => reel.context.contains(context) && !playlist.contains(reel))
+        .toList();
+    var pool = candidates.where((reel) => !blocked.contains(reel.id)).toList();
+    if (pool.length < count - playlist.length) {
+      // Everything was seen lately: take back the clips seen longest ago.
+      final byOldest = candidates.where((reel) => !pool.contains(reel)).toList()
+        ..sort((a, b) => lastSeen[a.id]!.compareTo(lastSeen[b.id]!));
+      pool = [...pool, ...byOldest.take(count - playlist.length - pool.length)];
+    }
+
+    final points = {for (final reel in pool) reel.id: scoreOf(reel)};
+    pool.sort((a, b) => points[b.id]!.compareTo(points[a.id]!));
+    final draw = pool.take(drawPool).toList();
+    while (playlist.length < count && draw.isNotEmpty) {
+      final weights = [for (final reel in draw) _weight(reel, points[reel.id]!, playlist)];
+      final total = weights.fold<double>(0, (sum, weight) => sum + weight);
+      var ticket = random.nextDouble() * total;
+      var index = 0;
+      while (index < draw.length - 1 && ticket >= weights[index]) {
+        ticket -= weights[index];
+        index++;
+      }
+      playlist.add(draw.removeAt(index));
+    }
+    return playlist;
+  }
+
+  static double _weight(Reel reel, int points, List<Reel> playlist) {
+    var weight = exp(points / drawTemperature);
+    final sameSource = playlist.any(
+      (other) =>
+          (reel.author.isNotEmpty && other.author == reel.author) ||
+          (reel.topic != ReelTopic.none && other.topic == reel.topic),
+    );
+    if (sameSource) weight *= sameSourceFactor;
+    return weight;
   }
 
   String _reelIdOf(Event event) => event.meta[ReelWatchMeta.reelId] as String;

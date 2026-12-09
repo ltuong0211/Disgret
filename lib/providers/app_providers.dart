@@ -1,6 +1,8 @@
 // 5.1, 6.2 Riverpod – nơi màn hình lấy dữ liệu dùng chung.
 // Mỗi loại dữ liệu có một Notifier giữ danh sách hiện tại. Mọi thao tác thêm, sửa, xoá
 // đều đi qua Notifier: ghi xuống Hive rồi gán lại state, nên màn hình tự cập nhật ngay.
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/achievements.dart';
@@ -82,6 +84,16 @@ class ProfileNotifier extends Notifier<UserProfile?> {
     return _save(current.copyWith(motivationTypes: preferences.motivationTypes, quizAnswers: next));
   }
 
+  /// 1.3 "Không hợp" on a clip (spec 025): the clip is never recommended again.
+  Future<void> hideReel(String reelId) {
+    final current = _currentOrDefault;
+    if (current.hiddenReelIds.contains(reelId)) return Future.value();
+    return _save(current.copyWith(hiddenReelIds: [...current.hiddenReelIds, reelId]));
+  }
+
+  /// "Hiện lại các clip đã ẩn" in Cài đặt.
+  Future<void> unhideAllReels() => _save(_currentOrDefault.copyWith(hiddenReelIds: const []));
+
   /// Bật hoặc tắt chế độ demo trong Cài đặt.
   Future<void> setDemoMode(bool enabled) => _save(_currentOrDefault.copyWith(demoMode: enabled));
 
@@ -107,6 +119,10 @@ final profileProvider = NotifierProvider<ProfileNotifier, UserProfile?>(ProfileN
 final reelsProvider = FutureProvider<List<Reel>>(
   (ref) => ref.watch(reelRepositoryProvider).loadAll(),
 );
+
+/// 1.3 Randomness for the shuffled dose (spec 025). Tests replace it with a seeded one, or with
+/// null for the fixed best-score order.
+final reelRandomProvider = Provider<Random?>((ref) => Random());
 
 // ---------- 4.1 Đặt mục tiêu ----------
 

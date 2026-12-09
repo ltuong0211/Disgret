@@ -245,6 +245,16 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
    nhập** → cùng tài khoản: thói quen và chuỗi ngày hiện lại. **Đăng xuất** xoá dữ liệu của tài
    khoản khỏi máy; tên gọi, danh sách app cần nhắc và lịch sử Reset break không bao giờ rời máy.
 
+## Kho clip động lực (spec 025)
+
+- 182 clip trong `assets/reels/`, nhãn sinh từ `docs/reels/clips_tagged.json` bằng
+  `python3 tool/build_reels_json.py` (không sửa `reels.json` bằng tay).
+- 7 clip tạm hoãn vì không phát được trên mọi máy: k156 (chỉ có tiếng), k033, k034, k048, k186
+  (VP9), k185, k188 (AV1). File nằm ở `media/parked-reels/`, không đóng gói vào app. Chuyển sang
+  H.264 rồi đưa lại vào `assets/reels/` và bỏ khỏi `PARKED` trong script.
+- Mỗi lần mở bước động lực là một lượt bốc mới: bỏ 40 clip vừa xem và clip xem trong 72 giờ qua,
+  bốc ngẫu nhiên có trọng số theo điểm, tránh trùng tác giả hay chủ đề trong cùng một liều.
+
 ## Mã sơ đồ phân rã → file code
 
 Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
@@ -254,7 +264,7 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 |---|---|---|
 | 1.1 | Hồ sơ động lực (quiz) | `lib/data/motivation_quiz.dart`, `lib/screens/quiz_screen.dart`, `lib/widgets/quiz_question_view.dart`, `lib/data/models/user_profile.dart` |
 | 1.2 | Kho nội dung reel | `assets/reels/reels.json`, `lib/data/models/reel.dart`, `lib/data/repositories/reel_repository.dart` |
-| 1.3 | Đề xuất reel theo luật, ghim reel | `lib/services/reel_recommender.dart` |
+| 1.3 | Đề xuất reel theo luật, xáo trộn chống lặp, ghim reel, "Không hợp" (spec 025) | `lib/services/reel_recommender.dart`, `tool/build_reels_json.py`, `docs/reels/clips_tagged.json` |
 | 1.4 | Bước động lực (route `/motivation`): liều reel có điểm dừng, thẻ kết thúc, ghi lượt xem và lượt bỏ qua | `lib/screens/motivation_screen.dart`, `lib/services/motivation_dose.dart`, `lib/widgets/reel_end_card.dart`, `lib/services/reel_watch_tracker.dart` |
 | 2.1 | Danh sách app cần nhắc | `lib/screens/blocked_apps_screen.dart`, `lib/data/repositories/blocked_apps_repository.dart`, `kotlin/InstalledApps.kt` |
 | 2.2 | Phát hiện mở app bị chặn | `kotlin/FocusGuardService.kt` |

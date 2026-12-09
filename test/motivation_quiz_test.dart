@@ -11,9 +11,19 @@ void main() {
   const freedom = MotivationType.freedom;
 
   group('Nội dung quiz', () {
-    test('11 questions: 7 in the core part, 4 in the extra part (spec 015)', () {
-      expect(quizQuestions, hasLength(11));
-      expect(coreQuestions.map((q) => q.id), ['q1', 'q2', 'q5', 'q7', 'q9', 'q10', 'q11']);
+    test('13 questions: 9 in the core part, 4 in the extra part (specs 015, 025)', () {
+      expect(quizQuestions, hasLength(13));
+      expect(coreQuestions.map((q) => q.id), [
+        'q1',
+        'q2',
+        'q12',
+        'q5',
+        'q13',
+        'q7',
+        'q9',
+        'q10',
+        'q11',
+      ]);
       expect(extraQuestions.map((q) => q.id), ['q3', 'q4', 'q6', 'q8']);
       expect(coreQuestions.every((q) => q.part == QuizPart.core), isTrue);
       expect(extraQuestions.every((q) => q.part == QuizPart.extra), isTrue);
@@ -62,6 +72,8 @@ void main() {
               answer.themes.length +
               answer.flags.length +
               answer.languages.length +
+              answer.topics.length +
+              answer.energies.length +
               (answer.tone == null ? 0 : 1) +
               (answer.goal == null ? 0 : 1);
           expect(labels, greaterThan(0), reason: answer.id);
@@ -75,7 +87,8 @@ void main() {
       expect(limits['q6'], 2);
       expect(limits['q9'], 2);
       expect(limits['q11'], questionById('q11')!.answers.length);
-      for (final id in ['q1', 'q2', 'q3', 'q4', 'q7', 'q8', 'q10']) {
+      expect(limits['q12'], 3);
+      for (final id in ['q1', 'q2', 'q3', 'q4', 'q7', 'q8', 'q10', 'q13']) {
         expect(limits[id], 1, reason: id);
       }
     });

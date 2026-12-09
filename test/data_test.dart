@@ -195,9 +195,12 @@ void main() {
       expect(reel.context, [ReelContext.start, ReelContext.distracted]);
     });
 
-    test('reels.json thật: đủ 6 reel, tag và context hợp lệ, file video tồn tại', () {
-      expect(testReels, hasLength(6));
-      for (final reel in testReels) {
+    test('reels.json thật: 182 clip (7 clip lỗi bị hoãn), tag và context hợp lệ, file tồn tại', () {
+      expect(catalogReels, hasLength(182));
+      expect(catalogReels.map((reel) => reel.id).toSet(), hasLength(182));
+      const parked = ['k033', 'k034', 'k048', 'k156', 'k185', 'k186', 'k188'];
+      expect(catalogReels.where((reel) => parked.contains(reel.id)), isEmpty);
+      for (final reel in catalogReels) {
         expect(File(reel.assetPath).existsSync(), isTrue, reason: reel.assetPath);
         expect(reel.tags, isNotEmpty, reason: reel.id);
         expect(reel.context, isNotEmpty, reason: reel.id);
@@ -214,7 +217,7 @@ void main() {
     ) async {
       // Đọc asset là thao tác thật nên phải chạy ngoài đồng hồ giả của widget test.
       final reels = await tester.runAsync(() => ReelRepository().loadAll());
-      expect(reels, hasLength(6));
+      expect(reels, hasLength(182));
 
       // File video cũng phải nằm trong bundle: thiếu khai báo thì màn Reels không phát được.
       final video = await tester.runAsync(() => rootBundle.load(reels!.first.assetPath));

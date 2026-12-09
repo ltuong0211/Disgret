@@ -201,6 +201,8 @@ class _QuizQuestionViewState extends State<QuizQuestionView> {
       'q9' => AppIcons.quizBlocker,
       'q10' => AppIcons.quizGoal,
       'q11' => AppIcons.quizAvoid,
+      'q12' => AppIcons.quizTopic,
+      'q13' => AppIcons.quizEnergy,
       _ => AppIcons.quizUnsure,
     };
   }

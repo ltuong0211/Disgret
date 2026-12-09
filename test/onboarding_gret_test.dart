@@ -124,7 +124,7 @@ void main() {
       );
       await tapAndSettle(tester, find.text('60 giây'));
       await tapAndSettle(tester, find.text(AppStrings.continueLabel));
-      expect(find.text('Câu 1/7'), findsOneWidget);
+      expect(find.text('Câu 1/9'), findsOneWidget);
 
       await tapAndSettle(tester, find.text(AppStrings.back));
       expect(tester.getSemantics(find.text('60 giây')), isSemantics(isSelected: true));
@@ -154,7 +154,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('Câu 1/7'), findsOneWidget);
+      expect(find.text('Câu 1/9'), findsOneWidget);
       expect(find.byKey(const ValueKey('quiz-step-dots')), findsOneWidget);
       expect(_gretMood(tester), MascotMood.neutral);
     });
@@ -167,7 +167,7 @@ void main() {
       await tester.tap(find.text('Có công việc mình thật sự muốn làm'));
       await tester.pump();
       expect(
-        find.text('Câu 1/7'),
+        find.text('Câu 1/9'),
         findsOneWidget,
         reason: 'Still on the question during the reaction',
       );
@@ -177,7 +177,7 @@ void main() {
       await tester.tap(find.text('Làm người thân tự hào và yên tâm'));
       await tester.pump(AppMotion.reaction);
       await tester.pump();
-      expect(find.text('Câu 2/7'), findsOneWidget);
+      expect(find.text('Câu 2/9'), findsOneWidget);
       expect(_gretMood(tester), MascotMood.neutral);
 
       // Back shows the first answer, not the second tap.

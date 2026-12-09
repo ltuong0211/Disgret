@@ -18,6 +18,8 @@ class ReelPreferences {
     this.goal,
     this.avoidFlags = const {},
     this.avoidLanguages = const {},
+    this.topics = const {},
+    this.energy = ReelEnergy.unknown,
   });
 
   /// No answers at all: every dimension is "no preference".
@@ -36,6 +38,11 @@ class ReelPreferences {
   final StudyGoal? goal;
   final Set<ReelFlag> avoidFlags;
   final Set<ReelLanguage> avoidLanguages;
+
+  /// Spec 025: topics chosen in q12, and the clip energy chosen in q13 ([ReelEnergy.unknown]
+  /// means "Tuỳ tâm trạng").
+  final Set<ReelTopic> topics;
+  final ReelEnergy energy;
 
   /// Formats with points, highest first (ties: first seen).
   List<VideoFormat> get formats {
@@ -91,6 +98,7 @@ class ReelPreferences {
 
     final toneAnswer = [...chosen('q7'), ...chosen('q8')].where((a) => a.tone != null);
     final goalAnswer = chosen('q10').where((a) => a.goal != null);
+    final energyAnswer = [for (final answer in chosen('q13')) ...answer.energies];
 
     return ReelPreferences(
       motivationTypes: topMotivationTypes(reasons),
@@ -101,6 +109,8 @@ class ReelPreferences {
       goal: goalAnswer.isEmpty ? null : goalAnswer.first.goal,
       avoidFlags: {for (final answer in chosen('q11')) ...answer.flags},
       avoidLanguages: {for (final answer in chosen('q11')) ...answer.languages},
+      topics: {for (final answer in chosen('q12')) ...answer.topics},
+      energy: energyAnswer.isEmpty ? ReelEnergy.unknown : energyAnswer.first,
     );
   }
 

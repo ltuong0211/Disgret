@@ -39,9 +39,13 @@ Future<void> openMemoryBoxes() async {
 }
 
 /// Dữ liệu thật trong reels.json, đọc trực tiếp từ file nên dùng được trong widget test.
-final List<Reel> testReels = ReelRepository.parse(
+final List<Reel> catalogReels = ReelRepository.parse(
   File(ReelRepository.assetPath).readAsStringSync(),
 );
+
+/// The six hand-labelled reels r1–r6 of the real catalogue: most tests use these, so their
+/// expectations do not change each time clips are added (spec 025).
+final List<Reel> testReels = catalogReels.where((reel) => reel.id.startsWith('r')).toList();
 
 /// [clock] là đồng hồ giả: dùng khi test cần thời gian trôi qua, vì trong widget test
 /// DateTime.now() không chạy theo tester.pump().
@@ -76,6 +80,8 @@ Future<void> pumpApp(
     ProviderScope(
       overrides: [
         reelsProvider.overrideWith((ref) => reels ?? testReels),
+        // Spec 025 shuffles the dose; tests use the fixed best-score order unless they ask.
+        reelRandomProvider.overrideWithValue(null),
         // Plugin giữ màn hình sáng không chạy trong môi trường test.
         screenAwakeProvider.overrideWithValue(
           (enabled) async => onScreenAwakeChanged?.call(enabled),
@@ -196,24 +202,26 @@ Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
 Future<void> skipQuizQuestion(WidgetTester tester) =>
     tapAndSettle(tester, find.byKey(const ValueKey('quiz-unsure')));
 
-/// Answers the 7 core questions of onboarding: reasons career then prove yourself, the
-/// "journey" format (multi choice + Tiếp), a calm tone, and skips the last three.
+/// Answers the 9 core questions of onboarding: reasons career then prove yourself, no topic,
+/// the "journey" format (multi choice + Tiếp), no energy, a calm tone, and skips the last three.
 Future<void> answerCoreQuiz(WidgetTester tester) async {
   await tapAndSettle(tester, find.text('Có công việc mình thật sự muốn làm'));
   await tapAndSettle(tester, find.text('Trở thành người mà trước đây ít ai tin'));
+  await skipQuizQuestion(tester);
   await tapAndSettle(tester, find.text('Hành trình từ con số 0 đến thành công'));
   await tapAndSettle(tester, find.byKey(const ValueKey('quiz-next')));
+  await skipQuizQuestion(tester);
   await tapAndSettle(tester, find.text('Nhẹ nhàng, ấm áp, không áp lực'));
   for (var i = 0; i < 3; i++) {
     await skipQuizQuestion(tester);
   }
 }
 
-/// Answers all 11 questions of "Làm lại quiz động lực": career and prove yourself, the rest skipped.
+/// Answers all 13 questions of "Làm lại quiz động lực": career and prove yourself, the rest skipped.
 Future<void> answerFullQuiz(WidgetTester tester) async {
   await tapAndSettle(tester, find.text('Có công việc mình thật sự muốn làm'));
   await tapAndSettle(tester, find.text('Trở thành người mà trước đây ít ai tin'));
-  for (var i = 0; i < 9; i++) {
+  for (var i = 0; i < 11; i++) {
     await skipQuizQuestion(tester);
   }
 }

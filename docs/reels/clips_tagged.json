@@ -1,0 +1,5773 @@
+{
+ "schemaVersion": 1,
+ "clips": [
+  {
+   "id": "r1",
+   "title": "Bạn đủ thông minh để thay đổi",
+   "author": "—",
+   "vibe": null,
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 23,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Jim Rohn nói, chữ to",
+   "assetPath": "assets/reels/r1.mp4",
+   "creditUrl": "https://www.instagram.com/p/DaVFgHwAuN7/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "r2",
+   "title": "Sợ thì cứ làm trong sợ hãi",
+   "author": "—",
+   "vibe": null,
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "money_tuition"
+   ],
+   "format": "quote",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hình vẽ, \"Do it scared\"",
+   "assetPath": "assets/reels/r2.mp4",
+   "creditUrl": "https://www.instagram.com/p/DX59IZPS3ZE/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "r3",
+   "title": "Làm nhiều hơn người khác",
+   "author": "—",
+   "vibe": null,
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "người nói vào camera \"outwork them\"",
+   "assetPath": "assets/reels/r3.mp4",
+   "creditUrl": "https://www.instagram.com/p/DajnzRORPAY/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "r4",
+   "title": "Theo đuổi ước mơ, đừng chạy theo người",
+   "author": "—",
+   "vibe": null,
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 19,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "xe sang, \"chase dreams not people\"",
+   "assetPath": "assets/reels/r4.mp4",
+   "creditUrl": "https://www.instagram.com/p/DdhF28oRvCs/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "r5",
+   "title": "Dù chỉ 1% cơ hội vẫn chiến",
+   "author": "—",
+   "vibe": null,
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 14,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "công thức toán, \"even 1% chance, fight\"",
+   "assetPath": "assets/reels/r5.mp4",
+   "creditUrl": "https://www.instagram.com/p/DcguPlsteit/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "r6",
+   "title": "Get back to work!",
+   "author": "—",
+   "vibe": null,
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "distracted"
+   ],
+   "flags": [
+    "humor"
+   ],
+   "pinFirst": true,
+   "checked": true,
+   "note": "đùa: nghỉ học rồi lướt Instagram",
+   "assetPath": "assets/reels/r6.mp4",
+   "creditUrl": "https://www.instagram.com/p/DeMZPs_Bueb/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k001",
+   "title": "Bro manifested his future…",
+   "author": "MoneyMapped",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 34,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "YouTuber kể chuyện học flashcard rồi kiếm triệu đô",
+   "assetPath": "assets/reels/k001.mp4",
+   "creditUrl": "https://www.tiktok.com/@lootloopedhq/video/7567865456686615815",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k002",
+   "title": "You got this. #motivation #mindset #onlinebusiness",
+   "author": "Nathan Nazareth",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 83,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "edit chữ động trên cảnh thành phố",
+   "assetPath": "assets/reels/k002.mp4",
+   "creditUrl": "https://www.tiktok.com/@thenathannazareth/video/7702924347333283080",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k003",
+   "title": "Save this for later #mindset #motivation",
+   "author": "Nathan Nazareth",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 68,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "edit tối, đồng hồ, \"to millionaire\"",
+   "assetPath": "assets/reels/k003.mp4",
+   "creditUrl": "https://www.tiktok.com/@thenathannazareth/video/7686222621532294407",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k004",
+   "title": "Phỏng vấn Ray Dalio: bài học từ lần phá sản",
+   "author": "The School of Hard Knocks",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 118,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Ray Dalio trả lời phỏng vấn ngoài phố",
+   "assetPath": "assets/reels/k004.mp4",
+   "creditUrl": "https://www.tiktok.com/@theschoolofhardknocks/video/7708460902139317535",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k005",
+   "title": "#motivation #mindset #money #richlife",
+   "author": "tygxr_",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "1 câu chữ trên 1 cảnh tĩnh",
+   "assetPath": "assets/reels/k005.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DUVJ0AtEkjj/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k006",
+   "title": "Build quietly. Improve daily.",
+   "author": "Davie Fogarty",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 25,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"Win in silence\" ảnh đời thật",
+   "assetPath": "assets/reels/k006.mp4",
+   "creditUrl": "https://www.tiktok.com/@fogartymillionaires/video/7613002597431053586",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k007",
+   "title": "Consistency is key.",
+   "author": "foundersnetwork",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 25,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chuyện người nổi tiếng thất bại rồi thành công",
+   "assetPath": "assets/reels/k007.mp4",
+   "creditUrl": "https://www.tiktok.com/@foundrsnetwork/video/7572702638676987158",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k008",
+   "title": "Money is never made behind the desk.",
+   "author": "domangelofit",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "câu chữ trên cảnh tối",
+   "assetPath": "assets/reels/k008.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DeHTl1iP2Mh/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k009",
+   "title": "The feeling of realization #mindset #potential",
+   "author": "7.sinaan",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "sống sang, \"the hunger\"",
+   "assetPath": "assets/reels/k009.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DdL12CzpM6t/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k010",
+   "title": "It’s all mindset. #sales #hustle",
+   "author": "julianomass",
+   "vibe": "Kiếm tiền / Kinh doanh",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "người mặc vest nói vào camera \"what if it did tho\"",
+   "assetPath": "assets/reels/k010.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DaA9KSeRWxf/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k011",
+   "title": "Sam Sulek gym edit",
+   "author": "TxxT",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 25,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "gym tối, Sam Sulek",
+   "assetPath": "assets/reels/k011.mp4",
+   "creditUrl": "https://www.tiktok.com/@testosteronexxtren/video/7664794059692707094",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k012",
+   "title": "Ego and pain",
+   "author": "arifxfit.____",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "gym tối, \"Grow with ego and pain\"",
+   "assetPath": "assets/reels/k012.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DgEhvllyCRv/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k013",
+   "title": "Don’t give up.",
+   "author": "Aesthetic Appeal",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 19,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "loud"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "gym tối, chữ có từ tục",
+   "assetPath": "assets/reels/k013.mp4",
+   "creditUrl": "https://www.tiktok.com/@aestheticappeal.official/video/7452848863863442710",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k014",
+   "title": "Food for thought… #gymmotivation",
+   "author": "emmyrwhite",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "1 câu về tiềm năng bỏ phí, cảnh gym tĩnh",
+   "assetPath": "assets/reels/k014.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DduYXIGThSt/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k015",
+   "title": "This place about to blow #gymtok #gymedit #pushday",
+   "author": "Eli Ware",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 41,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "gym, nhạc mạnh",
+   "assetPath": "assets/reels/k015.mp4",
+   "creditUrl": "https://www.tiktok.com/@eliiware/video/7701452017209822477",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k016",
+   "title": "One day….",
+   "author": "Joseph",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 8,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "humor"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đùa về phòng gym Việt Nam",
+   "assetPath": "assets/reels/k016.mp4",
+   "creditUrl": "https://www.tiktok.com/@joseph.nisanov/video/7691738182668307745",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k017",
+   "title": "Be grateful for what you have",
+   "author": "qureshi_lift",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "gym, \"don't cry because you have no shoes…\"",
+   "assetPath": "assets/reels/k017.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DgAZ0NvoUTm/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k018",
+   "title": "Real #gymreels #gymmotivation",
+   "author": "jordandalton_",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "humor"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "luật ngầm phòng gym, kéo xô",
+   "assetPath": "assets/reels/k018.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DgAPhrQhjZ6/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k019",
+   "title": "#gymmotivation",
+   "author": "shmollii",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đẩy tạ, chữ ngắn",
+   "assetPath": "assets/reels/k019.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DdE8fhBhuDR/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k020",
+   "title": "Gym motivation video",
+   "author": "you1stlondon",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 17,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cặp đôi tập gym cùng nhau",
+   "assetPath": "assets/reels/k020.mp4",
+   "creditUrl": "https://www.facebook.com/you1stlondon/videos/724214667008082/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k021",
+   "title": "go study #toxicstudymotivation #studytok",
+   "author": "nfrstuff",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cảnh phim, \"go study\"",
+   "assetPath": "assets/reels/k021.mp4",
+   "creditUrl": "https://www.tiktok.com/@nfrstuff/video/7473689908876479786",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k022",
+   "title": "“A small action is better than a big dream” #studymotivation",
+   "author": "Study with Tâm",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 14,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "tay viết bài, chữ từng từ",
+   "assetPath": "assets/reels/k022.mp4",
+   "creditUrl": "https://www.tiktok.com/@stdw.tam/video/7677222258594663698",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k023",
+   "title": "a little motivation for us",
+   "author": "nmgiaang",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 29,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"studying hard so I can shop harder\", học ở quán",
+   "assetPath": "assets/reels/k023.mp4",
+   "creditUrl": "https://www.tiktok.com/@mgchamhocdi/video/7710987079072746773",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k024",
+   "title": "You feel guilty for not studying. And you still don’t study.",
+   "author": "csishikaagrawal",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"thấy tội lỗi vì không học mà vẫn không học\"",
+   "assetPath": "assets/reels/k024.mp4",
+   "creditUrl": "https://www.instagram.com/reel/De8X7M0BRig/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k025",
+   "title": "Call it EGO but I'm gonna make it",
+   "author": "akumi_185",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bàn học, chữ \"EGO\"",
+   "assetPath": "assets/reels/k025.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DU8NCAcEWtp/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k026",
+   "title": "studying even when you don’t want to",
+   "author": "something.scarlett",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cô gái học trong thư viện, \"dùng âm thanh này khi mất động lực\"",
+   "assetPath": "assets/reels/k026.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DdmbUAqu7lW/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k027",
+   "title": "pretty girls study hard",
+   "author": "Seion",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"pretty girls study hard\", bàn phím, bể cá",
+   "assetPath": "assets/reels/k027.mp4",
+   "creditUrl": "https://www.tiktok.com/@sei__on/video/7683822913690258706",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k028",
+   "title": "\"Ước mơ của em khá nhiều...\"",
+   "author": "coral",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 16,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt trên cảnh học sinh thi",
+   "assetPath": "assets/reels/k028.mp4",
+   "creditUrl": "https://www.tiktok.com/@suplopink/video/7685641091462270228",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k029",
+   "title": "gió tầng nào gặp mây tầng đó #studymotivation",
+   "author": "lúc lười, lúc siêng",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 42,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt trên màn thống kê giờ học",
+   "assetPath": "assets/reels/k029.mp4",
+   "creditUrl": "https://www.tiktok.com/@thichhbmww._/video/7708622816102386965",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k030",
+   "title": "#studymotivation #dreamcomestrue",
+   "author": "mydiarylover520",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt \"Mình đã sợ rất nhiều…\", giấy báo trúng tuyển",
+   "assetPath": "assets/reels/k030.mp4",
+   "creditUrl": "https://www.tiktok.com/@mydiarylover520/video/7674513872618867986",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k031",
+   "title": "He is not smarter than you but his system is better",
+   "author": "ratecard_studz",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "story",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hoạt hình que: \"hệ thống tốt hơn, không phải thông minh hơn\"",
+   "assetPath": "assets/reels/k031.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DfxPELVszIr/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k032",
+   "title": "Study with me",
+   "author": "thuyndihoc",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "các cô gái học ở quán, \"don't stop\"",
+   "assetPath": "assets/reels/k032.mp4",
+   "creditUrl": "https://www.instagram.com/reel/Dd3nUWSzXpU/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k033",
+   "title": "Động lực học tập",
+   "author": "ngochuyenlb",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 447,
+   "length": "xl",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": false,
+   "note": "",
+   "assetPath": "assets/reels/k033.mp4",
+   "creditUrl": "https://www.facebook.com/ngochuyenlb/videos/332685854942227/",
+   "codec": "vp09",
+   "iosPlayable": false
+  },
+  {
+   "id": "k034",
+   "title": "Động lực học tập",
+   "author": "ngochuyenlb",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 212,
+   "length": "xl",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": false,
+   "note": "",
+   "assetPath": "assets/reels/k034.mp4",
+   "creditUrl": "https://www.facebook.com/ngochuyenlb/videos/308616967727129/",
+   "codec": "vp09",
+   "iosPlayable": false
+  },
+  {
+   "id": "k035",
+   "title": "#studyvlog #dongluchoctap",
+   "author": "Study vlog",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 23,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt trên góc học",
+   "assetPath": "assets/reels/k035.mp4",
+   "creditUrl": "https://www.tiktok.com/@study_vlog7212/video/7685812398128680200",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k036",
+   "title": "Động lực học tập – Đúng ko??",
+   "author": "Bá chủ phòng thi",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt trên bảng điểm, giấy khen",
+   "assetPath": "assets/reels/k036.mp4",
+   "creditUrl": "https://www.tiktok.com/@b.ch.phng.thi0/video/7703925710968114439",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k037",
+   "title": "The art of not being ready and doing it anyway",
+   "author": "_stdwmeichan_",
+   "vibe": "Học tập",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 24,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"not being ready and doing it anyway\", bàn học",
+   "assetPath": "assets/reels/k037.mp4",
+   "creditUrl": "https://www.tiktok.com/@_stdwmeichan_/video/7707660742480186631",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k038",
+   "title": "why not you? #studytok #discipline",
+   "author": "studylabz",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 16,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"Why not you?\" ảnh người nổi tiếng",
+   "assetPath": "assets/reels/k038.mp4",
+   "creditUrl": "https://www.tiktok.com/@studylabz/video/7573397591879208214",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k039",
+   "title": "Your past doesn’t define your future. Prove it.",
+   "author": "NORTHRN",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 26,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hoạt hình 3D học sinh, talent vs discipline, điểm A+",
+   "assetPath": "assets/reels/k039.mp4",
+   "creditUrl": "https://www.tiktok.com/@getnorthrn/video/7707078334936665376",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k040",
+   "title": "damn. #motivation #discipline #takeaction",
+   "author": "oli",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 24,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "người thật nói vào camera, phụ đề Anh",
+   "assetPath": "assets/reels/k040.mp4",
+   "creditUrl": "https://www.tiktok.com/@oli_networks_/video/7680609229354355981",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k041",
+   "title": "stay motivated and obsession make difference",
+   "author": "Discipline area",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 23,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hình que và chữ: motivation, discipline, obsession",
+   "assetPath": "assets/reels/k041.mp4",
+   "creditUrl": "https://www.tiktok.com/@disciplinearea2/video/7685459285760838934",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k042",
+   "title": "Discipline> #study #productive",
+   "author": "tztzz",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 9,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "học bài ở bàn, \"study until you're excited for the test\"",
+   "assetPath": "assets/reels/k042.mp4",
+   "creditUrl": "https://www.tiktok.com/@tztzjr/video/7446000999753403670",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k043",
+   "title": "Never give up.",
+   "author": "DisciplinePays",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ tô vàng \"You can't fail if you never give up\"",
+   "assetPath": "assets/reels/k043.mp4",
+   "creditUrl": "https://www.tiktok.com/@disciplinepaystt/video/7677990574116588832",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k044",
+   "title": "Obsession bleeds. Discipline walks.",
+   "author": "Next_Dimension",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 18,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hoạt hình 3D cầu thang obsession, discipline",
+   "assetPath": "assets/reels/k044.mp4",
+   "creditUrl": "https://www.tiktok.com/@next_dimension_/video/7710612422582619425",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k045",
+   "title": "discipline builds your future",
+   "author": "_zheks",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "áo hoodie tối, \"discipline protect it\"",
+   "assetPath": "assets/reels/k045.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DeWio04MJ_U/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k046",
+   "title": "It starts with belief",
+   "author": "isaacoppermann",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"you can do it\", chạy bộ, chống đẩy buổi sáng",
+   "assetPath": "assets/reels/k046.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DeTHBMnsZJ1/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k047",
+   "title": "Discipline is the reason some people rise",
+   "author": "zencademy_",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"discipline > motivation\", cảnh tối, mắt đỏ",
+   "assetPath": "assets/reels/k047.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DR-i-EDjDi8/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k048",
+   "title": "Discipline motivation video",
+   "author": "—",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 35,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": false,
+   "note": "",
+   "assetPath": "assets/reels/k048.mp4",
+   "creditUrl": "https://www.facebook.com/100088700420548/videos/2773450582855879/",
+   "codec": "vp09",
+   "iosPlayable": false
+  },
+  {
+   "id": "k049",
+   "title": "Stay true to yourself",
+   "author": "peakvision",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "ghép bài nói người nổi tiếng",
+   "assetPath": "assets/reels/k049.mp4",
+   "creditUrl": "https://www.tiktok.com/@peakvision__/video/7559257898744892705",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k050",
+   "title": "Best Motivational Speech. Life Lesson",
+   "author": "Gs_Malik007",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "loud"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "diễn giả hét, phụ đề Anh",
+   "assetPath": "assets/reels/k050.mp4",
+   "creditUrl": "https://www.tiktok.com/@gs_.malik0007/video/7297251012048424198",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k051",
+   "title": "whats going to stop you? #motivationalspeech",
+   "author": "Ben",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 56,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "ghép thầy Thiếu Lâm và Jocko",
+   "assetPath": "assets/reels/k051.mp4",
+   "creditUrl": "https://www.tiktok.com/@sugar.ben_/video/7631345593356455190",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k052",
+   "title": "Never think you’re better than anyone else",
+   "author": "Reven Concepts",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cụ ông nói về tử tế",
+   "assetPath": "assets/reels/k052.mp4",
+   "creditUrl": "https://www.tiktok.com/@reven_concepts/video/7668053897809874190",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k053",
+   "title": "Losing isn’t an option",
+   "author": "Believe Rise Succeed",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 60,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "ghép bài nói, tông tối",
+   "assetPath": "assets/reels/k053.mp4",
+   "creditUrl": "https://www.tiktok.com/@believe.rise.succeed/video/7702868827431865622",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k054",
+   "title": "Stay focused, keep your eyes on what you doing",
+   "author": "Elevate",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 64,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "loud"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "ghép các đoạn podcast, có từ tục",
+   "assetPath": "assets/reels/k054.mp4",
+   "creditUrl": "https://www.tiktok.com/@elevate799/video/7703652854543781142",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k055",
+   "title": "Hãy lại gần màn hình và lắng nghe – Love Yourself",
+   "author": "Ánh Sáng Tri Thức",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "vi_sub",
+   "lengthSec": 21,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bài phát biểu nhận giải, phụ đề Việt",
+   "assetPath": "assets/reels/k055.mp4",
+   "creditUrl": "https://www.tiktok.com/@anhsangtrithuc1/video/7581543435794959637",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k056",
+   "title": "Motivational talk (Hindi)",
+   "author": "Sonu Sharma",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "other",
+   "lengthSec": 275,
+   "length": "xl",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "diễn giả Ấn Độ, đen trắng, tiếng Hindi",
+   "assetPath": "assets/reels/k056.mp4",
+   "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/917415365800210/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k057",
+   "title": "Motivational talk (Hindi)",
+   "author": "Sonu Sharma",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "other",
+   "lengthSec": 323,
+   "length": "xl",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "diễn giả Ấn Độ, tiếng Hindi",
+   "assetPath": "assets/reels/k057.mp4",
+   "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/1221611154990269/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k058",
+   "title": "Bài phát biểu về thất bại của Peter Dinklage",
+   "author": "Ánh Sáng Tri Thức",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi_sub",
+   "lengthSec": 24,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Peter Dinklage phát biểu, phụ đề Việt",
+   "assetPath": "assets/reels/k058.mp4",
+   "creditUrl": "https://www.tiktok.com/@anhsangtrithuc1/video/7582325923240774933",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k059",
+   "title": "Motivational talk (Hindi)",
+   "author": "Sonu Sharma",
+   "vibe": "Diễn thuyết / Speech",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "other",
+   "lengthSec": 329,
+   "length": "xl",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "diễn giả Ấn Độ, tiếng Hindi",
+   "assetPath": "assets/reels/k059.mp4",
+   "creditUrl": "https://www.facebook.com/sonusharmamotivationaltalks/videos/2881093018877084/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k060",
+   "title": "#mentality #mindset #stoicism #discipline",
+   "author": "TELL NONE",
+   "vibe": "Stoic / Triết lý",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 10,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "tranh tối \"Win or Die\"",
+   "assetPath": "assets/reels/k060.mp4",
+   "creditUrl": "https://www.tiktok.com/@alfinaro22/video/7611236174882966791",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k061",
+   "title": "#philosophy #stoicism",
+   "author": "stoic",
+   "vibe": "Stoic / Triết lý",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 27,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "tranh La Mã cổ, triết lý khắc kỷ",
+   "assetPath": "assets/reels/k061.mp4",
+   "creditUrl": "https://www.tiktok.com/@soulonstone/video/7544190451901877526",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k062",
+   "title": "Discipline is the ability to control oneself…",
+   "author": "Random Edits",
+   "vibe": "Stoic / Triết lý",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 26,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "thẻ định nghĩa discipline, consistency, obsession",
+   "assetPath": "assets/reels/k062.mp4",
+   "creditUrl": "https://www.tiktok.com/@rand0m4ick/video/7692601553986899218",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k063",
+   "title": "Just keep going",
+   "author": "LostThenFound",
+   "vibe": "Stoic / Triết lý",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hình vẽ leo bậc thang, Người Nhện \"never give up\"",
+   "assetPath": "assets/reels/k063.mp4",
+   "creditUrl": "https://www.tiktok.com/@lostthenfound5/video/7689581708252957974",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k064",
+   "title": "“Life can only be understood backwards…” – Kierkegaard",
+   "author": "Habit_Zone07",
+   "vibe": "Stoic / Triết lý",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 47,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ động trích Kierkegaard",
+   "assetPath": "assets/reels/k064.mp4",
+   "creditUrl": "https://www.tiktok.com/@habit_zone07/video/7607090966377336084",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k065",
+   "title": "Train your body. Control your mind. Own your life.",
+   "author": "Pocket Bible Stories",
+   "vibe": "Stoic / Triết lý",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 55,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "tranh Hy Lạp cổ, \"train your body, control your mind\"",
+   "assetPath": "assets/reels/k065.mp4",
+   "creditUrl": "https://www.tiktok.com/@pocketbiblestories/video/7579324210854628638",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k066",
+   "title": "DONT GIVE UP",
+   "author": "kervzs.",
+   "vibe": "Stoic / Triết lý",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 37,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "poster đồ họa \"What you see in others exists in you\"",
+   "assetPath": "assets/reels/k066.mp4",
+   "creditUrl": "https://www.tiktok.com/@kerxel.lift/video/7612670650787958036",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k067",
+   "title": "Try again. #discipline #stoicism",
+   "author": "KeepGoing",
+   "vibe": "Không bỏ cuộc",
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ tô vàng \"Try again\"",
+   "assetPath": "assets/reels/k067.mp4",
+   "creditUrl": "https://www.tiktok.com/@keepgoing454/video/7638253909047397665",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k068",
+   "title": "Derek Redmond – Never Give Up",
+   "author": "Noxy",
+   "vibe": "Không bỏ cuộc",
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 28,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Derek Redmond trên đường chạy, chữ \"Patience\"",
+   "assetPath": "assets/reels/k068.mp4",
+   "creditUrl": "https://www.tiktok.com/@noxy_7841/video/7690552402373528865",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k069",
+   "title": "never give up #football #edit",
+   "author": "yoshiko",
+   "vibe": "Không bỏ cuộc",
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 21,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bóng đá, chữ \"Try again\"",
+   "assetPath": "assets/reels/k069.mp4",
+   "creditUrl": "https://www.tiktok.com/@khoi.dan/video/7689094459501350162",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k070",
+   "title": "Motivation edit #nevergiveup #selfimprovement",
+   "author": "Mindset",
+   "vibe": "Không bỏ cuộc",
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 17,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hình que và chữ \"I won't give up\"",
+   "assetPath": "assets/reels/k070.mp4",
+   "creditUrl": "https://www.tiktok.com/@motivate_others1/video/7675087874865237270",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k071",
+   "title": "NEVER GIVE UP, JUST LIKE THIS CAT",
+   "author": "MENTAL SCHOOL",
+   "vibe": "Không bỏ cuộc",
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 35,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "humor"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "mèo nhảy mãi mới lên, \"quit here or get better\"",
+   "assetPath": "assets/reels/k071.mp4",
+   "creditUrl": "https://www.tiktok.com/@1mentalschool/video/7708057454239616278",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k072",
+   "title": "Haru Urara edit – never give up",
+   "author": "JustLowji",
+   "vibe": "Không bỏ cuộc",
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "anime Haru Urara, \"i'm tired / give up?\"",
+   "assetPath": "assets/reels/k072.mp4",
+   "creditUrl": "https://www.tiktok.com/@justlowji367/video/7682129986731412757",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k073",
+   "title": "Never give up – nhạc động lực",
+   "author": "HipHopRecordsMusic",
+   "vibe": "Không bỏ cuộc",
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 207,
+   "length": "xl",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "ghép cảnh đường phố, chữ to, nhạc rap",
+   "assetPath": "assets/reels/k073.mp4",
+   "creditUrl": "https://www.facebook.com/HipHopRecordsMusic/videos/648383217745981/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k074",
+   "title": "SOCCER GREATS // Messi, World Cup",
+   "author": "Framez",
+   "vibe": "Bóng đá",
+   "theme": "sport",
+   "sport": "football",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 60,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Messi, World Cup",
+   "assetPath": "assets/reels/k074.mp4",
+   "creditUrl": "https://www.tiktok.com/@framez_00/video/7645073262229097742",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k075",
+   "title": "#footballquotes #workhard #discipline",
+   "author": "Dailymotivation",
+   "vibe": "Bóng đá",
+   "theme": "sport",
+   "sport": "football",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cầu thủ, cảnh tối \"My time is coming\"",
+   "assetPath": "assets/reels/k075.mp4",
+   "creditUrl": "https://www.tiktok.com/@dailymotivaton21/video/7691636850318003469",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k076",
+   "title": "#football #motivation #mindset",
+   "author": "FD",
+   "vibe": "Bóng đá",
+   "theme": "sport",
+   "sport": "football",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 26,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cầu thủ tập luyện, cảnh tối",
+   "assetPath": "assets/reels/k076.mp4",
+   "creditUrl": "https://www.tiktok.com/@footy_driven/video/7666513407356538145",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k077",
+   "title": "Ronaldo – most inspirational athlete",
+   "author": "vxne.3",
+   "vibe": "Bóng đá",
+   "theme": "sport",
+   "sport": "football",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 23,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Pelé, Ronaldo",
+   "assetPath": "assets/reels/k077.mp4",
+   "creditUrl": "https://www.tiktok.com/@vxne.3/video/7694459427247672598",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k078",
+   "title": "Kimmich mentality",
+   "author": "sq! romoil",
+   "vibe": "Bóng đá",
+   "theme": "sport",
+   "sport": "football",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 17,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Kimmich, cảnh trận đấu",
+   "assetPath": "assets/reels/k078.mp4",
+   "creditUrl": "https://www.tiktok.com/@romoil2/video/7643032812697816350",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k079",
+   "title": "God made you lose, to see if you will try to win.",
+   "author": "CR7",
+   "vibe": "Bóng đá",
+   "theme": "sport",
+   "sport": "football",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "fast_cuts"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Ronaldo cắt nhanh",
+   "assetPath": "assets/reels/k079.mp4",
+   "creditUrl": "https://www.tiktok.com/@ronaldo_edits8174/video/7523261300084985119",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k080",
+   "title": "every loss is a lesson",
+   "author": "Quotes.XN1",
+   "vibe": "Bóng đá",
+   "theme": "sport",
+   "sport": "football",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 31,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Lamine Yamal đen trắng, \"keep trying\"",
+   "assetPath": "assets/reels/k080.mp4",
+   "creditUrl": "https://www.tiktok.com/@quotes.xn1/video/7705472305635314976",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k081",
+   "title": "Hard Work…",
+   "author": "GIU_BTI",
+   "vibe": "Boxing / Võ thuật",
+   "theme": "sport",
+   "sport": "boxing",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 64,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đấm bao, \"DISCIPLINE\"",
+   "assetPath": "assets/reels/k081.mp4",
+   "creditUrl": "https://www.tiktok.com/@official_giubti/video/7543648210615831831",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k082",
+   "title": "Shadowboxing #boxing #motivation",
+   "author": "Exodys",
+   "vibe": "Boxing / Võ thuật",
+   "theme": "sport",
+   "sport": "boxing",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đấm gió trong phòng tập",
+   "assetPath": "assets/reels/k082.mp4",
+   "creditUrl": "https://www.tiktok.com/@exodys111/video/7522830328772234504",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k083",
+   "title": "Maybe not today but I will win",
+   "author": "IWON.333",
+   "vibe": "Boxing / Võ thuật",
+   "theme": "sport",
+   "sport": "boxing",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "võ sĩ nói \"maybe not tomorrow… I'll be champion\"",
+   "assetPath": "assets/reels/k083.mp4",
+   "creditUrl": "https://www.tiktok.com/@iwin.333/video/7236133843973983490",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k084",
+   "title": "#boxing #motivation #quotes",
+   "author": "king Authentic",
+   "vibe": "Boxing / Võ thuật",
+   "theme": "sport",
+   "sport": "boxing",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 41,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "loud"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "huấn luyện viên quyền anh nói trong góc đài",
+   "assetPath": "assets/reels/k084.mp4",
+   "creditUrl": "https://www.tiktok.com/@authentic900/video/7610539678550265119",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k085",
+   "title": "Why Are You Holding Yourself Back?",
+   "author": "Motivate The Mind",
+   "vibe": "Boxing / Võ thuật",
+   "theme": "sport",
+   "sport": "boxing",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 12,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "loud"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "huấn luyện viên quát võ sĩ trong góc đài",
+   "assetPath": "assets/reels/k085.mp4",
+   "creditUrl": "https://www.tiktok.com/@motivate.themind/video/7482065782768176406",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k086",
+   "title": "Improve every day or stay the same",
+   "author": "ZB Boxing",
+   "vibe": "Boxing / Võ thuật",
+   "theme": "sport",
+   "sport": "boxing",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 21,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "võ sĩ đấm bao, \"body tired, mind wants to win\"",
+   "assetPath": "assets/reels/k086.mp4",
+   "creditUrl": "https://www.tiktok.com/@zack_boxing/video/7521067342294502678",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k087",
+   "title": "Motivation doesn't last, discipline does",
+   "author": "Dark",
+   "vibe": "Boxing / Võ thuật",
+   "theme": "sport",
+   "sport": "boxing",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 12,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đấm bóng ngoài trời, cảnh tối",
+   "assetPath": "assets/reels/k087.mp4",
+   "creditUrl": "https://www.tiktok.com/@longkhanh.gym1/video/7530234972720876807",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k088",
+   "title": "She stood strong, kept running and claimed the victory!",
+   "author": "Ponderia",
+   "vibe": "Chạy bộ",
+   "theme": "sport",
+   "sport": "running",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 33,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chạy điền kinh, \"a bad start isn't a bad finish\"",
+   "assetPath": "assets/reels/k088.mp4",
+   "creditUrl": "https://www.tiktok.com/@deepthought069/video/7696240960681856278",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k089",
+   "title": "never forget.",
+   "author": "Danny Jay",
+   "vibe": "Chạy bộ",
+   "theme": "sport",
+   "sport": "running",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 8,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chạy bộ đêm ven sông",
+   "assetPath": "assets/reels/k089.mp4",
+   "creditUrl": "https://www.tiktok.com/@dannyjwheeler/video/7656382376943176973",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k090",
+   "title": "MAKE YOUR DREAM(s) come TRUE",
+   "author": "Marsha Dunkel",
+   "vibe": "Chạy bộ",
+   "theme": "sport",
+   "sport": "running",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 12,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chạy một mình trong sân mưa, \"Why not you?\"",
+   "assetPath": "assets/reels/k090.mp4",
+   "creditUrl": "https://www.tiktok.com/@marsha_du_/video/7600801256977829142",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k091",
+   "title": "You are your own greatest project.",
+   "author": "Tim’s Running",
+   "vibe": "Chạy bộ",
+   "theme": "sport",
+   "sport": "running",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chạy bộ đen trắng, \"Reset. As many times as you need.\"",
+   "assetPath": "assets/reels/k091.mp4",
+   "creditUrl": "https://www.tiktok.com/@timsrunning/video/7462770107349994774",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k092",
+   "title": "Mike Tyson Running Motivation",
+   "author": "Fighting Centre",
+   "vibe": "Chạy bộ",
+   "theme": "sport",
+   "sport": "running",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 61,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Mike Tyson chạy bộ, đen trắng",
+   "assetPath": "assets/reels/k092.mp4",
+   "creditUrl": "https://www.tiktok.com/@fightingcentre/video/7384828174250593569",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k093",
+   "title": "every broken heart",
+   "author": "Jake Taylor",
+   "vibe": "Chạy bộ",
+   "theme": "sport",
+   "sport": "running",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 9,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chạy bộ, \"every broken heart ends up with stronger legs\"",
+   "assetPath": "assets/reels/k093.mp4",
+   "creditUrl": "https://www.tiktok.com/@jaketm11/video/7666980796057734403",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k094",
+   "title": "\"Destroy... everything\" – Maki (JJK)",
+   "author": "m0ney.d.luffy",
+   "vibe": "Anime edit",
+   "theme": "anime",
+   "sport": null,
+   "motive": [
+    "passion",
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 61,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "fast_cuts"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "anime Jujutsu Kaisen, cắt nhanh",
+   "assetPath": "assets/reels/k094.mp4",
+   "creditUrl": "https://www.tiktok.com/@m0ney.d.luffy/video/7598249984781225237",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k095",
+   "title": "Anime edit cho buổi tập",
+   "author": "STAY MOTIVATED",
+   "vibe": "Anime edit",
+   "theme": "anime",
+   "sport": null,
+   "motive": [
+    "passion",
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 90,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "anime Naruto, cảnh đánh nhau",
+   "assetPath": "assets/reels/k095.mp4",
+   "creditUrl": "https://www.tiktok.com/@elevation.mindset/video/7589030833470672146",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k096",
+   "title": "Mumen Rider – symbol of heroism (One Punch Man)",
+   "author": "aj.editz",
+   "vibe": "Anime edit",
+   "theme": "anime",
+   "sport": null,
+   "motive": [
+    "passion",
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 28,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "anime One Punch Man, Mumen Rider",
+   "assetPath": "assets/reels/k096.mp4",
+   "creditUrl": "https://www.tiktok.com/@aj.editz0429/video/7672179651841707295",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k097",
+   "title": "Vegeta edit",
+   "author": "NINE7",
+   "vibe": "Anime edit",
+   "theme": "anime",
+   "sport": null,
+   "motive": [
+    "passion",
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 26,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "manga Vegeta",
+   "assetPath": "assets/reels/k097.mp4",
+   "creditUrl": "https://www.tiktok.com/@nine.edits7/video/7655736250866863380",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k098",
+   "title": "To be a hero – Mumen Rider edit",
+   "author": "filmbykarlsefni",
+   "vibe": "Anime edit",
+   "theme": "anime",
+   "sport": null,
+   "motive": [
+    "passion",
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "anime Mumen Rider, cắt nhanh",
+   "assetPath": "assets/reels/k098.mp4",
+   "creditUrl": "https://www.tiktok.com/@filmbykarlsefni_15/video/7698155211667295518",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k099",
+   "title": "Extraordinary results need extraordinary effort",
+   "author": "ForgoMation",
+   "vibe": "Anime edit",
+   "theme": "anime",
+   "sport": null,
+   "motive": [
+    "passion",
+    "prove_self"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 68,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "ghép nhiều anime, chữ từng từ",
+   "assetPath": "assets/reels/k099.mp4",
+   "creditUrl": "https://www.tiktok.com/@forgomation/video/7698138435537620256",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k100",
+   "title": "Your Limit? Saitama #animegym",
+   "author": "adeel.",
+   "vibe": "Anime edit",
+   "theme": "anime",
+   "sport": null,
+   "motive": [
+    "passion",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 21,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "ghép gym và anime Saitama",
+   "assetPath": "assets/reels/k100.mp4",
+   "creditUrl": "https://www.tiktok.com/@adeel.reel/video/7622757270635531542",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k101",
+   "title": "\"Just my daily routine.\" #running #disciplined",
+   "author": "Kthiee.",
+   "vibe": "Kỷ luật bản thân (VN)",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cô gái Việt chạy bộ buổi tối, vlog",
+   "assetPath": "assets/reels/k101.mp4",
+   "creditUrl": "https://www.tiktok.com/@zthvaiiooo/video/7614909133476695312",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k102",
+   "title": "KHẮC KỶ #04 – Biết phải làm gì mà vẫn ngồi yên?",
+   "author": "Vòng Kiểm Soát",
+   "vibe": "Kỷ luật bản thân (VN)",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 38,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "tượng triết gia, chữ Việt, nền sao",
+   "assetPath": "assets/reels/k102.mp4",
+   "creditUrl": "https://www.tiktok.com/@vongkiemsoat/video/7696530287324433682",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k103",
+   "title": "Động lực để em cố gắng #kyluatbanthan",
+   "author": "Study with me 2Am",
+   "vibe": "Kỷ luật bản thân (VN)",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 31,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt dài trên cảnh học và làm việc",
+   "assetPath": "assets/reels/k103.mp4",
+   "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7687087970033110290",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k104",
+   "title": "#kyluatbanthan #dongluchoctap",
+   "author": "Mê đọc sách",
+   "vibe": "Kỷ luật bản thân (VN)",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 23,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt \"Vì nó khó nên bạn mới có phần\", cảnh học bài",
+   "assetPath": "assets/reels/k104.mp4",
+   "creditUrl": "https://www.tiktok.com/@me_doc_sach167/video/7591889893622680852",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k105",
+   "title": "Video tạo động lực có dịch tiếng Việt",
+   "author": "Mê đọc sách",
+   "vibe": "Kỷ luật bản thân (VN)",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi_sub",
+   "lengthSec": 78,
+   "length": "l",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cảnh phim, phụ đề Việt",
+   "assetPath": "assets/reels/k105.mp4",
+   "creditUrl": "https://www.tiktok.com/@me_doc_sach167/video/7573661980909686034",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k106",
+   "title": "Nếu bây giờ bỏ cuộc, bạn giải thích thế nào với chính mình?",
+   "author": "YoungDuyAnh",
+   "vibe": "Làm việc / Cuộc sống (VN)",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 45,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đen trắng, chữ Việt",
+   "assetPath": "assets/reels/k106.mp4",
+   "creditUrl": "https://www.tiktok.com/@youngpdaaa_1412/video/7682079639845621013",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k107",
+   "title": "Đứng dậy và bước tiếp",
+   "author": "600Hz",
+   "vibe": "Làm việc / Cuộc sống (VN)",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "vi",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt trên cảnh bánh, quán, \"những lúc tệ hại nhất\"",
+   "assetPath": "assets/reels/k107.mp4",
+   "creditUrl": "https://www.tiktok.com/@600hz6/video/7625944100163964178",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k108",
+   "title": "\"Không cho phép bản thân trở thành người tầm thường\"",
+   "author": "Workspace 24h",
+   "vibe": "Làm việc / Cuộc sống (VN)",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "money_tuition"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt trên cảnh quán cà phê làm việc",
+   "assetPath": "assets/reels/k108.mp4",
+   "creditUrl": "https://www.tiktok.com/@nerdboxaosen/video/7660867894112308488",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k109",
+   "title": "ở một khoảnh khắc nào đó…",
+   "author": "Meryl_corner",
+   "vibe": "Làm việc / Cuộc sống (VN)",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "money_tuition"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "vi",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt dài trên cảnh viết sổ",
+   "assetPath": "assets/reels/k109.mp4",
+   "creditUrl": "https://www.tiktok.com/@meryl_corner/video/7581341224376749333",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k110",
+   "title": "Bốn câu thiền ngữ Ấn Độ",
+   "author": "huetamvy",
+   "vibe": "Làm việc / Cuộc sống (VN)",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "money_tuition"
+   ],
+   "format": "speech",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đoạn nói ở hội trường, chữ Việt dài",
+   "assetPath": "assets/reels/k110.mp4",
+   "creditUrl": "https://www.tiktok.com/@huetamvy_27/video/7562104243616894226",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k111",
+   "title": "\"Mong bạn sẽ nỗ lực thật nhiều…\"",
+   "author": "qb.",
+   "vibe": "Làm việc / Cuộc sống (VN)",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "money_tuition"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "vi",
+   "lengthSec": 16,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt trên cảnh phố cổ, nhẹ nhàng",
+   "assetPath": "assets/reels/k111.mp4",
+   "creditUrl": "https://www.tiktok.com/@qb1258/video/7676448286173072647",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k112",
+   "title": "Clip động lực (tiếng Việt)",
+   "author": "aeris.mp4",
+   "vibe": "Làm việc / Cuộc sống (VN)",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "góc học bừa bộn, \"get up and work for your dreams\"",
+   "assetPath": "assets/reels/k112.mp4",
+   "creditUrl": "https://www.instagram.com/reel/Dcv0NjhzGaY/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k113",
+   "title": "Mindset của Khoai Lang Thang về lúc mất phương hướng",
+   "author": "meicorners_",
+   "vibe": "Làm việc / Cuộc sống (VN)",
+   "theme": "talk",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "money_tuition"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "vi",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cô gái học ở quán, trích lời Khoai Lang Thang",
+   "assetPath": "assets/reels/k113.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DbhqqIKp7j3/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k114",
+   "title": "yes i am crazy #latenightstudy",
+   "author": "studywithkat",
+   "vibe": "Học khuya / Study with me",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 11,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "loud"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "học ở thư viện, chữ \"f*ck sleep\"",
+   "assetPath": "assets/reels/k114.mp4",
+   "creditUrl": "https://www.tiktok.com/@katstudying/video/7572622330971655455",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k115",
+   "title": "Study with me at 10 PM",
+   "author": "mia",
+   "vibe": "Học khuya / Study with me",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 23,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đêm mưa chép bài",
+   "assetPath": "assets/reels/k115.mp4",
+   "creditUrl": "https://www.tiktok.com/@by.swgmia/video/7690927959170911508",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k116",
+   "title": "Học đêm trong cơn bão – while the world sleeps",
+   "author": "heather",
+   "vibe": "Học khuya / Study with me",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 47,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "học đêm cạnh cửa kính, mưa",
+   "assetPath": "assets/reels/k116.mp4",
+   "creditUrl": "https://www.tiktok.com/@whitecoat.coffee/video/7517543862823423262",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k117",
+   "title": "calm late night study vlog",
+   "author": "midnightmiso",
+   "vibe": "Học khuya / Study with me",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "viết sổ đêm khuya, không lời",
+   "assetPath": "assets/reels/k117.mp4",
+   "creditUrl": "https://www.tiktok.com/@midnightmiso_/video/7689888010028010766",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k118",
+   "title": "Pull an all nighter with me",
+   "author": "alex",
+   "vibe": "Học khuya / Study with me",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 93,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "humor"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "vlog học thâu đêm, chữ Việt",
+   "assetPath": "assets/reels/k118.mp4",
+   "creditUrl": "https://www.tiktok.com/@lifecouldgetbetter111/video/7578817474397785364",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k119",
+   "title": "3am study sessions helping me become the best",
+   "author": "aimie",
+   "vibe": "Học khuya / Study with me",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 23,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "học đêm bên cửa sổ, \"study while the world is asleep\"",
+   "assetPath": "assets/reels/k119.mp4",
+   "creditUrl": "https://www.tiktok.com/@aaiimmiiee/video/7693001970839276813",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k120",
+   "title": "Kobe Bryant edit #mambamentality",
+   "author": "hoop",
+   "vibe": "Bóng rổ / Mamba",
+   "theme": "sport",
+   "sport": "basketball",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 17,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "fast_cuts"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Kobe cắt nhanh",
+   "assetPath": "assets/reels/k120.mp4",
+   "creditUrl": "https://www.tiktok.com/@hoopszn7/video/7491117042045570346",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k121",
+   "title": "They feared the work before they feared the man.",
+   "author": "SOUL",
+   "vibe": "Bóng rổ / Mamba",
+   "theme": "sport",
+   "sport": "basketball",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "fast_cuts"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Kobe cắt nhanh",
+   "assetPath": "assets/reels/k121.mp4",
+   "creditUrl": "https://www.tiktok.com/@soull.editssss/video/7661428813007555870",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k122",
+   "title": "Scariest Mentality We Will Ever See – Kobe",
+   "author": "AD",
+   "vibe": "Bóng rổ / Mamba",
+   "theme": "sport",
+   "sport": "basketball",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 36,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Kobe phỏng vấn, ghép podcast",
+   "assetPath": "assets/reels/k122.mp4",
+   "creditUrl": "https://www.tiktok.com/@antdefalco7/video/7607309375769677086",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k123",
+   "title": "BLACK MAMBA mindset",
+   "author": "Never Finished",
+   "vibe": "Bóng rổ / Mamba",
+   "theme": "sport",
+   "sport": "basketball",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "speech",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 21,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Kobe phỏng vấn",
+   "assetPath": "assets/reels/k123.mp4",
+   "creditUrl": "https://www.tiktok.com/@never_finished1/video/7632718572967431456",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k124",
+   "title": "They Call This The Mamba Mentality",
+   "author": "Love LeBron",
+   "vibe": "Bóng rổ / Mamba",
+   "theme": "sport",
+   "sport": "basketball",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 61,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "LeBron, Kobe, cảnh trận đấu",
+   "assetPath": "assets/reels/k124.mp4",
+   "creditUrl": "https://www.tiktok.com/@nelle6441/video/7708662689383369997",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k125",
+   "title": "努力赚钱吧 – Cố gắng kiếm tiền",
+   "author": "Chu Le Lam",
+   "vibe": "Kiếm tiền (VN)",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi_sub",
+   "lengthSec": 14,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "xoè tiền, phụ đề Việt",
+   "assetPath": "assets/reels/k125.mp4",
+   "creditUrl": "https://www.tiktok.com/@chulelamok/video/7678501322945023253",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k126",
+   "title": "Nguyên lý cốt lõi của việc kiếm tiền",
+   "author": "Nhà của Golem",
+   "vibe": "Kiếm tiền (VN)",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 38,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hoạt hình màu, chữ Việt về kiếm tiền",
+   "assetPath": "assets/reels/k126.mp4",
+   "creditUrl": "https://www.tiktok.com/@golemsalems/video/7628965280449973512",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k127",
+   "title": "Nếu bạn chỉ kiếm tiền khi đang làm việc…",
+   "author": "Những Bộ Não Thiên Tài",
+   "vibe": "Kiếm tiền (VN)",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi_sub",
+   "lengthSec": 19,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Warren Buffett, phụ đề Việt",
+   "assetPath": "assets/reels/k127.mp4",
+   "creditUrl": "https://www.tiktok.com/@belarua15/video/7677074676501302549",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k128",
+   "title": "“Nỗ lực kiếm tiền, không phải vì tôi ham tiền…”",
+   "author": "vietkhoi028",
+   "vibe": "Kiếm tiền (VN)",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "speech",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 19,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "anh Việt nói về nỗ lực kiếm tiền",
+   "assetPath": "assets/reels/k128.mp4",
+   "creditUrl": "https://www.tiktok.com/@vietkhoi028/video/7643094335470488839",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k129",
+   "title": "Chris Gardner – từ vô gia cư đến tỉ phú",
+   "author": "Góc Kinh Tế",
+   "vibe": "Kiếm tiền (VN)",
+   "theme": "money",
+   "sport": null,
+   "motive": [
+    "money_tuition",
+    "career"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi_sub",
+   "lengthSec": 131,
+   "length": "xl",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chuyện Chris Gardner, chữ Việt to",
+   "assetPath": "assets/reels/k129.mp4",
+   "creditUrl": "https://www.tiktok.com/@jerminn16/video/7695357299602361607",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k130",
+   "title": "3D shoulders calisthenics home workout",
+   "author": "physique ni aki",
+   "vibe": "Calisthenics",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 26,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bài tập vai tại nhà, hướng dẫn",
+   "assetPath": "assets/reels/k130.mp4",
+   "creditUrl": "https://www.tiktok.com/@renxuuu_/video/7457869177504763143",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k131",
+   "title": "Power of Calisthenics",
+   "author": "Calisthenics Empire",
+   "vibe": "Calisthenics",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 57,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [
+    "fast_cuts"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "calisthenics đường phố, cắt nhanh",
+   "assetPath": "assets/reels/k131.mp4",
+   "creditUrl": "https://www.tiktok.com/@calisthenics.empi/video/7705813213371223310",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k132",
+   "title": "2026 Begins – Keep Discipline",
+   "author": "FalcoN Workout",
+   "vibe": "Calisthenics",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cảnh đền tối, ít chữ",
+   "assetPath": "assets/reels/k132.mp4",
+   "creditUrl": "https://www.tiktok.com/@falcon_workout/video/7591091484011613460",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k133",
+   "title": "Văn Tới Calisthenic Edit",
+   "author": "ZaraZ",
+   "vibe": "Calisthenics",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 41,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "anh Việt kể chuyện thi thể hình",
+   "assetPath": "assets/reels/k133.mp4",
+   "creditUrl": "https://www.tiktok.com/@zaraz2912/video/7530155989765459207",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k134",
+   "title": "1% #streetworkout #motivation #edit",
+   "author": "NYANGYI",
+   "vibe": "Calisthenics",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "calisthenics, \"1%\"",
+   "assetPath": "assets/reels/k134.mp4",
+   "creditUrl": "https://www.tiktok.com/@nyangyi.m10/video/7657540009846738197",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k135",
+   "title": "Fear Nothing #cinematic #motivation",
+   "author": "domsarkk",
+   "vibe": "Dark / Cinematic edit",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cảnh thiên nhiên, Yoda \"train yourself to let go\"",
+   "assetPath": "assets/reels/k135.mp4",
+   "creditUrl": "https://www.instagram.com/reel/Df6DvRNua9j/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k136",
+   "title": "Lazy... until someone underestimated me (UPSC)",
+   "author": "thetalesof_taraa",
+   "vibe": "Dark / Cinematic edit",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bàn học, đồng hồ bấm giờ, \"lazy genius\"",
+   "assetPath": "assets/reels/k136.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DaVU3wFBFrM/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k137",
+   "title": "I WIN #success #mindset #edit",
+   "author": "togitoon",
+   "vibe": "Dark / Cinematic edit",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "smoking",
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "người hút thuốc trong xe, \"I win\"",
+   "assetPath": "assets/reels/k137.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DdZlvAbhTDK/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k138",
+   "title": "Silence Is Power – dark motivation",
+   "author": "mindrize_.018",
+   "vibe": "Dark / Cinematic edit",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đồ họa đầu người tối",
+   "assetPath": "assets/reels/k138.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DevoenQhxkk/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k139",
+   "title": "Failure is better than never trying. #stoicism",
+   "author": "fardanardaani",
+   "vibe": "Dark / Cinematic edit",
+   "theme": "stoic",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 30,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "tranh vẽ, định nghĩa \"Stoic\"",
+   "assetPath": "assets/reels/k139.mp4",
+   "creditUrl": "https://www.instagram.com/reel/DWsw1rXk9Sf/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k140",
+   "title": "Please never forget #hopecoreedit #motivationalspeech",
+   "author": "Hope Along the Way",
+   "vibe": "Tông sáng – Hopecore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 62,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": false,
+   "note": "",
+   "assetPath": "assets/reels/k140.mp4",
+   "creditUrl": "https://www.tiktok.com/@hope.along.the.way/video/7658490867413470477",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k141",
+   "title": "Hopecore – don’t quit, keep going",
+   "author": "forgiveneditz_",
+   "vibe": "Tông sáng – Hopecore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 24,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cảnh người trong nước, hopecore",
+   "assetPath": "assets/reels/k141.mp4",
+   "creditUrl": "https://www.tiktok.com/@forgiveneditz_/video/7618754351342947614",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k142",
+   "title": "Thank you loki.",
+   "author": "tanofilms",
+   "vibe": "Tông sáng – Hopecore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 26,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Tom Hiddleston nói, hopecore",
+   "assetPath": "assets/reels/k142.mp4",
+   "creditUrl": "https://www.tiktok.com/@tanofilms_/video/7707930914776567070",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k143",
+   "title": "your imagination is far more wonderful than any computer",
+   "author": "loukepookie",
+   "vibe": "Tông sáng – Hopecore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 26,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "Mr. Rogers, cảnh thiên nhiên, chữ to",
+   "assetPath": "assets/reels/k143.mp4",
+   "creditUrl": "https://www.tiktok.com/@loukepookie/video/7710296913895017758",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k144",
+   "title": "Con tàu an toàn nhất khi ở trong cảng… #hopecore #tichcuc",
+   "author": "Move.on",
+   "vibe": "Tông sáng – Hopecore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi_sub",
+   "lengthSec": 39,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "người nói vào camera, phụ đề Việt",
+   "assetPath": "assets/reels/k144.mp4",
+   "creditUrl": "https://www.tiktok.com/@movemtv/video/7640840015911587090",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k145",
+   "title": "Be kind #hopecore #wholesome",
+   "author": "Crunchy",
+   "vibe": "Tông sáng – Hopecore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 46,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "người nói ngoài phố đêm về tử tế",
+   "assetPath": "assets/reels/k145.mp4",
+   "creditUrl": "https://www.tiktok.com/@monkeyplayz956/video/7635790653888269581",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k146",
+   "title": "would you respect your own efforts?",
+   "author": "Denzel",
+   "vibe": "Tông sáng – Hopecore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 34,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "người nói, chữ chạy từng từ",
+   "assetPath": "assets/reels/k146.mp4",
+   "creditUrl": "https://www.tiktok.com/@ytdenzel/video/7701395095387426069",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k147",
+   "title": "Choose kindness in this world #hopecore",
+   "author": "Jovanism",
+   "vibe": "Tông sáng – Hopecore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 16,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hình biểu tượng \"choose kindness\"",
+   "assetPath": "assets/reels/k147.mp4",
+   "creditUrl": "https://www.tiktok.com/@jovanismhopecore/video/7681845492229229831",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k148",
+   "title": "Good things will always come – edit happycore",
+   "author": "Alexis.xmm",
+   "vibe": "Tông sáng – Happycore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 22,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cảnh phim, mèo, happycore",
+   "assetPath": "assets/reels/k148.mp4",
+   "creditUrl": "https://www.tiktok.com/@alexis.xmm6/video/7676903009506364692",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k149",
+   "title": "There's no need to be sad, life still has many joys for you.",
+   "author": "Loir",
+   "vibe": "Tông sáng – Happycore",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"HAPPY! You are amazing\"",
+   "assetPath": "assets/reels/k149.mp4",
+   "creditUrl": "https://www.tiktok.com/@arcixpp/video/7697105210698665232",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k150",
+   "title": "Healthy girl habits I never skip (morning routine)",
+   "author": "Reagan Spencer",
+   "vibe": "Tông sáng – Morning routine",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 36,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "buổi sáng của cô gái: dưỡng da, uống nước, tập",
+   "assetPath": "assets/reels/k150.mp4",
+   "creditUrl": "https://www.tiktok.com/@rreaganspencerr/video/7576457492876578061",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k151",
+   "title": "slow mornings at home #slowmorning #selfcare",
+   "author": "Victoria Ortega",
+   "vibe": "Tông sáng – Morning routine",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "en",
+   "lengthSec": 52,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "buổi sáng chậm ở nhà",
+   "assetPath": "assets/reels/k151.mp4",
+   "creditUrl": "https://www.tiktok.com/@elysian.living/video/7645076122551455006",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k152",
+   "title": "winter arc era starts now – lock in, show up for myself",
+   "author": "Valentina",
+   "vibe": "Tông sáng – Morning routine",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 21,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "vlog \"winter arc\", buổi sáng của cô gái",
+   "assetPath": "assets/reels/k152.mp4",
+   "creditUrl": "https://www.tiktok.com/@fitwithval/video/7707306442914598157",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k153",
+   "title": "motivation :)",
+   "author": "vi",
+   "vibe": "Tông sáng – Light academia",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 9,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bài kiểm tra điểm tăng dần",
+   "assetPath": "assets/reels/k153.mp4",
+   "creditUrl": "https://www.tiktok.com/@vi.typo/video/7225714944958909723",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k154",
+   "title": "Why Not You?",
+   "author": "Aesthetic Academia",
+   "vibe": "Tông sáng – Light academia",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "góc học sáng, \"Why not you?\"",
+   "assetPath": "assets/reels/k154.mp4",
+   "creditUrl": "https://www.tiktok.com/@aesthetic_academia01/video/7593083142320213256",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k155",
+   "title": "back in my academic weapon era",
+   "author": "sally locke",
+   "vibe": "Tông sáng – Light academia",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 22,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bàn học đêm",
+   "assetPath": "assets/reels/k155.mp4",
+   "creditUrl": "https://www.tiktok.com/@thesallylocke/video/7571112025716182294",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k156",
+   "title": "“Nếu cuộc đời không rực rỡ thì sao? Thì mình pastel, lung linh lấp lánh lên”",
+   "author": "plowii",
+   "vibe": "Tông sáng – Light academia",
+   "theme": "study",
+   "sport": null,
+   "motive": [
+    "prove_self",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": false,
+   "note": "",
+   "assetPath": "assets/reels/k156.mp4",
+   "creditUrl": "https://www.tiktok.com/@dungbocuoc_7/video/7640838964789644565",
+   "codec": "none",
+   "iosPlayable": false,
+   "broken": "file là MP3, chỉ có tiếng, không có hình"
+  },
+  {
+   "id": "k157",
+   "title": "“Hôm nay khó khăn, ngày mai tồi tệ, nhưng ngày kia sẽ tuyệt vời…”",
+   "author": "Hộp Tâm Trạng",
+   "vibe": "Tông sáng – Chữa lành (VN)",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "vi",
+   "lengthSec": 88,
+   "length": "l",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cảnh đồng cỏ, chữ Việt chữa lành",
+   "assetPath": "assets/reels/k157.mp4",
+   "creditUrl": "https://www.tiktok.com/@hoptamtrang97/video/7664111542325005586",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k158",
+   "title": "\"CẬU ƠI!!!!\"",
+   "author": "Mon Kaka",
+   "vibe": "Tông sáng – Chữa lành (VN)",
+   "theme": "gentle",
+   "sport": null,
+   "motive": [
+    "health",
+    "money_tuition"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "vi",
+   "lengthSec": 33,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hoạt hình Doraemon, phụ đề Việt",
+   "assetPath": "assets/reels/k158.mp4",
+   "creditUrl": "https://www.tiktok.com/@mon.kaka00/video/7687597148036402452",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k159",
+   "title": "Mệt vì học thì không sao, hãy nhớ bố mẹ còn làm việc vất vả hơn mỗi ngày",
+   "author": "Cassieeee",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 43,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "heavy_sad"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cha mẹ lao động vất vả, \"dad, I'm tired of school\"",
+   "assetPath": "assets/reels/k159.mp4",
+   "creditUrl": "https://www.tiktok.com/@kindness.core3/video/7673166964407176468",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k160",
+   "title": "today motivation – học vì bố mẹ",
+   "author": "kie’s Study Hub",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 13,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ trên bàn học, \"bố mẹ làm việc vất vả\"",
+   "assetPath": "assets/reels/k160.mp4",
+   "creditUrl": "https://www.tiktok.com/@kiesarchivs/video/7593785897603124488",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k161",
+   "title": "Ba mẹ dầm mưa dãi nắng nuôi mình… không có quyền bỏ cuộc với tương lai",
+   "author": "Study with me 2Am",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 36,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "heavy_sad"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "mẹ chạy xe mưa, chữ Việt về giọt mồ hôi bố mẹ",
+   "assetPath": "assets/reels/k161.mp4",
+   "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7643440748201004306",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k162",
+   "title": "Nhìn hy sinh, vất vả của bố mẹ để quyết tâm phải thành công",
+   "author": "ntk",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 17,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt trên cảnh phố Nhật",
+   "assetPath": "assets/reels/k162.mp4",
+   "creditUrl": "https://www.tiktok.com/@04th6_2006/video/7654301427401051413",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k163",
+   "title": "Remember the sacrifice… one day your success will make them smile with pride",
+   "author": "Ainnul",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 25,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ trên góc học tối, \"nhớ hy sinh của gia đình\"",
+   "assetPath": "assets/reels/k163.mp4",
+   "creditUrl": "https://www.tiktok.com/@eynnoll/video/7657246762893249800",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k164",
+   "title": "“Áp lực lớn nhất mùa thi: sợ ba mẹ thất vọng” – cố gắng vì ba mẹ",
+   "author": "Study with me 2Am",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 35,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "học sinh Việt mùa thi, bố mẹ chờ cổng trường",
+   "assetPath": "assets/reels/k164.mp4",
+   "creditUrl": "https://www.tiktok.com/@studywithme2am/video/7639398725533666567",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k165",
+   "title": "Seeing my mom and dad spend so much money on my education makes me study harder",
+   "author": "star",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 10,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ trên bàn học, \"bố mẹ tốn tiền cho mình học\"",
+   "assetPath": "assets/reels/k165.mp4",
+   "creditUrl": "https://www.tiktok.com/@priv4telive/video/7638771729938074888",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k166",
+   "title": "Đừng để bố mẹ phải thất vọng vì mày",
+   "author": "Tốt Hơn Mỗi Ngày.",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "story",
+   "energy": "intense",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 72,
+   "length": "l",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "anime Naruto (Rock Lee), chữ Việt",
+   "assetPath": "assets/reels/k166.mp4",
+   "creditUrl": "https://www.tiktok.com/@timlaichinhminh_180/video/7642611469435030792",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k167",
+   "title": "I hope one day I can give my parents the life they deserved",
+   "author": "kie’s Study Hub",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 16,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ trên bàn học vàng, hứa đền đáp bố mẹ",
+   "assetPath": "assets/reels/k167.mp4",
+   "creditUrl": "https://www.tiktok.com/@kiesarchivs/video/7691682238013951240",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k168",
+   "title": "Study until your parents beg you to stop",
+   "author": "D",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 11,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "\"study until your parents beg you to stop\", bài điểm cao",
+   "assetPath": "assets/reels/k168.mp4",
+   "creditUrl": "https://www.tiktok.com/@dianasflowerss/video/7707741026563247382",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k169",
+   "title": "POV: “Phía sau bạn là cha mẹ, đừng để họ phải thất vọng”",
+   "author": "lười họcc",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 43,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bàn học có đồng hồ bấm giờ, chữ Việt",
+   "assetPath": "assets/reels/k169.mp4",
+   "creditUrl": "https://www.tiktok.com/@luoihocvocung12/video/7682289094633819412",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k170",
+   "title": "“Động lực lớn nhất là ngày bố mẹ tự hào khi nhắc đến con mình”",
+   "author": "khnh_minhhh",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 21,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "wealth"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "xoè tiền thưởng, bàn học, chữ Việt",
+   "assetPath": "assets/reels/k170.mp4",
+   "creditUrl": "https://www.tiktok.com/@khanh_mhin08/video/7597398915637431559",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k171",
+   "title": "Tấm bằng tốt nghiệp này cũng là của bố mẹ",
+   "author": "Suu_Yii",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "comfort",
+   "lang": "vi",
+   "lengthSec": 22,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "lễ tốt nghiệp, bố mẹ đội mũ cho con",
+   "assetPath": "assets/reels/k171.mp4",
+   "creditUrl": "https://www.tiktok.com/@itmev_277/video/7669245474838367496",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k172",
+   "title": "Hoạt hình: \"Con nhất định phải cố gắng học vì tương lai\"",
+   "author": "NewKeye",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "story",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 131,
+   "length": "xl",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "hoạt hình Việt \"Con nhất định phải cố gắng học\"",
+   "assetPath": "assets/reels/k172.mp4",
+   "creditUrl": "https://www.tiktok.com/@newkeye/video/7670448358393302292",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k173",
+   "title": "Cố lên! Khó khăn rồi sẽ qua, vì tương lai, vì bố mẹ sau này",
+   "author": "r se on.",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "comfort",
+   "lang": "vi",
+   "lengthSec": 27,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt dài trên vở, \"khó khăn rồi sẽ qua\"",
+   "assetPath": "assets/reels/k173.mp4",
+   "creditUrl": "https://www.tiktok.com/@sungngan18/video/7623171367180995860",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k174",
+   "title": "Động lực để mình cố gắng học và không ngừng tiến lên",
+   "author": "Hoàng Ở Quê",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 27,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "heavy_sad"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "con trai bệnh cõng bố mẹ già",
+   "assetPath": "assets/reels/k174.mp4",
+   "creditUrl": "https://www.tiktok.com/@hoangoque1/video/7677140293925244167",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k175",
+   "title": "This time, I study to win for my parents.",
+   "author": "Morph",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "peers"
+   ],
+   "format": "study_with",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 11,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "tay viết bài, \"God, let me win this time\"",
+   "assetPath": "assets/reels/k175.mp4",
+   "creditUrl": "https://www.tiktok.com/@morph.studytok/video/7529911797860633863",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k176",
+   "title": "Study with me – động lực học tập vì bố mẹ",
+   "author": "NãoĐangTải",
+   "vibe": "Gia đình – Học vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "career"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 22,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chữ Việt \"Em ơi học thôi, ba mẹ sắp già rồi\"",
+   "assetPath": "assets/reels/k176.mp4",
+   "creditUrl": "https://www.tiktok.com/@thaydoibanthant02/video/7559724972197842196",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k177",
+   "title": "A man's dream is to give back to their parents",
+   "author": "DaliyMindset",
+   "vibe": "Gia đình – Làm việc vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 50,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "heavy_sad"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đen trắng, con trai tặng nhà cho bố mẹ",
+   "assetPath": "assets/reels/k177.mp4",
+   "creditUrl": "https://www.tiktok.com/@daliygrindmindset/video/7578966010808716547",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k178",
+   "title": "Bố mẹ vất vả mãi… sao mình chưa thành công trước khi bố mẹ già",
+   "author": "yêusựtửtế",
+   "vibe": "Gia đình – Làm việc vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "vi",
+   "lengthSec": 43,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "heavy_sad"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bố mẹ làm phụ hồ, chữ Việt",
+   "assetPath": "assets/reels/k178.mp4",
+   "creditUrl": "https://www.tiktok.com/@yeuthuongtute/video/7633809277651537172",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k179",
+   "title": "My only goal as a son. Soon mom and dad. I promise.",
+   "author": "Noxe",
+   "vibe": "Gia đình – Làm việc vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 15,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "heavy_sad"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "đen trắng, mẹ khóc mở quà",
+   "assetPath": "assets/reels/k179.mp4",
+   "creditUrl": "https://www.tiktok.com/@la_noxe2/video/7700061380237413646",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k180",
+   "title": "Make your father proud.",
+   "author": "rawjohnmalek",
+   "vibe": "Gia đình – Làm việc vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 20,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "bố tự hào, tặng xe",
+   "assetPath": "assets/reels/k180.mp4",
+   "creditUrl": "https://www.tiktok.com/@rawjohnmalek/video/7624264219914931470",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k181",
+   "title": "Ba mẹ đầu tư để bạn không phải sống lại cuộc đời vất vả họ từng sống",
+   "author": "Động Lực Podcast",
+   "vibe": "Gia đình – Làm việc vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "money_tuition"
+   ],
+   "format": "edit",
+   "energy": "calm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 201,
+   "length": "xl",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "long"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "podcast tiếng Việt trên cảnh thiên nhiên",
+   "assetPath": "assets/reels/k181.mp4",
+   "creditUrl": "https://www.tiktok.com/@donglucpodcastt/video/7686837319453773076",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k182",
+   "title": "“Tốc độ thành công phải nhanh hơn tốc độ già đi của bố mẹ” – Hoàng Nam Tiến",
+   "author": "Thay Đổi Tư Duy",
+   "vibe": "Gia đình – Làm việc vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "money_tuition"
+   ],
+   "format": "speech",
+   "energy": "warm",
+   "need": "push",
+   "lang": "vi",
+   "lengthSec": 37,
+   "length": "m",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "doanh nhân Việt nói, phụ đề Việt",
+   "assetPath": "assets/reels/k182.mp4",
+   "creditUrl": "https://www.tiktok.com/@thay.i.t.duy26/video/7697074563351383317",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k183",
+   "title": "Your parents gave you their youth so you could have a future",
+   "author": "RISE DAILY",
+   "vibe": "Gia đình – Làm việc vì bố mẹ",
+   "theme": "family",
+   "sport": null,
+   "motive": [
+    "family",
+    "money_tuition"
+   ],
+   "format": "quote",
+   "energy": "calm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 12,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [
+    "heavy_sad"
+   ],
+   "pinFirst": false,
+   "checked": true,
+   "note": "cảnh đêm sương, \"bố mẹ đang già đi\"",
+   "assetPath": "assets/reels/k183.mp4",
+   "creditUrl": "https://www.tiktok.com/@rise.discipline_/video/7651876706231307541",
+   "codec": "hvc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k184",
+   "title": "True discipline changes how you move…",
+   "author": "JC (yesjcxo)",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 34,
+   "length": "m",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chạy, đấm gió ngoài trời đêm",
+   "assetPath": "assets/reels/k184.mp4",
+   "creditUrl": "https://www.facebook.com/reel/29131617216423139/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k185",
+   "title": "Gym motivation reel",
+   "author": "(gym motivation)",
+   "vibe": "Gym / Thể hình",
+   "theme": "sport",
+   "sport": "gym",
+   "motive": [
+    "health",
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 17,
+   "length": "s",
+   "moment": [
+    "start"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": false,
+   "note": "",
+   "assetPath": "assets/reels/k185.mp4",
+   "creditUrl": "https://www.facebook.com/reel/796100526398080/",
+   "codec": "av01",
+   "iosPlayable": false
+  },
+  {
+   "id": "k186",
+   "title": "Discipline motivation reel",
+   "author": "—",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 8,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": false,
+   "note": "",
+   "assetPath": "assets/reels/k186.mp4",
+   "creditUrl": "https://www.facebook.com/reel/26783296497987908/",
+   "codec": "vp09",
+   "iosPlayable": false
+  },
+  {
+   "id": "k187",
+   "title": "Discipline motivation reel",
+   "author": "—",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 18,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "chống đẩy ở nhà, \"Discipline\"",
+   "assetPath": "assets/reels/k187.mp4",
+   "creditUrl": "https://www.facebook.com/reel/1227370979319377/",
+   "codec": "avc1",
+   "iosPlayable": true
+  },
+  {
+   "id": "k188",
+   "title": "Discipline motivation reel",
+   "author": "—",
+   "vibe": "Kỷ luật / Discipline",
+   "theme": "discipline",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "warm",
+   "need": "both",
+   "lang": "en",
+   "lengthSec": 65,
+   "length": "l",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": false,
+   "note": "",
+   "assetPath": "assets/reels/k188.mp4",
+   "creditUrl": "https://www.facebook.com/reel/2238363686926352/",
+   "codec": "av01",
+   "iosPlayable": false
+  },
+  {
+   "id": "k189",
+   "title": "Never give up reel",
+   "author": "—",
+   "vibe": "Không bỏ cuộc",
+   "theme": "never_give_up",
+   "sport": null,
+   "motive": [
+    "prove_self"
+   ],
+   "format": "edit",
+   "energy": "intense",
+   "need": "push",
+   "lang": "en",
+   "lengthSec": 27,
+   "length": "s",
+   "moment": [
+    "start",
+    "distracted"
+   ],
+   "flags": [],
+   "pinFirst": false,
+   "checked": true,
+   "note": "ghép Elon Musk, tên lửa nổ, \"never quit\"",
+   "assetPath": "assets/reels/k189.mp4",
+   "creditUrl": "https://www.facebook.com/reel/1489094529726978/",
+   "codec": "avc1",
+   "iosPlayable": true
+  }
+ ]
+}

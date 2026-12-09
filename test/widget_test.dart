@@ -124,7 +124,7 @@ void main() {
   });
 
   group('Onboarding', () {
-    testWidgets('Lần đầu mở app: giới thiệu, quiz 7 câu, nhập mục tiêu rồi vào Hôm nay', (
+    testWidgets('Lần đầu mở app: giới thiệu, quiz 9 câu, nhập mục tiêu rồi vào Hôm nay', (
       tester,
     ) async {
       await _pumpApp(tester);
@@ -134,7 +134,7 @@ void main() {
       expect(find.text('Bắt đầu'), findsNothing);
 
       await _skipToQuiz(tester);
-      expect(find.text('Câu 1/7'), findsOneWidget);
+      expect(find.text('Câu 1/9'), findsOneWidget);
       expect(find.text('Điều gì khiến bạn muốn cố gắng nhất?'), findsOneWidget);
 
       await _answerQuiz(tester);
@@ -177,15 +177,15 @@ void main() {
       await _pumpApp(tester);
       await _skipToQuiz(tester);
       await _tap(tester, find.text('Có thu nhập tốt, không phải lo chuyện tiền'));
-      expect(find.text('Câu 2/7'), findsOneWidget);
+      expect(find.text('Câu 2/9'), findsOneWidget);
 
       await _tap(tester, find.text('Quay lại'));
-      expect(find.text('Câu 1/7'), findsOneWidget);
+      expect(find.text('Câu 1/9'), findsOneWidget);
       expect(find.byIcon(AppIcons.check), findsOneWidget);
 
       await _tap(tester, find.text('Được tự quyết định cuộc sống của mình'));
       await _tap(tester, find.text('Làm việc ở đâu, lúc nào là do mình chọn'));
-      for (var i = 0; i < 5; i++) {
+      for (var i = 0; i < 7; i++) {
         await skipQuizQuestion(tester);
       }
       await _tap(tester, find.text('Tiếp tục'));
@@ -212,7 +212,7 @@ void main() {
       expect(find.text('App nào hay kéo bạn đi nhất?'), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Câu 7/7'), findsOneWidget);
+      expect(find.text('Câu 9/9'), findsOneWidget);
 
       await skipQuizQuestion(tester);
       await _tap(tester, find.text('Tiếp tục'));
@@ -252,7 +252,7 @@ void main() {
       expect(find.widgetWithText(Chip, 'Tiền bạc'), findsOneWidget);
 
       await _tap(tester, find.text('Làm lại quiz động lực'));
-      expect(find.text('Câu 1/11'), findsOneWidget);
+      expect(find.text('Câu 1/13'), findsOneWidget);
       await answerFullQuiz(tester);
 
       expect(find.text('Cài đặt'), findsOneWidget);
@@ -278,10 +278,10 @@ void main() {
       await _tap(tester, find.byTooltip('Cài đặt'));
       await _tap(tester, find.text('Làm lại quiz động lực'));
       await _tap(tester, find.text('Có công việc mình thật sự muốn làm'));
-      expect(find.text('Câu 2/11'), findsOneWidget);
+      expect(find.text('Câu 2/13'), findsOneWidget);
 
       await _tap(tester, find.byTooltip('Quay lại'));
-      expect(find.text('Câu 1/11'), findsOneWidget);
+      expect(find.text('Câu 1/13'), findsOneWidget);
 
       await _tap(tester, find.byTooltip('Quay lại'));
       expect(find.text('Cài đặt'), findsOneWidget);
@@ -329,6 +329,7 @@ void main() {
       await _skipToQuiz(tester);
       await _tap(tester, find.text('Có công việc mình thật sự muốn làm'));
       await skipQuizQuestion(tester); // q2
+      await skipQuizQuestion(tester); // q12, the topic question (spec 025)
       expect(find.text('Chọn tối đa 2'), findsOneWidget);
       final next = find.byKey(const ValueKey('quiz-next'));
       expect(tester.widget<FilledButton>(next).onPressed, isNull);
@@ -341,7 +342,7 @@ void main() {
         isSemantics(isSelected: false),
       );
       await _tap(tester, next);
-      expect(find.text('Câu 4/7'), findsOneWidget);
+      expect(find.text('Câu 5/9'), findsOneWidget);
     });
   });
 

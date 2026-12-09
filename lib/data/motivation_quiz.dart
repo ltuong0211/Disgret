@@ -22,6 +22,8 @@ class QuizAnswer {
     this.goal,
     this.flags = const [],
     this.languages = const [],
+    this.topics = const [],
+    this.energies = const [],
   });
 
   /// Stable id stored in the profile, e.g. `q5.journey`. Never reuse an id for another meaning.
@@ -40,6 +42,10 @@ class QuizAnswer {
   final StudyGoal? goal;
   final List<ReelFlag> flags;
   final List<ReelLanguage> languages;
+
+  /// Spec 025: topics (q12) and clip energies (q13) this answer stands for.
+  final List<ReelTopic> topics;
+  final List<ReelEnergy> energies;
 }
 
 class QuizQuestion {
@@ -299,11 +305,56 @@ const _q11 = QuizQuestion(
   ],
 );
 
-/// All 11 questions in design order (asked in this order by "Làm lại quiz động lực").
-const List<QuizQuestion> quizQuestions = [_q1, _q2, _q3, _q4, _q5, _q6, _q7, _q8, _q9, _q10, _q11];
+const _q12 = QuizQuestion(
+  'q12',
+  'Bạn thích xem clip về chủ đề gì?',
+  maxChoices: 3,
+  skipText: 'Chủ đề nào cũng được',
+  [
+    QuizAnswer('q12.study', 'Học tập, thi cử', topics: [ReelTopic.study]),
+    QuizAnswer('q12.sport', 'Thể thao, tập gym', topics: [ReelTopic.sport]),
+    QuizAnswer('q12.neverGiveUp', 'Không bỏ cuộc', topics: [ReelTopic.neverGiveUp]),
+    QuizAnswer('q12.discipline', 'Kỷ luật, thói quen', topics: [ReelTopic.discipline]),
+    QuizAnswer('q12.money', 'Tiền và sự nghiệp', topics: [ReelTopic.money]),
+    QuizAnswer('q12.talk', 'Bài nói của người nổi tiếng', topics: [ReelTopic.talk]),
+    QuizAnswer('q12.stoic', 'Triết lý sống', topics: [ReelTopic.stoic]),
+    QuizAnswer('q12.anime', 'Anime, cảnh phim', topics: [ReelTopic.anime]),
+    QuizAnswer('q12.gentle', 'Nhẹ nhàng, chữa lành', topics: [ReelTopic.gentle]),
+    QuizAnswer('q12.family', 'Gia đình', topics: [ReelTopic.family]),
+  ],
+);
 
-/// Onboarding: the questions that carry the most weight, reasons first.
-const List<QuizQuestion> coreQuestions = [_q1, _q2, _q5, _q7, _q9, _q10, _q11];
+const _q13 = QuizQuestion(
+  'q13',
+  'Lúc cần động lực, bạn muốn clip thế nào?',
+  skipText: 'Tuỳ tâm trạng hôm đó',
+  [
+    QuizAnswer('q13.calm', 'Nhẹ nhàng, chậm rãi', energies: [ReelEnergy.calm]),
+    QuizAnswer('q13.warm', 'Ấm áp, vừa phải', energies: [ReelEnergy.warm]),
+    QuizAnswer('q13.intense', 'Hừng hực, nhạc mạnh', energies: [ReelEnergy.intense]),
+  ],
+);
+
+/// All 13 questions in design order (asked in this order by "Làm lại quiz động lực").
+const List<QuizQuestion> quizQuestions = [
+  _q1,
+  _q2,
+  _q3,
+  _q4,
+  _q5,
+  _q6,
+  _q7,
+  _q8,
+  _q9,
+  _q10,
+  _q11,
+  _q12,
+  _q13,
+];
+
+/// Onboarding: the questions that carry the most weight, reasons first. Spec 025 adds the topic
+/// (q12) and energy (q13) questions so the first clips fit better.
+const List<QuizQuestion> coreQuestions = [_q1, _q2, _q12, _q5, _q13, _q7, _q9, _q10, _q11];
 
 /// "Giúp app hiểu bạn hơn".
 const List<QuizQuestion> extraQuestions = [_q3, _q4, _q6, _q8];

@@ -942,6 +942,10 @@ class AppIcons {
   static const IconData quizGoal = Icons.flag_outlined;
   static const IconData quizAvoid = Icons.visibility_off_outlined;
   static const IconData quizUnsure = Icons.help_outline_rounded;
+  static const IconData quizTopic = Icons.interests_outlined;
+  static const IconData quizEnergy = Icons.bolt_rounded;
+  static const IconData notForMe = Icons.thumb_down_alt_outlined;
+  static const IconData hiddenReels = Icons.visibility_off_outlined;
 
   /// 5.4 Góc của Gret: the wardrobe button and pearls.
   static const IconData wardrobe = Icons.checkroom_rounded;

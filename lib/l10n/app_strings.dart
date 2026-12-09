@@ -376,6 +376,17 @@ class AppStrings {
   static const String profileReasons = 'Động lực chính';
   static const String profileFormats = 'Dạng video bạn thích';
   static const String profileTone = 'Kiểu cú hích';
+
+  // Spec 025: topics, energy and hidden clips.
+  static const String profileTopics = 'Chủ đề bạn thích';
+  static const String profileEnergy = 'Năng lượng clip';
+  static const String notForMe = 'Không hợp';
+  static const String notForMeHint = 'Ẩn clip này, không gợi ý lại';
+  static const String reelHidden = 'Đã ẩn clip này. Lần sau sẽ là clip khác.';
+  static const String hiddenReelsTitle = 'Clip bạn đã ẩn';
+  static String hiddenReelsSubtitle(int count) =>
+      count == 0 ? 'Chưa ẩn clip nào' : '$count clip sẽ không được gợi ý';
+  static const String hiddenReelsShowAgain = 'Hiện lại';
   static String quizSaved(String reasons) => 'Động lực chính của bạn: $reasons';
   static const String quizExtraSaved = 'Đã cập nhật hồ sơ, reel sẽ hợp với bạn hơn';
 

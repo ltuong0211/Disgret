@@ -103,6 +103,13 @@ class SettingsScreen extends ConsumerWidget {
             ),
           if (preferences.tone != VideoTone.unknown)
             _ProfileChips(label: AppStrings.profileTone, values: [preferences.tone.label]),
+          if (preferences.topics.isNotEmpty)
+            _ProfileChips(
+              label: AppStrings.profileTopics,
+              values: [for (final topic in preferences.topics) topic.label],
+            ),
+          if (preferences.energy != ReelEnergy.unknown)
+            _ProfileChips(label: AppStrings.profileEnergy, values: [preferences.energy.label]),
           // 1.1 Làm lại quiz để đổi hồ sơ động lực; phần phụ giúp app hiểu thêm.
           Align(
             alignment: Alignment.centerLeft,
@@ -119,6 +126,21 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: const Text(AppStrings.quizExtraSubtitle),
               trailing: const Icon(AppIcons.next),
               onTap: () => context.push(AppRoutes.quizExtra),
+            ),
+          ),
+          // 1.3 Clips marked "Không hợp" (spec 025).
+          Card(
+            child: ListTile(
+              key: const ValueKey('hidden-reels'),
+              leading: const Icon(AppIcons.hiddenReels),
+              title: const Text(AppStrings.hiddenReelsTitle),
+              subtitle: Text(AppStrings.hiddenReelsSubtitle(profile?.hiddenReelIds.length ?? 0)),
+              trailing: (profile?.hiddenReelIds.isEmpty ?? true)
+                  ? null
+                  : TextButton(
+                      onPressed: () => ref.read(profileProvider.notifier).unhideAllReels(),
+                      child: const Text(AppStrings.hiddenReelsShowAgain),
+                    ),
             ),
           ),
           const SizedBox(height: AppSpacing.sm),

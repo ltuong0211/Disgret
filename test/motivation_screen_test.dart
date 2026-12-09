@@ -114,6 +114,27 @@ void main() {
     await Hive.close();
   });
 
+  group('"Không hợp" (spec 025)', () {
+    testWidgets('Hides the clip for good and plays the next one', (tester) async {
+      await _seedProfile();
+      await _open(tester);
+      expect(player.playingAssets, [_r1]);
+
+      await tapAndSettle(tester, find.byKey(const ValueKey('reel-not-for-me')));
+
+      expect(ProfileRepository().profile?.hiddenReelIds, ['r1']);
+      expect(find.text('Đã ẩn clip này. Lần sau sẽ là clip khác.'), findsOneWidget);
+      expect(find.text(_titleR3), findsOneWidget);
+      expect(player.playingAssets, [_r3]);
+      expect(_watchEvents().map((event) => event.meta[ReelWatchMeta.reelId]), ['r1']);
+
+      // The next opening never brings r1 back.
+      await _close(tester);
+      await _pushMotivation(tester);
+      expect(find.text(_titleR1), findsNothing);
+    });
+  });
+
   group('Whole video on a blurred background', () {
     const phone = Size(411, 914);
     const portrait = Size(720, 1280);
