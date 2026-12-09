@@ -29,7 +29,7 @@ List<Session> _readSessions(Ref ref) {
   try {
     return ref.read(sessionRepositoryProvider).getAll();
   } on Object catch (error) {
-    debugPrint('Góc của Gret: sessions unreadable, counting no pearls ($error)');
+    debugPrint('Góc của Dizzy: sessions unreadable, counting no pearls ($error)');
     return const [];
   }
 }
@@ -50,7 +50,7 @@ List<Event> _readEvents(Ref ref) {
   try {
     return ref.read(eventRepositoryProvider).getAll();
   } on Object catch (error) {
-    debugPrint('Góc của Gret: events unreadable, counting no returns ($error)');
+    debugPrint('Góc của Dizzy: events unreadable, counting no returns ($error)');
     return const [];
   }
 }

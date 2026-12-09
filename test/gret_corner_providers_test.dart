@@ -74,7 +74,7 @@ void main() {
     await Hive.close();
   });
 
-  test('a new user has no pearls, home sea, Gret and nothing worn', () {
+  test('a new user has no pearls, home sea, Dizzy and nothing worn', () {
     expect(balance(), 0);
     final state = container.read(gretCornerProvider);
     expect(state.sea, SeaPlace.home);
@@ -135,7 +135,7 @@ void main() {
     expect(GretCornerRepository().sea, SeaPlace.coral);
   });
 
-  test('the crab costs 300 pearls; another mascot hides Gret\'s outfit', () async {
+  test('the crab costs 300 pearls; another mascot hides Dizzy\'s outfit', () async {
     await study([1500, 100]); // 300 + 20 pearls
     await corner().obtain('pink_bow');
     await corner().wear('pink_bow');

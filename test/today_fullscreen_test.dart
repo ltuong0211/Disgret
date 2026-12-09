@@ -59,7 +59,7 @@ void main() {
   Rect rectOf(WidgetTester tester, Finder finder) => tester.getRect(finder.first);
 
   group('The sea fills Hôm nay (US1, FR-001, FR-002)', () {
-    testWidgets('the sea fills the screen and stays put while the cards scroll, Gret too', (
+    testWidgets('the sea fills the screen and stays put while the cards scroll, Dizzy too', (
       tester,
     ) async {
       await withPlan();
@@ -102,7 +102,7 @@ void main() {
       expect(seaTicking(), isTrue);
     });
 
-    testWidgets('Gret swims in the upper part and the cards start below Gret', (tester) async {
+    testWidgets('Dizzy swims in the upper part and the cards start below Dizzy', (tester) async {
       await withPlan();
       await openApp(tester);
 
@@ -111,7 +111,7 @@ void main() {
       expect(rectOf(tester, find.byType(ClarityCard)).top, greaterThan(gret.bottom));
     });
 
-    testWidgets('tapping Gret through the empty space still makes Gret talk', (tester) async {
+    testWidgets('tapping Dizzy through the empty space still makes Dizzy talk', (tester) async {
       await withPlan();
       await openApp(tester);
 

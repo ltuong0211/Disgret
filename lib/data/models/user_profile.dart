@@ -10,7 +10,6 @@ class UserProfile {
     this.demoMode = false,
     this.displayName = '',
     this.quizAnswers = const {},
-    this.hiddenReelIds = const [],
   });
 
   static const int defaultReelLength = 30;
@@ -44,10 +43,6 @@ class UserProfile {
   /// none; their [motivationTypes] are kept.
   final QuizAnswers quizAnswers;
 
-  /// 1.3 Clips the user marked "Không hợp" (spec 025): never recommended again until the user
-  /// shows them again from Cài đặt.
-  final List<String> hiddenReelIds;
-
   /// What the answers say about the reels this user likes (quiz-and-tags-design.md §5.1).
   ReelPreferences get preferences =>
       ReelPreferences.fromAnswers(quizAnswers, legacyTypes: motivationTypes);
@@ -57,14 +52,12 @@ class UserProfile {
     bool? demoMode,
     String? displayName,
     QuizAnswers? quizAnswers,
-    List<String>? hiddenReelIds,
   }) => UserProfile(
     motivationTypes: motivationTypes ?? this.motivationTypes,
     preferredReelLength: preferredReelLength,
     demoMode: demoMode ?? this.demoMode,
     displayName: displayName ?? this.displayName,
     quizAnswers: quizAnswers ?? this.quizAnswers,
-    hiddenReelIds: hiddenReelIds ?? this.hiddenReelIds,
   );
 
   Map<String, dynamic> toMap() => {
@@ -73,7 +66,6 @@ class UserProfile {
     'demoMode': demoMode,
     'displayName': displayName,
     'quizAnswers': quizAnswers,
-    'hiddenReelIds': hiddenReelIds,
   };
 
   factory UserProfile.fromMap(Map<String, dynamic> map) => UserProfile(
@@ -85,7 +77,5 @@ class UserProfile {
     // Profiles saved before the name existed have none.
     displayName: map['displayName'] as String? ?? '',
     quizAnswers: ReelPreferences.answersFromMap(map['quizAnswers']),
-    // Profiles saved before spec 025 have no hidden clips.
-    hiddenReelIds: (map['hiddenReelIds'] as List? ?? const []).whereType<String>().toList(),
   );
 }

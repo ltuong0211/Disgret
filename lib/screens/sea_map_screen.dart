@@ -154,7 +154,7 @@ class _SeaMapScreenState extends ConsumerState<SeaMapScreen> with SingleTickerPr
       ..showSnackBar(SnackBar(content: Text(AppStrings.mapDiscoverHint(point.habit.name))));
   }
 
-  /// A bought sea's island (spec 014): make it Gret's sea.
+  /// A bought sea's island (spec 014): make it Dizzy's sea.
   void _showSea(SeaPlace place) {
     showModalBottomSheet<void>(
       context: context,
@@ -535,7 +535,7 @@ class _Landmark extends StatelessWidget {
   }
 }
 
-/// A bought sea's island: its name and the one action, making it Gret's sea (spec 014).
+/// A bought sea's island: its name and the one action, making it Dizzy's sea (spec 014).
 class _SeaIslandSheet extends ConsumerWidget {
   const _SeaIslandSheet({required this.place});
 

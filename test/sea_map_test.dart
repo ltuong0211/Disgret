@@ -101,7 +101,7 @@ void main() {
     expect(SeaMap.stageFor(200), JourneyStage.formed);
   });
 
-  test('Gret stands in the region of the latest habit, else the first region', () {
+  test('Dizzy stands in the region of the latest habit, else the first region', () {
     final habits = [_habit('a', 'g1'), _habit('x', 'g2')];
     expect(_build(habits: habits, latest: 'x').gretGoalId, 'g2');
     expect(_build(habits: habits, latest: 'gone').gretGoalId, 'g1');

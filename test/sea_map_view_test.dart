@@ -172,7 +172,7 @@ void main() {
     );
   });
 
-  testWidgets('Gret stands on the map in the region studied last', (tester) async {
+  testWidgets('Dizzy stands on the map in the region studied last', (tester) async {
     await saveHabit('h1', 'g1', 'Ôn bài');
     await saveHabit('h3', 'g2', 'Nghe podcast');
     await doneOn('h3', 1);
@@ -184,7 +184,7 @@ void main() {
     expect((gret - ielts).distance, lessThan((gret - math).distance));
   });
 
-  testWidgets('the map opens on Gret\'s island; + zooms in, "Về chỗ Gret" comes back', (
+  testWidgets('the map opens on Dizzy\'s island; + zooms in, "Về chỗ Dizzy" comes back', (
     tester,
   ) async {
     await saveHabit('h1', 'g1', 'Ôn bài');
@@ -198,7 +198,7 @@ void main() {
         .getMaxScaleOnAxis();
     expect(scale(), closeTo(1, 1e-6));
     final gret = tester.getCenter(find.byKey(const ValueKey('map-gret')));
-    expect(gret.dx, inInclusiveRange(0, _phone.width), reason: 'Gret is on screen');
+    expect(gret.dx, inInclusiveRange(0, _phone.width), reason: 'Dizzy is on screen');
 
     await tapAndSettle(tester, find.byTooltip(AppStrings.mapZoomIn));
     expect(scale(), closeTo(1.4, 1e-6));
@@ -210,7 +210,9 @@ void main() {
     expect(scale(), closeTo(1, 1e-6));
   });
 
-  testWidgets('− zooms out around the middle of the screen and keeps Gret in view', (tester) async {
+  testWidgets('− zooms out around the middle of the screen and keeps Dizzy in view', (
+    tester,
+  ) async {
     await saveHabit('h1', 'g1', 'Ôn bài');
     await doneOn('h1', 1);
     await openMap(tester);

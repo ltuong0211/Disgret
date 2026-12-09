@@ -182,6 +182,8 @@ class _DoseViewState extends ConsumerState<_DoseView> {
       now: ref.read(clockProvider)(),
       // Spec 025: every opening draws a new, shuffled dose.
       random: ref.read(reelRandomProvider),
+      // Spec 026: gentler clips on a bad morning.
+      mood: ref.read(todayMoodProvider),
     );
     _dose = MotivationDose(context: widget.reelContext, playlist: playlist);
 
@@ -348,21 +350,6 @@ class _DoseViewState extends ConsumerState<_DoseView> {
     _loadController(_dose.index + 1);
   }
 
-  /// "Không hợp" (spec 025): the clip is hidden for good, then the next one plays, or the end
-  /// card shows when it was the last one.
-  Future<void> _notForMe() async {
-    final reel = _dose.current;
-    if (reel == null) return;
-    _current?.pause();
-    _saveWatch(force: true);
-    await ref.read(profileProvider.notifier).hideReel(reel.id);
-    if (!mounted) return;
-    ScaffoldMessenger.maybeOf(context)
-        ?.showSnackBar(const SnackBar(content: Text(AppStrings.reelHidden)));
-    setState(_dose.videoEnded);
-    if (_dose.canGoNext) _next();
-  }
-
   /// Close button or system Back.
   void _leave() {
     _current?.pause();
@@ -469,7 +456,6 @@ class _DoseViewState extends ConsumerState<_DoseView> {
                         : _ReelInfo(
                             reel: reel,
                             onBackToSession: _dose.isDistracted ? _backToSession : null,
-                            onNotForMe: _notForMe,
                           ),
                   ),
               ],
@@ -527,11 +513,10 @@ class _TopBar extends StatelessWidget {
 
 /// Title and tags of the playing reel; after a distraction also "Quay lại học".
 class _ReelInfo extends StatelessWidget {
-  const _ReelInfo({required this.reel, required this.onBackToSession, required this.onNotForMe});
+  const _ReelInfo({required this.reel, required this.onBackToSession});
 
   final Reel reel;
   final VoidCallback? onBackToSession;
-  final VoidCallback onNotForMe;
 
   @override
   Widget build(BuildContext context) {
@@ -547,19 +532,6 @@ class _ReelInfo extends StatelessWidget {
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.xs,
           children: [for (final tag in reel.tags) _Pill(label: tag.label)],
-        ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Tooltip(
-            message: AppStrings.notForMeHint,
-            child: TextButton.icon(
-              key: const ValueKey('reel-not-for-me'),
-              style: TextButton.styleFrom(foregroundColor: AppColors.onVideoSecondary),
-              icon: const Icon(AppIcons.notForMe, size: 18),
-              label: const Text(AppStrings.notForMe),
-              onPressed: onNotForMe,
-            ),
-          ),
         ),
         if (onBack != null) ...[
           const SizedBox(height: AppSpacing.md),

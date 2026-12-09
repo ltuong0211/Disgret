@@ -24,40 +24,43 @@ class AppColors {
   static const Color sun = Color(0xFFFFC93C);
   static const Color onSun = Color(0xFF5C3D00);
 
+  // 5.2 Spec 026 palette from the Claude Design canvas: warm stone + slate ink, green for "done".
   // Chế độ tối.
-  static const Color darkBackground = Color(0xFF07111F);
-  static const Color darkSurface = Color(0xFF0F1C2E);
-  static const Color darkDivider = Color(0xFF1F3350);
-  static const Color darkText = Color(0xFFE8F1FF);
-  static const Color darkTextSecondary = Color(0xFF8FA3BF);
-  static const Color darkPrimary = Color(0xFF1B6ED4);
-  static const Color darkLink = Color(0xFF6CB6FF);
-  static const Color darkAccent = Color(0xFF4DD0E1);
-  static const Color darkError = Color(0xFFF2B8B5);
+  static const Color darkBackground = Color(0xFF0E1214);
+  static const Color darkSurface = Color(0xFF161C1F);
+  static const Color darkDivider = Color(0xFF263034);
+  static const Color darkText = Color(0xFFE7EBEB);
+  static const Color darkTextSecondary = Color(0xFFA3ACAE);
+  static const Color darkPrimary = Color(0xFFE7EBEB);
+  static const Color darkOnPrimary = Color(0xFF0E1214);
+  static const Color darkLink = Color(0xFF8CC0C9);
+  static const Color darkAccent = Color(0xFF4CB46A);
+  static const Color darkError = Color(0xFFE7766D);
 
   // Chế độ sáng.
-  static const Color lightBackground = Color(0xFFF3F8FD);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightDivider = Color(0xFFD8E4F0);
-  static const Color lightText = Color(0xFF0B0F17);
-  static const Color lightTextSecondary = Color(0xFF56677F);
-  static const Color lightPrimary = Color(0xFF1565C0);
-  static const Color lightLink = Color(0xFF0D47A1);
-  static const Color lightAccent = Color(0xFF0097A7);
-  static const Color lightError = Color(0xFFB3261E);
+  static const Color lightBackground = Color(0xFFEFEDE8);
+  static const Color lightSurface = Color(0xFFF8F7F4);
+  static const Color lightDivider = Color(0xFFE2DFD8);
+  static const Color lightText = Color(0xFF1C2326);
+  static const Color lightTextSecondary = Color(0xFF5F6668);
+  static const Color lightPrimary = Color(0xFF1F3238);
+  static const Color lightOnPrimary = Color(0xFFF3F5F4);
+  static const Color lightLink = Color(0xFF34535A);
+  static const Color lightAccent = Color(0xFF2F7D46);
+  static const Color lightError = Color(0xFFC2453D);
 
-  // Lịch nhiệt 4 mức (heat0 = ít nhất, heat3 = nhiều nhất).
+  // Lịch nhiệt 4 mức (heat0 = ít nhất, heat3 = nhiều nhất), in the "done" green.
   static const List<Color> darkHeat = [
-    Color(0xFF10233D),
-    Color(0xFF174A80),
-    Color(0xFF1B6ED4),
-    Color(0xFF4DD0E1),
+    Color(0xFF1F272A),
+    Color(0xFF24502F),
+    Color(0xFF2F7D46),
+    Color(0xFF4CB46A),
   ];
   static const List<Color> lightHeat = [
-    Color(0xFFE3F2FD),
-    Color(0xFF90CAF9),
-    Color(0xFF42A5F5),
-    Color(0xFF1565C0),
+    Color(0xFFE8E5DF),
+    Color(0xFFB9DDC3),
+    Color(0xFF6DBE84),
+    Color(0xFF2F7D46),
   ];
 
   /// Lấy 4 màu lịch nhiệt theo chế độ sáng/tối hiện tại.
@@ -467,10 +470,18 @@ class AppButton {
 }
 
 /// 5.2 Font families declared in pubspec.yaml (spec 011).
+/// 1.5 Morning mood card (spec 026).
+class AppMood {
+  AppMood._();
+
+  static const double mascotSize = 56;
+}
+
 class AppFonts {
   AppFonts._();
 
-  static const String heading = 'Baloo2';
+  /// Spec 026: the canvas uses one clean sans for everything; Nunito (bundled) stands in for it.
+  static const String heading = 'Nunito';
   static const String body = 'Nunito';
 }
 
@@ -944,8 +955,6 @@ class AppIcons {
   static const IconData quizUnsure = Icons.help_outline_rounded;
   static const IconData quizTopic = Icons.interests_outlined;
   static const IconData quizEnergy = Icons.bolt_rounded;
-  static const IconData notForMe = Icons.thumb_down_alt_outlined;
-  static const IconData hiddenReels = Icons.visibility_off_outlined;
 
   /// 5.4 Góc của Gret: the wardrobe button and pearls.
   static const IconData wardrobe = Icons.checkroom_rounded;
@@ -1068,7 +1077,7 @@ class AppTheme {
   static const ColorScheme _lightScheme = ColorScheme(
     brightness: Brightness.light,
     primary: AppColors.lightPrimary,
-    onPrimary: AppColors.white,
+    onPrimary: AppColors.lightOnPrimary,
     // Links and selected items use a deeper blue so they read on the light background.
     secondary: AppColors.lightLink,
     onSecondary: AppColors.white,
@@ -1092,7 +1101,7 @@ class AppTheme {
   static const ColorScheme _darkScheme = ColorScheme(
     brightness: Brightness.dark,
     primary: AppColors.darkPrimary,
-    onPrimary: AppColors.white,
+    onPrimary: AppColors.darkOnPrimary,
     secondary: AppColors.darkLink,
     onSecondary: AppColors.darkBackground,
     tertiary: AppColors.darkAccent,
@@ -1130,7 +1139,7 @@ class AppTheme {
       );
     }
 
-    const heading = FontWeight.w700;
+    const heading = FontWeight.w800;
     const title = FontWeight.w600;
     const body = FontWeight.w400;
     const label = FontWeight.w700;

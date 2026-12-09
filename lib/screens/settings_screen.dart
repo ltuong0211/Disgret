@@ -128,21 +128,6 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => context.push(AppRoutes.quizExtra),
             ),
           ),
-          // 1.3 Clips marked "Không hợp" (spec 025).
-          Card(
-            child: ListTile(
-              key: const ValueKey('hidden-reels'),
-              leading: const Icon(AppIcons.hiddenReels),
-              title: const Text(AppStrings.hiddenReelsTitle),
-              subtitle: Text(AppStrings.hiddenReelsSubtitle(profile?.hiddenReelIds.length ?? 0)),
-              trailing: (profile?.hiddenReelIds.isEmpty ?? true)
-                  ? null
-                  : TextButton(
-                      onPressed: () => ref.read(profileProvider.notifier).unhideAllReels(),
-                      child: const Text(AppStrings.hiddenReelsShowAgain),
-                    ),
-            ),
-          ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'Độ dài reel ưa thích: '

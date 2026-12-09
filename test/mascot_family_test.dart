@@ -68,8 +68,12 @@ void main() {
 
   group('Styles', () {
     testWidgets('MascotView follows MascotStyleScope, 3D mềm without one', (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: MascotView(mood: MascotMood.happy)));
-      expect(_svg('assets/mascot/soft/body_gret.svg'), findsOneWidget);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: MascotView(mood: MascotMood.happy, species: MascotSpecies.crab),
+        ),
+      );
+      expect(_svg('assets/mascot/soft/body_crab.svg'), findsOneWidget);
 
       await tester.pumpWidget(
         const MaterialApp(
@@ -77,15 +81,36 @@ void main() {
             style: MascotStyle.flat,
             child: Column(
               children: [
-                MascotView(mood: MascotMood.happy),
-                MascotView(mood: MascotMood.happy, style: MascotStyle.classic),
+                MascotView(mood: MascotMood.happy, species: MascotSpecies.crab),
+                MascotView(
+                  mood: MascotMood.happy,
+                  species: MascotSpecies.crab,
+                  style: MascotStyle.classic,
+                ),
               ],
             ),
           ),
         ),
       );
-      expect(_svg('assets/mascot/flat/body_gret.svg'), findsOneWidget);
-      expect(_svg('assets/mascot/gret/body.svg'), findsOneWidget, reason: 'style overrides');
+      expect(_svg('assets/mascot/flat/body_crab.svg'), findsOneWidget);
+      expect(_svg('assets/mascot/crab/body.svg'), findsOneWidget, reason: 'style overrides');
+    });
+
+    testWidgets('The app mascot is Dizzy, one drawing per mood (spec 026)', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Column(
+            children: [
+              MascotView(mood: MascotMood.happy, size: 60),
+              MascotView(mood: MascotMood.sad, size: 60),
+              MascotView(mood: MascotMood.sleeping, size: 60),
+            ],
+          ),
+        ),
+      );
+      expect(_svg('assets/mascot/dizzy/calm.svg'), findsOneWidget);
+      expect(_svg('assets/mascot/dizzy/sad.svg'), findsOneWidget);
+      expect(_svg('assets/mascot/dizzy/sleep.svg'), findsOneWidget);
     });
 
     test('an unknown stored style reads as 3D mềm', () async {
@@ -96,7 +121,7 @@ void main() {
       expect(GretCornerRepository().style, MascotStyle.flat);
     });
 
-    testWidgets('Nét vẽ in Góc của Gret redraws every mascot and is kept', (tester) async {
+    testWidgets('Nét vẽ in Góc của Dizzy redraws every mascot and is kept', (tester) async {
       await openMascots(tester);
       expect(find.text(AppStrings.cornerStyleTitle), findsOneWidget);
 
@@ -106,7 +131,8 @@ void main() {
       expect(_svg('assets/mascot/soft/body_crab.svg'), findsNothing);
 
       await tapAndSettle(tester, find.byTooltip('Quay lại'));
-      expect(_svg('assets/mascot/flat/body_gret.svg'), findsOneWidget);
+      // Dizzy is one drawing and does not change with the style (spec 026).
+      expect(_svg('assets/mascot/dizzy/calm.svg'), findsWidgets);
     });
   });
 
@@ -196,7 +222,7 @@ void main() {
       expect(GretEmotes.reachedMilestone(const {}, {'h1': 1}), isFalse);
     });
 
-    testWidgets('tapping Gret on Hôm nay shows love, every third tap a wink', (tester) async {
+    testWidgets('tapping Dizzy on Hôm nay shows love, every third tap a wink', (tester) async {
       await pumpApp(tester, size: _phone, clock: () => now);
       MascotMood mood() => tester.widget<SeaScene>(find.byType(SeaScene)).mood;
       final before = mood();

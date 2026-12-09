@@ -2,6 +2,7 @@
 // Toàn bộ là hàm thuần: cùng dữ liệu vào luôn cho cùng kết quả, nên dễ giải thích và dễ test.
 import 'dart:math';
 
+import '../data/daily_mood.dart';
 import '../data/models/event.dart';
 import '../data/models/motivation_type.dart';
 import '../data/models/reel.dart';
@@ -53,6 +54,11 @@ class ReelRecommender {
   static const double drawTemperature = 2;
   static const double sameSourceFactor = 0.25;
 
+  /// Spec 026: on a Rất tệ / Tệ morning, intense clips lose this many points and clips with a
+  /// sad or loud flag are not shown.
+  static const int lowMoodIntensePenalty = 4;
+  static const Set<ReelFlag> lowMoodFlags = {ReelFlag.sad, ReelFlag.loud};
+
   /// At most this many reason or theme matches count.
   static const int maxMatches = 2;
 
@@ -62,14 +68,8 @@ class ReelRecommender {
   /// Themes that bring a user back after a distraction (§5.3 context bonus).
   static const Set<ReelTheme> distractedThemes = {ReelTheme.digitalDetox, ReelTheme.startSmall};
 
-  /// §5.2: a reel with a flag or language the user never wants to see is never shown, nor one
-  /// the user marked "Không hợp" (spec 025).
-  static bool isAvoided(
-    Reel reel,
-    ReelPreferences preferences, {
-    Set<String> hiddenIds = const {},
-  }) =>
-      hiddenIds.contains(reel.id) ||
+  /// §5.2: a reel with a flag or language the user never wants to see is never shown.
+  static bool isAvoided(Reel reel, ReelPreferences preferences) =>
       reel.flags.any(preferences.avoidFlags.contains) ||
       preferences.avoidLanguages.contains(reel.language);
 
@@ -128,6 +128,7 @@ class ReelRecommender {
     DateTime? now,
     int? limit,
     Random? random,
+    DailyMood? mood,
   }) {
     final currentTime = now ?? DateTime.now();
     final watched = history
@@ -145,10 +146,13 @@ class ReelRecommender {
 
     final motivationTypes = profile?.motivationTypes ?? const <MotivationType>[];
     final preferences = profile?.preferences ?? ReelPreferences.none;
-    final hiddenIds = {...?profile?.hiddenReelIds};
+    final lowMood = mood?.isLow ?? false;
     final allowed = reels
-        .where((reel) => !isAvoided(reel, preferences, hiddenIds: hiddenIds))
+        .where((reel) => !isAvoided(reel, preferences))
+        .where((reel) => !lowMood || !reel.flags.any(lowMoodFlags.contains))
         .toList();
+    int moodPoints(Reel reel) =>
+        lowMood && reel.energy == ReelEnergy.intense ? -lowMoodIntensePenalty : 0;
     if (random != null) {
       return _shuffled(
         allowed,
@@ -157,14 +161,16 @@ class ReelRecommender {
         now: currentTime,
         count: limit ?? limitFor(context),
         random: random,
-        scoreOf: (reel) => score(
-          reel,
-          motivationTypes: motivationTypes,
-          recentlyWatchedIds: recentlyWatchedIds,
-          lastWatchedId: lastWatchedId,
-          preferences: preferences,
-          context: context,
-        ),
+        scoreOf: (reel) =>
+            score(
+              reel,
+              motivationTypes: motivationTypes,
+              recentlyWatchedIds: recentlyWatchedIds,
+              lastWatchedId: lastWatchedId,
+              preferences: preferences,
+              context: context,
+            ) +
+            moodPoints(reel),
       );
     }
     final pinned = allowed.where((reel) => reel.pinFirst.contains(context)).toList();
@@ -173,14 +179,16 @@ class ReelRecommender {
         .toList();
     final points = {
       for (final reel in candidates)
-        reel.id: score(
-          reel,
-          motivationTypes: motivationTypes,
-          recentlyWatchedIds: recentlyWatchedIds,
-          lastWatchedId: lastWatchedId,
-          preferences: preferences,
-          context: context,
-        ),
+        reel.id:
+            moodPoints(reel) +
+            score(
+              reel,
+              motivationTypes: motivationTypes,
+              recentlyWatchedIds: recentlyWatchedIds,
+              lastWatchedId: lastWatchedId,
+              preferences: preferences,
+              context: context,
+            ),
     };
 
     final ranked = [...candidates]

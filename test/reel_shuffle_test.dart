@@ -1,4 +1,4 @@
-// 1.3 Spec 025: shuffled dose, anti-repeat, "Không hợp", topic and energy points.
+// 1.3 Spec 025: shuffled dose, anti-repeat, topic and energy points.
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -21,13 +21,8 @@ Event _watched(String reelId, DateTime time) => Event(
   meta: {ReelWatchMeta.reelId: reelId, ReelWatchMeta.secondsWatched: 10},
 );
 
-UserProfile _profile({QuizAnswers answers = const {}, List<String> hidden = const []}) =>
-    UserProfile(
-      motivationTypes: const [],
-      preferredReelLength: 30,
-      quizAnswers: answers,
-      hiddenReelIds: hidden,
-    );
+UserProfile _profile({QuizAnswers answers = const {}}) =>
+    UserProfile(motivationTypes: const [], preferredReelLength: 30, quizAnswers: answers);
 
 /// Simulates [openings] openings of the motivation step, one every [gap], watching every clip.
 List<String> _simulate({
@@ -130,24 +125,7 @@ void main() {
     });
   });
 
-  group('Answers and "Không hợp" (spec 025)', () {
-    test('Hidden clips are never shown, in either mode', () {
-      final hidden = [for (final reel in catalogReels.take(150)) reel.id];
-      final recommender = ReelRecommender(catalogReels);
-      for (var seed = 0; seed < 20; seed++) {
-        final dose = recommender.recommend(
-          _profile(hidden: hidden),
-          ReelContext.start,
-          const [],
-          now: _now,
-          random: Random(seed),
-        );
-        expect(dose.where((reel) => hidden.contains(reel.id)), isEmpty);
-      }
-      final fixed = recommender.recommend(_profile(hidden: hidden), ReelContext.start, const []);
-      expect(fixed.where((reel) => hidden.contains(reel.id)), isEmpty);
-    });
-
+  group('Answers (spec 025)', () {
     test('Chosen topics come up far more often than in the catalogue', () {
       final profile = _profile(
         answers: const {
@@ -188,13 +166,6 @@ void main() {
       });
       expect(preferences.topics, {ReelTopic.study, ReelTopic.anime});
       expect(preferences.energy, ReelEnergy.intense);
-    });
-
-    test('Profiles from before spec 025 read with no hidden clips; the list round-trips', () {
-      final old = UserProfile.fromMap({'motivationTypes': <String>[], 'preferredReelLength': 30});
-      expect(old.hiddenReelIds, isEmpty);
-      final saved = UserProfile.fromMap(_profile(hidden: ['k007']).toMap());
-      expect(saved.hiddenReelIds, ['k007']);
     });
   });
 }

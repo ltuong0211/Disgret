@@ -140,7 +140,7 @@ void main() {
 
     test('eight friends, six of them earned by studying', () {
       expect(GretCornerCatalog.mascots.map((mascot) => mascot.name), [
-        'Gret',
+        'Dizzy',
         'Bơ',
         'Tép',
         'Phồng',

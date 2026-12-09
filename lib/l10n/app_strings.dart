@@ -18,10 +18,10 @@ class AppStrings {
   static const String holdLonger = 'Giữ lâu hơn một chút nhé';
   static const String holdTop = 'Giữ để';
   static const String holdMore = 'Học thêm';
-  static const List<String> holdLines = ['Gret đang khởi động…', 'Hít một hơi…', 'Vào biển!'];
+  static const List<String> holdLines = ['Dizzy đang khởi động…', 'Hít một hơi…', 'Vào biển!'];
   static const String holdSemantics = 'Giữ nút để bắt đầu học. Chạm hai lần để bắt đầu ngay.';
   static const String shortcutMap = 'Bản đồ';
-  static const String shortcutCorner = 'Góc Gret';
+  static const String shortcutCorner = 'Góc Dizzy';
   static const String shortcutReminders = 'Nhắc giờ';
   static const String shortcutProgress = 'Tiến độ';
   static const String todayTasks = 'Việc hôm nay';
@@ -60,11 +60,11 @@ class AppStrings {
   static String demoHint(int seconds) => 'Chế độ demo: 1 phút chỉ dài $seconds giây';
 
   // ---------- 5.1 Tên gọi (spec 007) ----------
-  static const String nameQuestion = 'Bạn muốn Gret gọi bạn là gì?';
+  static const String nameQuestion = 'Bạn muốn Dizzy gọi bạn là gì?';
   static const String nameLabel = 'Tên gọi';
   static const String nameHint = 'Biệt danh cũng được, để trống cũng không sao';
   static const String nameNotSet = 'Chưa đặt';
-  static const String namePrivacy = 'Chỉ lưu trên máy này, để Gret chào bạn.';
+  static const String namePrivacy = 'Chỉ lưu trên máy này, để Dizzy chào bạn.';
 
   // ---------- 5.7 Hướng dẫn lần đầu (spec 022) ----------
   static const String tourSkip = 'Bỏ qua';
@@ -73,7 +73,7 @@ class AppStrings {
   static const String tourDone = 'Bắt đầu thôi!';
   static String tourProgress(int step, int total) => '$step/$total';
   static const String tourReplay = 'Xem lại hướng dẫn';
-  static const String tourReplaySubtitle = 'Gret chỉ lại từng phần của màn Hôm nay';
+  static const String tourReplaySubtitle = 'Dizzy chỉ lại từng phần của màn Hôm nay';
   static const String tourSeaTitle = 'Đây là biển của bạn 🌊';
   static const String tourSeaBody =
       'Mỗi phút bạn học, nước lại trong hơn và cá bơi về đông vui. Lướt mạng xã hội lâu là biển '
@@ -86,14 +86,14 @@ class AppStrings {
       'Các thói quen cần làm hôm nay nằm ở đây. Làm xong thì chạm vào vòng tròn để đánh dấu.';
   static const String tourShortcutsTitle = 'Lối tắt nhanh 🧭';
   static const String tourShortcutsBody =
-      'Góc của Gret, bản đồ biển… Ngọc trai kiếm được khi học dùng để sắm đồ và trang trí nhà Gret.';
+      'Góc của Dizzy, bản đồ biển… Ngọc trai kiếm được khi học dùng để sắm đồ và trang trí nhà Dizzy.';
   static const String tourStartTitle = 'Giữ để bắt đầu học 💪';
   static const String tourStartBody =
-      'Giữ nút này một chút như nổ máy xe. Gret cho bạn xem vài reel tiếp lửa ngắn rồi vào phiên '
-      'học. Lỡ mở TikTok giữa chừng, Gret sẽ nhắc bạn quay lại.';
+      'Giữ nút này một chút như nổ máy xe. Dizzy cho bạn xem vài reel tiếp lửa ngắn rồi vào phiên '
+      'học. Lỡ mở TikTok giữa chừng, Dizzy sẽ nhắc bạn quay lại.';
   static const String tourHabitsTitle = 'Thói quen và giờ nhắc ⏰';
   static const String tourHabitsBody =
-      'Đặt mục tiêu, thêm thói quen và hẹn giờ học. Tới giờ Gret sẽ nhắc bạn.';
+      'Đặt mục tiêu, thêm thói quen và hẹn giờ học. Tới giờ Dizzy sẽ nhắc bạn.';
   static const String tourProgressTitle = 'Tiến độ 📈';
   static const String tourProgressBody =
       'Xem chuỗi ngày, báo cáo theo tuần, tháng và thống kê các phiên học của bạn.';
@@ -148,7 +148,7 @@ class AppStrings {
   static const String privacyLeaves =
       'Email; mục tiêu, thói quen, lịch sử ghi nhận và phiên học; kết quả quiz động lực và độ '
       'dài reel ưa thích; đã xem màn giới thiệu và cấp thành tích đã chúc mừng; lựa chọn trong '
-      'Góc của Gret; nơi học.';
+      'Góc của Dizzy; nơi học.';
   static const String privacyWhereTitle = 'Lưu ở đâu';
   static const String privacyWhere = 'Máy chủ Google Firebase ở Singapore.';
   static const String privacyStaysTitle = 'Những gì chỉ ở trên máy này';
@@ -182,7 +182,7 @@ class AppStrings {
   static const String accountDeleted = 'Đã xoá tài khoản';
 
   // ---------- 2.2 Nhắc giờ học (spec 009) ----------
-  static const String reminderTitle = 'Gret đang đợi bạn 🐟';
+  static const String reminderTitle = 'Dizzy đang đợi bạn 🐟';
   static String reminderBody(String habit, int minutes) =>
       'Tới giờ $habit rồi, chỉ $minutes phút thôi. Mình bắt đầu nhé?';
   static const String reminderChannel = 'Nhắc giờ học';
@@ -198,9 +198,9 @@ class AppStrings {
   /// Spec 023: at the reminder time, a distracting app on screen is covered.
   static const String reminderInterruptTitle = 'Chặn app gây xao nhãng khi tới giờ';
   static const String reminderInterruptHint =
-      'Nếu lúc đó bạn đang mở TikTok, YouTube… Gret sẽ hỏi bạn có chắc muốn vào app không.';
+      'Nếu lúc đó bạn đang mở TikTok, YouTube… Dizzy sẽ hỏi bạn có chắc muốn vào app không.';
   static const String reminderChannelDescription =
-      'Gret nhắc bạn vào giờ học đã đặt cho thói quen.';
+      'Dizzy nhắc bạn vào giờ học đã đặt cho thói quen.';
 
   // ---------- Plan sheet ----------
   static const String planSheetTitle = 'Phiên học tiếp theo';
@@ -210,11 +210,11 @@ class AppStrings {
 
   // ---------- 5.6 Quán San Hô ----------
   static const String planPlace = 'Học ở';
-  static const String placeSea = 'Biển của Gret';
+  static const String placeSea = 'Biển của Dizzy';
   static const String placeCafe = 'Quán San Hô';
   static const String nextPlaceCafe = 'ở Quán San Hô';
   static String cafeSemantics(List<String> names) =>
-      'Quán San Hô: Gret đang học cùng ${names.join(', ')}';
+      'Quán San Hô: Dizzy đang học cùng ${names.join(', ')}';
   static const String cafeOwnerName = 'Rùa';
   static const String cafeOwnerRole = 'Chủ quán';
   static const String cafeStarfishName = 'Sao';
@@ -310,7 +310,7 @@ class AppStrings {
   static const String habitsByDay = 'Theo ngày';
 
   // ---------- 5.3 Gret và biển sống (feature 003) ----------
-  static const String seaTitle = 'Biển của Gret';
+  static const String seaTitle = 'Biển của Dizzy';
   static const String greetingMorning = 'Chào buổi sáng';
   static const String greetingAfternoon = 'Chào buổi chiều';
   static const String greetingEvening = 'Chào buổi tối';
@@ -344,7 +344,7 @@ class AppStrings {
 
   // ---------- Onboarding (5.1, restyled by feature 003) ----------
   static const String storySkip = 'Bỏ qua';
-  static const String storyHello = 'Chào bạn! Mình là Gret. Biển này là biển của bạn đó.';
+  static const String storyHello = 'Chào bạn! Mình là Dizzy. Biển này là biển của bạn đó.';
   static const String storyScroll =
       'Mỗi lần bạn lướt reel quá lâu, biển của mình lại đục đi một chút…';
   static const String storyStudy = 'Còn mỗi phút bạn học, biển lại trong xanh, cá bơi về đông vui.';
@@ -355,7 +355,7 @@ class AppStrings {
   static String storyProgress(int page, int total) => 'Trang $page/$total';
   static const String appsQuestion = 'App nào hay kéo bạn đi nhất?';
   static const String appsHint =
-      'Mở mấy app này lúc đang học, Gret sẽ gọi bạn quay lại. Đổi lại được trong Cài đặt.';
+      'Mở mấy app này lúc đang học, Dizzy sẽ gọi bạn quay lại. Đổi lại được trong Cài đặt.';
   static const String reelLengthQuestion = 'Bạn thích reel dài bao nhiêu?';
   static String reelSeconds(int seconds) => '$seconds giây';
   static const String continueLabel = 'Tiếp tục';
@@ -377,22 +377,22 @@ class AppStrings {
   static const String profileFormats = 'Dạng video bạn thích';
   static const String profileTone = 'Kiểu cú hích';
 
-  // Spec 025: topics, energy and hidden clips.
+  // Spec 026: morning mood.
+  static const String moodQuestion = 'Sáng nay bạn thấy thế nào?';
+  static const String moodHint = 'Dizzy chọn clip hợp với tâm trạng của bạn.';
+  static String moodAnswered(String label) => 'Hôm nay: $label';
+  static const String moodLowNote = 'Hôm nay Dizzy sẽ chọn clip nhẹ nhàng hơn.';
+  static const String moodChange = 'Đổi';
+
+  // Spec 025: topics and energy.
   static const String profileTopics = 'Chủ đề bạn thích';
   static const String profileEnergy = 'Năng lượng clip';
-  static const String notForMe = 'Không hợp';
-  static const String notForMeHint = 'Ẩn clip này, không gợi ý lại';
-  static const String reelHidden = 'Đã ẩn clip này. Lần sau sẽ là clip khác.';
-  static const String hiddenReelsTitle = 'Clip bạn đã ẩn';
-  static String hiddenReelsSubtitle(int count) =>
-      count == 0 ? 'Chưa ẩn clip nào' : '$count clip sẽ không được gợi ý';
-  static const String hiddenReelsShowAgain = 'Hiện lại';
   static String quizSaved(String reasons) => 'Động lực chính của bạn: $reasons';
   static const String quizExtraSaved = 'Đã cập nhật hồ sơ, reel sẽ hợp với bạn hơn';
 
   // ---------- 5.4 Góc của Gret (feature 004) ----------
-  static const String cornerTitle = 'Góc của Gret';
-  static const String cornerOpen = 'Mở Góc của Gret';
+  static const String cornerTitle = 'Góc của Dizzy';
+  static const String cornerOpen = 'Mở Góc của Dizzy';
   static String cornerPearls(int pearls) => '$pearls ngọc trai';
   static const String cornerPearlsHint = 'Mỗi 5 phút tập trung được 1 ngọc trai.';
   static const String cornerTabWardrobe = 'Tủ đồ';
@@ -414,9 +414,9 @@ class AppStrings {
   static String cornerPrice(int pearls) => '$pearls ngọc';
   static String cornerStreak(int days) => 'Chuỗi $days ngày';
   static String cornerOwnedCount(int owned, int total) => '$owned/$total món';
-  static const String cornerNothingWorn = 'Gret chưa mặc gì';
+  static const String cornerNothingWorn = 'Dizzy chưa mặc gì';
   static String cornerWornList(String names) => 'Đang mặc: $names';
-  static const String cornerGretOnly = 'Đồ trong tủ chỉ dành cho Gret. Chọn Gret để mặc thử.';
+  static const String cornerGretOnly = 'Đồ trong tủ chỉ dành cho Dizzy. Chọn Dizzy để mặc thử.';
   static String cornerObtain(int pearls) => 'Đổi $pearls ngọc trai';
   static const String cornerWear = 'Mặc';
   static const String cornerTakeOff = 'Cởi ra';
@@ -450,9 +450,9 @@ class AppStrings {
   static const String styleSoft = '3D mềm';
 
   /// Gret's home in the sea (spec 021).
-  static const String cornerDecorTitle = 'Trang trí nhà Gret';
+  static const String cornerDecorTitle = 'Trang trí nhà Dizzy';
   static const String cornerDecorHint =
-      'Đồ trang trí đứng cạnh nhà vỏ ốc của Gret trên biển Hôm nay. Mỗi chỗ đặt được một món.';
+      'Đồ trang trí đứng cạnh nhà vỏ ốc của Dizzy trên biển Hôm nay. Mỗi chỗ đặt được một món.';
   static const String cornerPlace = 'Đặt';
   static const String cornerPutAway = 'Cất đi';
   static const String cornerPlaced = 'Đang đặt';
@@ -479,13 +479,13 @@ class AppStrings {
   static const String mapUnknown = 'Vùng chưa biết';
 
   /// A pearl sea Gret owns, as its own island (spec 014).
-  static const String mapGretSea = 'Biển của Gret';
-  static const String mapChooseSea = 'Chọn làm biển của Gret';
+  static const String mapGretSea = 'Biển của Dizzy';
+  static const String mapChooseSea = 'Chọn làm biển của Dizzy';
   static const String mapSeaInUse = 'Đang dùng';
-  static String mapSeaSemantics(String sea) => '$sea, biển của Gret';
+  static String mapSeaSemantics(String sea) => '$sea, biển của Dizzy';
   static const String mapZoomIn = 'Phóng to';
   static const String mapZoomOut = 'Thu nhỏ';
-  static const String mapToGret = 'Về chỗ Gret';
+  static const String mapToGret = 'Về chỗ Dizzy';
   static String mapExplored(int percent) => 'Đã khám phá $percent%';
   static const String mapHint = 'Sương mù tan dần mỗi ngày bạn làm thói quen.';
   static String mapRegionLine(String sea, int percent) => '$sea · $percent%';
@@ -505,7 +505,7 @@ class AppStrings {
   static const String mapOldAnchor = 'Mỏ neo cổ';
   static String mapDiscoverHint(String habit) => 'Làm "$habit" lần đầu để khám phá điểm này.';
   static const String mapEmptyRegion = 'Vùng này chưa có điểm nào. Thêm một thói quen để khám phá.';
-  static const String mapGretHere = 'Gret đang ở đây';
+  static const String mapGretHere = 'Dizzy đang ở đây';
   static String mapRegionSemantics(String goal, String sea, int percent) =>
       'Vùng $goal, $sea, đã khám phá $percent%';
   static String mapPointSemantics(String habit, String kind, String progress) =>
@@ -524,7 +524,7 @@ class AppStrings {
   static const String moodWink = 'đang nháy mắt';
 
   /// Screen-reader description of a sea scene (spec FR-018).
-  static String seaSemantics(String mood, int percent) => 'Gret $mood. Biển trong $percent%.';
+  static String seaSemantics(String mood, int percent) => 'Dizzy $mood. Biển trong $percent%.';
 
   /// What Gret says when tapped, by mood. Encouraging, never blaming (spec FR-008).
   static const List<String> gretHappy = [

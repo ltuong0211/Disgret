@@ -478,7 +478,7 @@ class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Gret sẽ nhắc bạn vào giờ này, những ngày có lịch.',
+                            'Dizzy sẽ nhắc bạn vào giờ này, những ngày có lịch.',
                             style: theme.textTheme.bodySmall,
                           ),
                           // 2.2 Spec 023: only Android can cover another app.

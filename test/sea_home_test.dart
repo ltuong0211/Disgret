@@ -108,7 +108,7 @@ void main() {
       expect(SeaTime.isLateNight(DateTime(2026, 11, 28, 6)), isFalse);
     });
 
-    test('Gret sleeps at home late at night, not in the evening', () {
+    test('Dizzy sleeps at home late at night, not in the evening', () {
       now = DateTime(2026, 11, 27, 23, 30);
       final late = ProviderContainer(overrides: [clockProvider.overrideWithValue(() => now)]);
       addTearDown(late.dispose);

@@ -14,9 +14,7 @@ which made the motivation step predictable and easy to skip.
    lately, still chosen for what I said I like.
 2. **US2 (P1)** During onboarding I can say which topics I like (q12) and how energetic I want the
    clips to be (q13), so the first clips fit me.
-3. **US3 (P2)** On a clip that is not for me I tap "Không hợp": it is hidden for good and the next
-   clip plays. In Cài đặt I see how many clips are hidden and can show them again.
-4. **US4 (P1)** Clips that cannot play on every phone are not offered at all.
+3. **US3 (P1)** Clips that cannot play on every phone are not offered at all.
 
 ## Functional requirements
 
@@ -37,8 +35,6 @@ which made the motivation step predictable and easy to skip.
   same topic as one already in the dose has its weight × 0.25. The spec 002 dose limits (3 before,
   1 after a distraction) are unchanged.
 - **FR-007** A pinned clip (r6 after a distraction) leads at most once per 24 hours.
-- **FR-008** "Không hợp" stores the clip id in the profile (`hiddenReelIds`, local only, not on the
-  ADR-0013 sync allow-list) and the recommender never returns it.
 
 ## Success criteria
 

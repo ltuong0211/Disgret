@@ -83,7 +83,7 @@ void main() {
       },
     );
 
-    test('the home sea and Gret are free; seas open at streaks 3, 7 and 14', () {
+    test('the home sea and Dizzy are free; seas open at streaks 3, 7 and 14', () {
       expect(GretCornerCatalog.seaOf(SeaPlace.home).unlock.kind, UnlockKind.free);
       expect(GretCornerCatalog.mascotOf(MascotSpecies.gret).unlock.kind, UnlockKind.free);
       expect(

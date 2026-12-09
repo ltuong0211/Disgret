@@ -51,7 +51,7 @@ void main() {
       for (final friend in friends) friend.species,
     ];
 
-    test('with Gret worn, Bơ, Mochi and Sao sit at the tables', () {
+    test('with Dizzy worn, Bơ, Mochi and Sao sit at the tables', () {
       expect(species(SeaCafe.seated(MascotSpecies.gret)), [
         MascotSpecies.crab,
         MascotSpecies.octopus,
@@ -59,7 +59,7 @@ void main() {
       ]);
     });
 
-    test('the worn species never sits at a table; Gret takes the free seat', () {
+    test('the worn species never sits at a table; Dizzy takes the free seat', () {
       expect(species(SeaCafe.seated(MascotSpecies.crab)), [
         MascotSpecies.octopus,
         MascotSpecies.starfish,
@@ -87,7 +87,7 @@ void main() {
       expect(species(container.read(cafeFriendsProvider)), isNot(contains(MascotSpecies.crab)));
     });
 
-    test('Bơ and Mochi have the same names as in Góc của Gret', () {
+    test('Bơ and Mochi have the same names as in Góc của Dizzy', () {
       for (final friend in SeaCafe.roster) {
         if (friend.species == MascotSpecies.crab || friend.species == MascotSpecies.octopus) {
           expect(friend.name, GretCornerCatalog.mascotOf(friend.species).name);

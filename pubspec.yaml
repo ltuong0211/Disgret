@@ -84,6 +84,7 @@ flutter:
     - assets/reels/
     # 5.3 Gret's SVG layers (feature 003, ADR-0008): one 240×200 canvas shared by every layer.
     - assets/mascot/gret/
+    - assets/mascot/dizzy/
     - assets/mascot/outfits/
     - assets/mascot/crab/
     - assets/mascot/octopus/

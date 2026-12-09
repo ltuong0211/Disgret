@@ -107,13 +107,17 @@ class _MascotViewState extends State<MascotView> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final height = widget.size * AppMascot.canvasHeight / AppMascot.canvasWidth;
-    final layers = MascotLook.layers(
-      widget.mood,
-      species: widget.species,
-      style: widget.style ?? MascotStyleScope.of(context),
-      blinking: _blinking,
-      outfit: widget.outfit,
-    );
+    // Spec 026: the app's own mascot is now Dizzy, the lantern fish, one drawing per mood.
+    // The sea friends from Góc của Gret keep their layered drawings.
+    final layers = widget.species == MascotSpecies.gret
+        ? [MascotLook.dizzy(widget.mood, blinking: _blinking)]
+        : MascotLook.layers(
+            widget.mood,
+            species: widget.species,
+            style: widget.style ?? MascotStyleScope.of(context),
+            blinking: _blinking,
+            outfit: widget.outfit,
+          );
 
     final drawing = SizedBox(
       width: widget.size,

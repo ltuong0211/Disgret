@@ -80,7 +80,7 @@ void main() {
   });
 
   group('First page (spec 022: the story pages are gone)', () {
-    testWidgets('Onboarding opens on Gret asking the name, with progress and no Back', (
+    testWidgets('Onboarding opens on Dizzy asking the name, with progress and no Back', (
       tester,
     ) async {
       await pumpApp(tester);
@@ -94,7 +94,7 @@ void main() {
   });
 
   group('Questions', () {
-    testWidgets('Gret asks for a name first; it is saved when onboarding ends', (tester) async {
+    testWidgets('Dizzy asks for a name first; it is saved when onboarding ends', (tester) async {
       await pumpApp(tester);
       expect(_nameQuestion, findsOneWidget);
 
@@ -110,7 +110,7 @@ void main() {
       expect(find.textContaining(', Khôi'), findsOneWidget, reason: 'Hôm nay greets by name');
     });
 
-    testWidgets('The reel length is asked by Gret, kept when going back and saved at the end', (
+    testWidgets('The reel length is asked by Dizzy, kept when going back and saved at the end', (
       tester,
     ) async {
       await pumpApp(tester);
@@ -143,7 +143,7 @@ void main() {
       expect(HabitRepository().getAll().single.name, 'Làm đề');
     });
 
-    testWidgets('Quiz: the question is in Gret\'s thought bubble, with step dots', (tester) async {
+    testWidgets('Quiz: the question is in Dizzy\'s thought bubble, with step dots', (tester) async {
       await pumpApp(tester);
       await _toQuiz(tester);
 
@@ -159,7 +159,7 @@ void main() {
       expect(_gretMood(tester), MascotMood.neutral);
     });
 
-    testWidgets('Quiz: Gret is happy for a moment before the next question', (tester) async {
+    testWidgets('Quiz: Dizzy is happy for a moment before the next question', (tester) async {
       await pumpApp(tester);
       await _toQuiz(tester);
       await _animationsOn(tester);
@@ -234,7 +234,7 @@ void main() {
   });
 
   group('Finish', () {
-    testWidgets('Finishing shows "your sea is ready" with a happy Gret, then Hôm nay', (
+    testWidgets('Finishing shows "your sea is ready" with a happy Dizzy, then Hôm nay', (
       tester,
     ) async {
       await pumpApp(tester);

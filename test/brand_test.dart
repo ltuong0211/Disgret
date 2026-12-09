@@ -37,9 +37,9 @@ void main() {
     final light = AppTheme.light.colorScheme;
     final dark = AppTheme.dark.colorScheme;
 
-    test('the main colour is the sunny sea blue', () {
-      expect(light.primary, const Color(0xFF1565C0));
-      expect(dark.primary, const Color(0xFF1B6ED4));
+    test('the main colour is the slate ink of spec 026', () {
+      expect(light.primary, const Color(0xFF1F3238));
+      expect(dark.primary, const Color(0xFFE7EBEB));
       expect(AppColors.brand, const Color(0xFF1E88E5));
       expect(AppColors.sun, const Color(0xFFFFC93C));
     });
@@ -72,16 +72,16 @@ void main() {
     double weightOf(TextStyle? style) =>
         style!.fontVariations!.firstWhere((variation) => variation.axis == 'wght').value;
 
-    test('headings and titles are Baloo 2, text and labels are Nunito', () {
+    test('one sans for everything (spec 026): Nunito, headings extra bold', () {
       expect(text.headlineSmall?.fontFamily, AppFonts.heading);
-      expect(weightOf(text.headlineSmall), 700);
+      expect(weightOf(text.headlineSmall), 800);
       expect(text.titleMedium?.fontFamily, AppFonts.heading);
       expect(weightOf(text.titleMedium), 600);
       expect(text.bodyMedium?.fontFamily, AppFonts.body);
       expect(weightOf(text.bodyMedium), 400);
       expect(text.labelLarge?.fontFamily, AppFonts.body);
       expect(weightOf(text.labelLarge), 700);
-      expect(AppFonts.heading, 'Baloo2');
+      expect(AppFonts.heading, 'Nunito');
       expect(AppFonts.body, 'Nunito');
     });
   });

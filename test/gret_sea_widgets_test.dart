@@ -24,7 +24,7 @@ void main() {
   tearDown(() async => Hive.close());
 
   group('MascotLook', () {
-    test('only Gret has a tail layer; outfits still sit on the body (spec 013)', () {
+    test('only Dizzy has a tail layer; outfits still sit on the body (spec 013)', () {
       for (final style in MascotStyle.values) {
         expect(File(MascotLook.tailOf(style)).existsSync(), isTrue);
         for (final species in MascotSpecies.values.where((s) => s != MascotSpecies.gret)) {
@@ -132,10 +132,10 @@ void main() {
     expect(ClarityCard.labelFor(10), AppStrings.clarityMurky);
   });
 
-  testWidgets('the sea describes Gret and the clarity to screen readers', (tester) async {
+  testWidgets('the sea describes Dizzy and the clarity to screen readers', (tester) async {
     await pumpStandalone(tester, const Scaffold(body: SeaScene(clarity: 32, mood: MascotMood.sad)));
 
-    expect(find.bySemanticsLabel('Gret đang buồn. Biển trong 32%.'), findsOneWidget);
+    expect(find.bySemanticsLabel('Dizzy đang buồn. Biển trong 32%.'), findsOneWidget);
   });
 
   testWidgets('with "remove animations" on, nothing keeps animating', (tester) async {

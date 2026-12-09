@@ -34,6 +34,7 @@ import '../providers/sea_providers.dart';
 import '../router/app_router.dart';
 import '../services/focus_session_timer.dart';
 import '../theme/app_theme.dart';
+import '../widgets/mood_check_card.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/empty_goal_view.dart';
 import '../widgets/hold_to_start_button.dart';
@@ -397,6 +398,9 @@ class _PlanView extends ConsumerWidget {
                           ],
                         ),
                       ),
+                      const SizedBox(height: AppSpacing.sm),
+                      // 1.5 Tâm trạng buổi sáng (spec 026).
+                      const MoodCheckCard(),
                       const SizedBox(height: AppSpacing.sm),
                       TourKeys.mark(TourTarget.shortcuts, const _Shortcuts()),
                       const SizedBox(height: AppSpacing.sm),

@@ -68,7 +68,9 @@ void main() {
     await Hive.close();
   });
 
-  testWidgets('the button on Gret\'s sea shows the pearls and opens Góc của Gret', (tester) async {
+  testWidgets('the button on Dizzy\'s sea shows the pearls and opens Góc của Dizzy', (
+    tester,
+  ) async {
     await earn(12);
     await pumpApp(tester, size: _phone, clock: () => now);
 
@@ -83,7 +85,9 @@ void main() {
     expect(find.text(AppStrings.cornerNothingWorn), findsOneWidget);
   });
 
-  testWidgets('obtain and wear the bow: pearls drop, Gret wears it on Hôm nay too', (tester) async {
+  testWidgets('obtain and wear the bow: pearls drop, Dizzy wears it on Hôm nay too', (
+    tester,
+  ) async {
     await earn(25);
     await openCorner(tester);
 
@@ -154,7 +158,7 @@ void main() {
     expect(GretCornerRepository().sea, SeaPlace.home);
   });
 
-  testWidgets('the crab for 300 pearls swims on Hôm nay instead of Gret', (tester) async {
+  testWidgets('the crab for 300 pearls swims on Hôm nay instead of Dizzy', (tester) async {
     await earn(320);
     await openCorner(tester);
 
@@ -168,7 +172,7 @@ void main() {
     expect(todayLook(tester).species, MascotSpecies.crab);
   });
 
-  testWidgets('small phone: Góc của Gret fits without overflow', (tester) async {
+  testWidgets('small phone: Góc của Dizzy fits without overflow', (tester) async {
     await earn(50);
     await openCorner(tester, size: smallPhone);
     expect(tester.takeException(), isNull);

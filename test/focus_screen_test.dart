@@ -636,7 +636,7 @@ void main() {
       expect(find.text('Lưu'), findsNothing, reason: 'Đã lưu thì không lưu lại nữa');
     });
 
-    testWidgets('5.3 Gret tự hào, biển trong thêm +N% và được +5 ngọc trai cho 25 phút', (
+    testWidgets('5.3 Dizzy tự hào, biển trong thêm +N% và được +5 ngọc trai cho 25 phút', (
       tester,
     ) async {
       await startSession(tester);
@@ -754,7 +754,7 @@ void main() {
     });
   });
 
-  group('5.3 Gret trong phiên học (spec 003 US3)', () {
+  group('5.3 Dizzy trong phiên học (spec 003 US3)', () {
     MascotMood gretMood(WidgetTester tester) =>
         tester.widget<MascotView>(find.byType(MascotView)).mood;
     SeaScene sea(WidgetTester tester) => tester.widget<SeaScene>(find.byType(SeaScene));
@@ -765,7 +765,9 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('Đang học: biển phủ màn, Gret tập trung, đồng hồ và 2 thẻ số liệu', (tester) async {
+    testWidgets('Đang học: biển phủ màn, Dizzy tập trung, đồng hồ và 2 thẻ số liệu', (
+      tester,
+    ) async {
       await startSession(tester);
 
       expect(sea(tester).variant, SeaSceneVariant.full);
@@ -777,7 +779,7 @@ void main() {
       expect(find.text('Kết thúc sớm'), findsOneWidget);
     });
 
-    testWidgets('Đang nghỉ: Gret ngủ, có nút "Tiếp tục"', (tester) async {
+    testWidgets('Đang nghỉ: Dizzy ngủ, có nút "Tiếp tục"', (tester) async {
       await startSession(tester);
       await distract(tester, 4);
       await tapAndSettle(tester, find.text('Nghỉ 5 phút'));
@@ -808,7 +810,7 @@ void main() {
       expect(sea(tester).clarity, closeTo(before - 5, 0.001));
     });
 
-    testWidgets('Bật hiệu ứng: thỉnh thoảng một xao nhãng trôi tới và bị Gret hất đi', (
+    testWidgets('Bật hiệu ứng: thỉnh thoảng một xao nhãng trôi tới và bị Dizzy hất đi', (
       tester,
     ) async {
       await startSession(tester);
@@ -823,12 +825,12 @@ void main() {
       await tester.pump(AppMotion.distractionDrift);
       await tester.pump();
       expect(find.byKey(const ValueKey('distraction-bubble')), findsNothing);
-      expect(sea(tester).gretReaction, 1, reason: 'Gret batted it away');
+      expect(sea(tester).gretReaction, 1, reason: 'Dizzy batted it away');
 
       await tester.pumpWidget(const SizedBox()); // Remove the looping scene before the test ends.
     });
 
-    testWidgets('Bật hiệu ứng: quay lại sau khi xao nhãng thì Gret hất văng một chùm', (
+    testWidgets('Bật hiệu ứng: quay lại sau khi xao nhãng thì Dizzy hất văng một chùm', (
       tester,
     ) async {
       await startSession(tester);

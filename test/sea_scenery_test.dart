@@ -65,7 +65,7 @@ void main() {
     }
   });
 
-  test('scenery keeps clear of every landmark and of Gret', () {
+  test('scenery keeps clear of every landmark and of Dizzy', () {
     for (final island in known) {
       for (final item in IslandScenery.of(island)) {
         for (final spot in [...island.points, island.gretSpot]) {

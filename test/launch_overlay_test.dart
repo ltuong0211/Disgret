@@ -28,7 +28,7 @@ void main() {
 
   final scene = find.byKey(LaunchOverlay.sceneKey);
 
-  testWidgets('shows Gret, DisGret and the line, then goes away even without animations', (
+  testWidgets('shows Dizzy, DisGret and the line, then goes away even without animations', (
     tester,
   ) async {
     await pumpApp(tester, launchScreen: true);
@@ -74,7 +74,7 @@ void main() {
     expect(find.byType(NavigationBar).hitTestable(), findsOneWidget);
   });
 
-  testWidgets('Gret swims in from the right, then the screen fades into the app', (tester) async {
+  testWidgets('Dizzy swims in from the right, then the screen fades into the app', (tester) async {
     tester.view.physicalSize = smallPhone;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

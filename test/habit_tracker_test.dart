@@ -116,7 +116,7 @@ void main() {
 
       // New habits are reminded at their start time by default.
       expect(find.text('07:00'), findsOneWidget);
-      expect(find.text('Gret sẽ nhắc bạn vào giờ này, những ngày có lịch.'), findsOneWidget);
+      expect(find.text('Dizzy sẽ nhắc bạn vào giờ này, những ngày có lịch.'), findsOneWidget);
 
       await tester.enterText(
         find.widgetWithText(TextFormField, 'Sau khi ăn tối'),

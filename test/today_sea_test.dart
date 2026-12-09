@@ -73,7 +73,7 @@ void main() {
     expect(find.text(AppStrings.clarityClear), findsOneWidget);
     expect(find.text(AppStrings.appName), findsOneWidget);
     expect(find.bySemanticsLabel('Chuỗi 0 ngày học liên tiếp'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('Gret đang vui')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Dizzy đang vui')), findsOneWidget);
   });
 
   testWidgets('still exactly one control leads into a session (spec 001 SC-002)', (tester) async {
@@ -83,7 +83,7 @@ void main() {
     expect(find.text(AppStrings.start), findsOneWidget);
   });
 
-  testWidgets('tapping Gret shows a line and starts nothing', (tester) async {
+  testWidgets('tapping Dizzy shows a line and starts nothing', (tester) async {
     await openApp(tester);
 
     await tester.tap(find.byType(MascotView));
@@ -100,7 +100,7 @@ void main() {
     expect(happyLines, findsNothing);
   });
 
-  testWidgets('the sea fills the top behind the header; the wardrobe button never covers Gret', (
+  testWidgets('the sea fills the top behind the header; the wardrobe button never covers Dizzy', (
     tester,
   ) async {
     await openApp(tester);
@@ -117,7 +117,11 @@ void main() {
     await tester.pump();
     final bubble = tester.getRect(find.byType(SpeechBubble));
     final header = tester.getRect(find.byType(AppBar));
-    expect(bubble.top, greaterThanOrEqualTo(header.bottom), reason: 'Gret speaks below the header');
+    expect(
+      bubble.top,
+      greaterThanOrEqualTo(header.bottom),
+      reason: 'Dizzy speaks below the header',
+    );
     expect(bubble.overlaps(tester.getRect(corner)), isFalse);
     await tester.pump(const Duration(seconds: 4));
   });

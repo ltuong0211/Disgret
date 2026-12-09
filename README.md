@@ -255,6 +255,14 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 - Mỗi lần mở bước động lực là một lượt bốc mới: bỏ 40 clip vừa xem và clip xem trong 72 giờ qua,
   bốc ngẫu nhiên có trọng số theo điểm, tránh trùng tác giả hay chủ đề trong cùng một liều.
 
+## Giao diện mới, Dizzy và tâm trạng buổi sáng (spec 026)
+
+- Bảng màu mới cho cả chế độ sáng và tối (theo máy), chữ Nunito.
+- Linh vật của app là Dizzy, cá đèn lồng (`assets/mascot/dizzy/`). Các bạn biển trong Góc của
+  Dizzy giữ hình cũ.
+- Hôm nay có thẻ "Sáng nay bạn thấy thế nào?". Chọn Rất tệ hoặc Tệ thì bước động lực bỏ clip buồn
+  hay la hét và ít chọn clip hừng hực.
+
 ## Mã sơ đồ phân rã → file code
 
 Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
@@ -264,8 +272,9 @@ Mỗi file ghi mã thành phần ở dòng đầu. `kotlin/` là
 |---|---|---|
 | 1.1 | Hồ sơ động lực (quiz) | `lib/data/motivation_quiz.dart`, `lib/screens/quiz_screen.dart`, `lib/widgets/quiz_question_view.dart`, `lib/data/models/user_profile.dart` |
 | 1.2 | Kho nội dung reel | `assets/reels/reels.json`, `lib/data/models/reel.dart`, `lib/data/repositories/reel_repository.dart` |
-| 1.3 | Đề xuất reel theo luật, xáo trộn chống lặp, ghim reel, "Không hợp" (spec 025) | `lib/services/reel_recommender.dart`, `tool/build_reels_json.py`, `docs/reels/clips_tagged.json` |
+| 1.3 | Đề xuất reel theo luật, xáo trộn chống lặp, ghim reel (spec 025) | `lib/services/reel_recommender.dart`, `tool/build_reels_json.py`, `docs/reels/clips_tagged.json` |
 | 1.4 | Bước động lực (route `/motivation`): liều reel có điểm dừng, thẻ kết thúc, ghi lượt xem và lượt bỏ qua | `lib/screens/motivation_screen.dart`, `lib/services/motivation_dose.dart`, `lib/widgets/reel_end_card.dart`, `lib/services/reel_watch_tracker.dart` |
+| 1.5 | Tâm trạng buổi sáng (spec 026) | `lib/data/daily_mood.dart`, `lib/data/repositories/mood_repository.dart`, `lib/widgets/mood_check_card.dart` |
 | 2.1 | Danh sách app cần nhắc | `lib/screens/blocked_apps_screen.dart`, `lib/data/repositories/blocked_apps_repository.dart`, `kotlin/InstalledApps.kt` |
 | 2.2 | Phát hiện mở app bị chặn | `kotlin/FocusGuardService.kt` |
 | 2.3 | Màn can thiệp | `kotlin/InterventionActivity.kt`, `res/layout/activity_intervention.xml`, `res/values/strings.xml`, `res/values/colors.xml` |

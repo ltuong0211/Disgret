@@ -20,6 +20,20 @@ class MascotLook {
     MascotStyle.soft => 'assets/mascot/soft',
   };
 
+  /// Spec 026: Dizzy's drawing for [mood]. Dizzy has five faces: calm, alert, cheer, sad, sleep.
+  static String dizzy(MascotMood mood, {bool blinking = false}) {
+    final face = switch (mood) {
+      MascotMood.happy || MascotMood.neutral => 'calm',
+      MascotMood.focused || MascotMood.surprised => 'alert',
+      MascotMood.celebrating || MascotMood.love || MascotMood.proud || MascotMood.wink => 'cheer',
+      MascotMood.sad => 'sad',
+      MascotMood.sleeping => 'sleep',
+    };
+    return '$dizzyFolder/$face.svg';
+  }
+
+  static const String dizzyFolder = 'assets/mascot/dizzy';
+
   /// Gret's tail, drawn behind everything so it can wag (spec 013).
   static String tailOf(MascotStyle style) => '${folderOf(style)}/tail.svg';
 

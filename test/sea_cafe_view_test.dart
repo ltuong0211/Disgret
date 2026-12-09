@@ -68,10 +68,10 @@ void main() {
       expect(find.text('ở Quán San Hô'), findsOneWidget);
 
       await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));
-      expect(find.text('Biển của Gret'), findsOneWidget);
+      expect(find.text('Biển của Dizzy'), findsOneWidget);
       expect(find.text('Quán San Hô'), findsOneWidget);
 
-      await tapAndSettle(tester, find.text('Biển của Gret'));
+      await tapAndSettle(tester, find.text('Biển của Dizzy'));
       await tapAndSettle(tester, find.text('Dùng kế hoạch này'));
 
       expect(storedPlace(tester), StudyPlace.sea);
@@ -81,7 +81,7 @@ void main() {
     testWidgets('closing the sheet without applying keeps the place', (tester) async {
       await openApp(tester);
       await tapAndSettle(tester, find.text('Đổi thói quen hoặc thời lượng'));
-      await tapAndSettle(tester, find.text('Biển của Gret'));
+      await tapAndSettle(tester, find.text('Biển của Dizzy'));
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
@@ -108,7 +108,7 @@ void main() {
     Future<void> pumpScene(WidgetTester tester, Widget child, {Size size = smallPhone}) =>
         pumpStandalone(tester, Scaffold(body: child), size: size);
 
-    testWidgets('the owner, three friends with their labels and Gret are there', (tester) async {
+    testWidgets('the owner, three friends with their labels and Dizzy are there', (tester) async {
       await pumpScene(tester, scene());
 
       expect(find.text('Rùa · Chủ quán'), findsOneWidget);
@@ -151,7 +151,7 @@ void main() {
       // The friends' name labels follow in the same node.
       expect(
         tester.getSemantics(find.byType(SeaCafeScene)).label,
-        startsWith('Quán San Hô: Gret đang học cùng Rùa, Bơ, Mochi, Sao'),
+        startsWith('Quán San Hô: Dizzy đang học cùng Rùa, Bơ, Mochi, Sao'),
       );
     });
 
@@ -294,7 +294,7 @@ void main() {
       expect(find.text(SeaCafe.greetings.first), findsOneWidget);
     });
 
-    testWidgets('a greeting is said by Gret and gets a reply', (tester) async {
+    testWidgets('a greeting is said by Dizzy and gets a reply', (tester) async {
       await startSession(tester);
       await quiet(tester);
 

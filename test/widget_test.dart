@@ -130,7 +130,7 @@ void main() {
       await _pumpApp(tester);
 
       // The story pages are gone (spec 022): Gret asks the name first.
-      expect(find.text('Bạn muốn Gret gọi bạn là gì?'), findsOneWidget);
+      expect(find.text('Bạn muốn Dizzy gọi bạn là gì?'), findsOneWidget);
       expect(find.text('Bắt đầu'), findsNothing);
 
       await _skipToQuiz(tester);

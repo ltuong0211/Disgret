@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/achievements.dart';
+import '../data/daily_mood.dart';
 import '../data/date_utils.dart';
 import '../data/habit_schedule.dart';
 import '../data/habit_science.dart';
@@ -22,6 +23,7 @@ import '../data/repositories/blocked_apps_repository.dart';
 import '../data/repositories/event_repository.dart';
 import '../data/repositories/goal_repository.dart';
 import '../data/repositories/habit_log_repository.dart';
+import '../data/repositories/mood_repository.dart';
 import '../data/repositories/habit_repository.dart';
 import '../data/repositories/hive_repository.dart';
 import '../data/repositories/profile_repository.dart';
@@ -84,16 +86,6 @@ class ProfileNotifier extends Notifier<UserProfile?> {
     return _save(current.copyWith(motivationTypes: preferences.motivationTypes, quizAnswers: next));
   }
 
-  /// 1.3 "Không hợp" on a clip (spec 025): the clip is never recommended again.
-  Future<void> hideReel(String reelId) {
-    final current = _currentOrDefault;
-    if (current.hiddenReelIds.contains(reelId)) return Future.value();
-    return _save(current.copyWith(hiddenReelIds: [...current.hiddenReelIds, reelId]));
-  }
-
-  /// "Hiện lại các clip đã ẩn" in Cài đặt.
-  Future<void> unhideAllReels() => _save(_currentOrDefault.copyWith(hiddenReelIds: const []));
-
   /// Bật hoặc tắt chế độ demo trong Cài đặt.
   Future<void> setDemoMode(bool enabled) => _save(_currentOrDefault.copyWith(demoMode: enabled));
 
@@ -119,6 +111,22 @@ final profileProvider = NotifierProvider<ProfileNotifier, UserProfile?>(ProfileN
 final reelsProvider = FutureProvider<List<Reel>>(
   (ref) => ref.watch(reelRepositoryProvider).loadAll(),
 );
+
+/// 1.5 Tâm trạng buổi sáng (spec 026).
+final moodRepositoryProvider = Provider((ref) => MoodRepository());
+
+class TodayMoodNotifier extends Notifier<DailyMood?> {
+  @override
+  DailyMood? build() => ref.watch(moodRepositoryProvider).moodOn(ref.watch(todayProvider));
+
+  Future<void> answer(DailyMood mood) async {
+    await ref.read(moodRepositoryProvider).save(ref.read(todayProvider), mood);
+    state = mood;
+  }
+}
+
+/// Today's answer, or null when not asked yet today.
+final todayMoodProvider = NotifierProvider<TodayMoodNotifier, DailyMood?>(TodayMoodNotifier.new);
 
 /// 1.3 Randomness for the shuffled dose (spec 025). Tests replace it with a seeded one, or with
 /// null for the fixed best-score order.

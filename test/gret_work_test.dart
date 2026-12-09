@@ -25,7 +25,7 @@ Iterable<String> _svgs(WidgetTester tester) => tester
     .map((loader) => loader.assetName);
 
 void main() {
-  group('GretWork.taskAt', () {
+  group('DizzyWork.taskAt', () {
     test('writes, then types, then reads, two minutes each, then again', () {
       expect(GretWork.taskAt(Duration.zero), WorkTask.writing);
       expect(GretWork.taskAt(const Duration(minutes: 1, seconds: 59)), WorkTask.writing);
@@ -71,7 +71,7 @@ void main() {
       expect(_svgs(tester), contains('assets/scene/desk_coral.svg'));
     });
 
-    testWidgets('on a break Gret sleeps at an empty desk', (tester) async {
+    testWidgets('on a break Dizzy sleeps at an empty desk', (tester) async {
       await pumpDesk(tester);
       expect(_svgs(tester), contains('assets/scene/desk_wood.svg'));
       for (final prop in ['notebook', 'pen', 'laptop', 'book']) {
@@ -104,7 +104,7 @@ void main() {
     setUp(openMemoryBoxes);
     tearDown(() async => Hive.close());
 
-    testWidgets('the sea session puts Gret at the coral desk', (tester) async {
+    testWidgets('the sea session puts Dizzy at the coral desk', (tester) async {
       stillAnimations(tester);
       await tester.pumpWidget(
         const ProviderScope(
@@ -121,7 +121,7 @@ void main() {
       expect(tester.widget<MascotAtDesk>(find.byType(MascotAtDesk)).desk, DeskKind.coral);
     });
 
-    testWidgets('Quán San Hô puts Gret at a wooden desk', (tester) async {
+    testWidgets('Quán San Hô puts Dizzy at a wooden desk', (tester) async {
       stillAnimations(tester);
       await tester.pumpWidget(
         ProviderScope(

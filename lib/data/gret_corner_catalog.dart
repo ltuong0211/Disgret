@@ -239,7 +239,7 @@ class GretCornerCatalog {
   ];
 
   static const List<MascotInfo> mascots = [
-    MascotInfo(species: MascotSpecies.gret, name: 'Gret', kind: 'Cá', unlock: Unlock.free()),
+    MascotInfo(species: MascotSpecies.gret, name: 'Dizzy', kind: 'Cá', unlock: Unlock.free()),
     MascotInfo(
       species: MascotSpecies.crab,
       name: 'Bơ',
