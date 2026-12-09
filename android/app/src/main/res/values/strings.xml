@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="focus_guard_label">DisGret · Khoảng dừng Focus</string>
+    <string name="focus_guard_desc">Chỉ trong giờ Focus: khi bạn mở app giải trí đã chọn (YouTube, TikTok…), DisGret hiện khoảng dừng 10 giây. Dịch vụ chỉ đọc tên app đang mở, không đọc nội dung màn hình, không gửi gì lên mạng.</string>
+</resources>

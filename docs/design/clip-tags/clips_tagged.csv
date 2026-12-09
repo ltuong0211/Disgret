@@ -1,0 +1,196 @@
+﻿id,theme,sport,motive,format,energy,need,lang,lengthSec,length,moment,flags,codec,iosPlayable,checked,broken,author,title,note
+r1,study,,prove_self;career,speech,warm,push,en,23,s,start,,avc1,True,True,,—,Bạn đủ thông minh để thay đổi,"Jim Rohn nói, chữ to"
+r2,never_give_up,,prove_self;money_tuition,quote,warm,both,en,15,s,start;distracted,,avc1,True,True,,—,Sợ thì cứ làm trong sợ hãi,"hình vẽ, ""Do it scared"""
+r3,discipline,,prove_self;career,speech,intense,push,en,15,s,start,,avc1,True,True,,—,Làm nhiều hơn người khác,"người nói vào camera ""outwork them"""
+r4,money,,money_tuition;career,edit,warm,push,en,19,s,start,wealth,avc1,True,True,,—,"Theo đuổi ước mơ, đừng chạy theo người","xe sang, ""chase dreams not people"""
+r5,never_give_up,,prove_self;career,quote,intense,push,en,14,s,start;distracted,,avc1,True,True,,—,Dù chỉ 1% cơ hội vẫn chiến,"công thức toán, ""even 1% chance, fight"""
+r6,study,,prove_self,edit,warm,push,en,13,s,distracted,humor,avc1,True,True,,—,Get back to work!,đùa: nghỉ học rồi lướt Instagram
+k001,money,,money_tuition;career,speech,warm,push,en,34,m,start,wealth,hvc1,True,True,,MoneyMapped,Bro manifested his future…,YouTuber kể chuyện học flashcard rồi kiếm triệu đô
+k002,money,,money_tuition;career,edit,warm,push,en,83,l,start,,hvc1,True,True,,Nathan Nazareth,You got this. #motivation #mindset #onlinebusiness,edit chữ động trên cảnh thành phố
+k003,money,,money_tuition;career,edit,intense,push,en,68,l,start,wealth,hvc1,True,True,,Nathan Nazareth,Save this for later #mindset #motivation,"edit tối, đồng hồ, ""to millionaire"""
+k004,money,,money_tuition;career,speech,calm,push,en,118,l,start,,hvc1,True,True,,The School of Hard Knocks,Phỏng vấn Ray Dalio: bài học từ lần phá sản,Ray Dalio trả lời phỏng vấn ngoài phố
+k005,money,,money_tuition;career,quote,calm,both,en,30,s,start,wealth,avc1,True,True,,tygxr_,#motivation #mindset #money #richlife,1 câu chữ trên 1 cảnh tĩnh
+k006,money,,money_tuition;career,edit,warm,push,en,25,s,start,,hvc1,True,True,,Davie Fogarty,Build quietly. Improve daily.,"""Win in silence"" ảnh đời thật"
+k007,money,,money_tuition;career,story,warm,both,en,25,s,start,,hvc1,True,True,,foundersnetwork,Consistency is key.,chuyện người nổi tiếng thất bại rồi thành công
+k008,money,,money_tuition;career,quote,calm,push,en,30,s,start,wealth,avc1,True,True,,domangelofit,Money is never made behind the desk.,câu chữ trên cảnh tối
+k009,money,,money_tuition;career,edit,warm,push,en,30,s,start,wealth,avc1,True,True,,7.sinaan,The feeling of realization #mindset #potential,"sống sang, ""the hunger"""
+k010,money,,money_tuition;career,speech,warm,push,en,30,s,start,,avc1,True,True,,julianomass,It’s all mindset. #sales #hustle,"người mặc vest nói vào camera ""what if it did tho"""
+k011,sport,gym,health;prove_self,edit,intense,push,en,25,s,start,,hvc1,True,True,,TxxT,Sam Sulek gym edit,"gym tối, Sam Sulek"
+k012,sport,gym,health;prove_self,edit,intense,push,en,30,s,start,,avc1,True,True,,arifxfit.____,Ego and pain,"gym tối, ""Grow with ego and pain"""
+k013,sport,gym,health;prove_self,edit,intense,push,en,19,s,start,loud,hvc1,True,True,,Aesthetic Appeal,Don’t give up.,"gym tối, chữ có từ tục"
+k014,sport,gym,health;prove_self,quote,warm,push,en,30,s,start,,avc1,True,True,,emmyrwhite,Food for thought… #gymmotivation,"1 câu về tiềm năng bỏ phí, cảnh gym tĩnh"
+k015,sport,gym,health;prove_self,edit,intense,push,en,41,m,start,,hvc1,True,True,,Eli Ware,This place about to blow #gymtok #gymedit #pushday,"gym, nhạc mạnh"
+k016,sport,gym,health;prove_self,edit,warm,push,en,8,s,start,humor,avc1,True,True,,Joseph,One day….,đùa về phòng gym Việt Nam
+k017,sport,gym,health;prove_self,edit,intense,push,en,30,s,start,,avc1,True,True,,qureshi_lift,Be grateful for what you have,"gym, ""don't cry because you have no shoes…"""
+k018,sport,gym,health;prove_self,edit,warm,push,en,30,s,start,humor,avc1,True,True,,jordandalton_,Real #gymreels #gymmotivation,"luật ngầm phòng gym, kéo xô"
+k019,sport,gym,health;prove_self,edit,warm,push,en,30,s,start,,avc1,True,True,,shmollii,#gymmotivation,"đẩy tạ, chữ ngắn"
+k020,sport,gym,health;prove_self,edit,warm,push,en,17,s,start,,avc1,True,True,,you1stlondon,Gym motivation video,cặp đôi tập gym cùng nhau
+k021,study,,prove_self;career,edit,warm,push,en,13,s,start,,hvc1,True,True,,nfrstuff,go study #toxicstudymotivation #studytok,"cảnh phim, ""go study"""
+k022,study,,prove_self;peers,study_with,calm,push,en,14,s,start,,hvc1,True,True,,Study with Tâm,“A small action is better than a big dream” #studymotivation,"tay viết bài, chữ từng từ"
+k023,study,,prove_self;peers,study_with,warm,push,en,29,s,start,,hvc1,True,True,,nmgiaang,a little motivation for us,"""studying hard so I can shop harder"", học ở quán"
+k024,study,,prove_self;career,quote,calm,both,en,30,s,start,,avc1,True,True,,csishikaagrawal,You feel guilty for not studying. And you still don’t study.,"""thấy tội lỗi vì không học mà vẫn không học"""
+k025,study,,prove_self;career,edit,warm,push,en,30,s,start,,avc1,True,True,,akumi_185,Call it EGO but I'm gonna make it,"bàn học, chữ ""EGO"""
+k026,study,,prove_self;peers,study_with,calm,both,en,30,s,start,,avc1,True,True,,something.scarlett,studying even when you don’t want to,"cô gái học trong thư viện, ""dùng âm thanh này khi mất động lực"""
+k027,study,,prove_self;peers,study_with,calm,push,en,15,s,start,,hvc1,True,True,,Seion,pretty girls study hard,"""pretty girls study hard"", bàn phím, bể cá"
+k028,study,,prove_self;career,edit,calm,both,vi,16,s,start,,hvc1,True,True,,coral,"""Ước mơ của em khá nhiều...""",chữ Việt trên cảnh học sinh thi
+k029,study,,prove_self;career,edit,warm,push,vi,42,m,start,,hvc1,True,True,,"lúc lười, lúc siêng",gió tầng nào gặp mây tầng đó #studymotivation,chữ Việt trên màn thống kê giờ học
+k030,study,,prove_self;career,edit,warm,push,vi,13,s,start,,hvc1,True,True,,mydiarylover520,#studymotivation #dreamcomestrue,"chữ Việt ""Mình đã sợ rất nhiều…"", giấy báo trúng tuyển"
+k031,study,,prove_self;career,story,calm,push,en,30,s,start,,avc1,True,True,,ratecard_studz,He is not smarter than you but his system is better,"hoạt hình que: ""hệ thống tốt hơn, không phải thông minh hơn"""
+k032,study,,prove_self;peers,study_with,calm,push,en,30,s,start,,avc1,True,True,,thuyndihoc,Study with me,"các cô gái học ở quán, ""don't stop"""
+k033,study,,prove_self;career,edit,warm,both,vi,447,xl,start,long,vp09,False,False,,ngochuyenlb,Động lực học tập,
+k034,study,,prove_self;career,edit,warm,both,vi,212,xl,start,long,vp09,False,False,,ngochuyenlb,Động lực học tập,
+k035,study,,prove_self;peers,study_with,calm,push,vi,23,s,start,,hvc1,True,True,,Study vlog,#studyvlog #dongluchoctap,chữ Việt trên góc học
+k036,study,,prove_self;career,edit,warm,push,vi,15,s,start,,hvc1,True,True,,Bá chủ phòng thi,Động lực học tập – Đúng ko??,"chữ Việt trên bảng điểm, giấy khen"
+k037,study,,prove_self;peers,study_with,calm,push,en,24,s,start,,hvc1,True,True,,_stdwmeichan_,The art of not being ready and doing it anyway,"""not being ready and doing it anyway"", bàn học"
+k038,discipline,,prove_self,edit,warm,push,en,16,s,start;distracted,,hvc1,True,True,,studylabz,why not you? #studytok #discipline,"""Why not you?"" ảnh người nổi tiếng"
+k039,discipline,,prove_self,story,warm,push,en,26,s,start;distracted,,hvc1,True,True,,NORTHRN,Your past doesn’t define your future. Prove it.,"hoạt hình 3D học sinh, talent vs discipline, điểm A+"
+k040,discipline,,prove_self,speech,warm,push,en,24,s,start;distracted,,hvc1,True,True,,oli,damn. #motivation #discipline #takeaction,"người thật nói vào camera, phụ đề Anh"
+k041,discipline,,prove_self,quote,warm,push,en,23,s,start;distracted,,hvc1,True,True,,Discipline area,stay motivated and obsession make difference,"hình que và chữ: motivation, discipline, obsession"
+k042,discipline,,prove_self;peers,study_with,calm,both,en,9,s,start;distracted,,hvc1,True,True,,tztzz,Discipline> #study #productive,"học bài ở bàn, ""study until you're excited for the test"""
+k043,discipline,,prove_self,quote,warm,both,en,15,s,start;distracted,,hvc1,True,True,,DisciplinePays,Never give up.,"chữ tô vàng ""You can't fail if you never give up"""
+k044,discipline,,prove_self,story,warm,push,en,18,s,start;distracted,,hvc1,True,True,,Next_Dimension,Obsession bleeds. Discipline walks.,"hoạt hình 3D cầu thang obsession, discipline"
+k045,discipline,,prove_self,edit,intense,push,en,30,s,start;distracted,,avc1,True,True,,_zheks,discipline builds your future,"áo hoodie tối, ""discipline protect it"""
+k046,discipline,,prove_self,edit,warm,push,en,30,s,start;distracted,,avc1,True,True,,isaacoppermann,It starts with belief,"""you can do it"", chạy bộ, chống đẩy buổi sáng"
+k047,discipline,,prove_self,edit,intense,push,en,30,s,start;distracted,,avc1,True,True,,zencademy_,Discipline is the reason some people rise,"""discipline > motivation"", cảnh tối, mắt đỏ"
+k048,discipline,,prove_self,edit,warm,both,en,35,m,start;distracted,,vp09,False,False,,—,Discipline motivation video,
+k049,talk,,prove_self;career,speech,warm,push,en,20,s,start,,hvc1,True,True,,peakvision,Stay true to yourself,ghép bài nói người nổi tiếng
+k050,talk,,prove_self;career,speech,intense,push,en,13,s,start,loud,hvc1,True,True,,Gs_Malik007,Best Motivational Speech. Life Lesson,"diễn giả hét, phụ đề Anh"
+k051,talk,,prove_self;career,speech,intense,push,en,56,m,start,,hvc1,True,True,,Ben,whats going to stop you? #motivationalspeech,ghép thầy Thiếu Lâm và Jocko
+k052,talk,,prove_self;career,speech,calm,comfort,en,15,s,start,,hvc1,True,True,,Reven Concepts,Never think you’re better than anyone else,cụ ông nói về tử tế
+k053,talk,,prove_self;career,speech,intense,push,en,60,m,start,,hvc1,True,True,,Believe Rise Succeed,Losing isn’t an option,"ghép bài nói, tông tối"
+k054,talk,,prove_self;career,speech,intense,push,en,64,l,start,loud,hvc1,True,True,,Elevate,"Stay focused, keep your eyes on what you doing","ghép các đoạn podcast, có từ tục"
+k055,talk,,prove_self;career,speech,warm,comfort,vi_sub,21,s,start,,hvc1,True,True,,Ánh Sáng Tri Thức,Hãy lại gần màn hình và lắng nghe – Love Yourself,"bài phát biểu nhận giải, phụ đề Việt"
+k056,talk,,prove_self;career,speech,intense,push,other,275,xl,start,long,avc1,True,True,,Sonu Sharma,Motivational talk (Hindi),"diễn giả Ấn Độ, đen trắng, tiếng Hindi"
+k057,talk,,prove_self;career,speech,intense,push,other,323,xl,start,long,avc1,True,True,,Sonu Sharma,Motivational talk (Hindi),"diễn giả Ấn Độ, tiếng Hindi"
+k058,talk,,prove_self;career,speech,warm,push,vi_sub,24,s,start,,hvc1,True,True,,Ánh Sáng Tri Thức,Bài phát biểu về thất bại của Peter Dinklage,"Peter Dinklage phát biểu, phụ đề Việt"
+k059,talk,,prove_self;career,speech,intense,push,other,329,xl,start,long,avc1,True,True,,Sonu Sharma,Motivational talk (Hindi),"diễn giả Ấn Độ, tiếng Hindi"
+k060,stoic,,prove_self,edit,intense,push,en,10,s,start;distracted,,hvc1,True,True,,TELL NONE,#mentality #mindset #stoicism #discipline,"tranh tối ""Win or Die"""
+k061,stoic,,prove_self,edit,calm,push,en,27,s,start;distracted,,hvc1,True,True,,stoic,#philosophy #stoicism,"tranh La Mã cổ, triết lý khắc kỷ"
+k062,stoic,,prove_self,quote,calm,push,en,26,s,start;distracted,,hvc1,True,True,,Random Edits,Discipline is the ability to control oneself…,"thẻ định nghĩa discipline, consistency, obsession"
+k063,stoic,,prove_self,story,warm,both,en,20,s,start;distracted,,hvc1,True,True,,LostThenFound,Just keep going,"hình vẽ leo bậc thang, Người Nhện ""never give up"""
+k064,stoic,,prove_self,quote,calm,both,en,47,m,start;distracted,,hvc1,True,True,,Habit_Zone07,“Life can only be understood backwards…” – Kierkegaard,chữ động trích Kierkegaard
+k065,stoic,,prove_self,edit,warm,push,en,55,m,start;distracted,,hvc1,True,True,,Pocket Bible Stories,Train your body. Control your mind. Own your life.,"tranh Hy Lạp cổ, ""train your body, control your mind"""
+k066,stoic,,prove_self,quote,warm,push,en,37,m,start;distracted,,hvc1,True,True,,kervzs.,DONT GIVE UP,"poster đồ họa ""What you see in others exists in you"""
+k067,never_give_up,,prove_self,quote,warm,both,en,15,s,start;distracted,,hvc1,True,True,,KeepGoing,Try again. #discipline #stoicism,"chữ tô vàng ""Try again"""
+k068,never_give_up,,prove_self,edit,warm,both,en,28,s,start;distracted,,hvc1,True,True,,Noxy,Derek Redmond – Never Give Up,"Derek Redmond trên đường chạy, chữ ""Patience"""
+k069,never_give_up,,prove_self,edit,warm,push,en,21,s,start;distracted,,hvc1,True,True,,yoshiko,never give up #football #edit,"bóng đá, chữ ""Try again"""
+k070,never_give_up,,prove_self,quote,warm,push,en,17,s,start;distracted,,hvc1,True,True,,Mindset,Motivation edit #nevergiveup #selfimprovement,"hình que và chữ ""I won't give up"""
+k071,never_give_up,,prove_self,edit,warm,both,en,35,m,start;distracted,humor,hvc1,True,True,,MENTAL SCHOOL,"NEVER GIVE UP, JUST LIKE THIS CAT","mèo nhảy mãi mới lên, ""quit here or get better"""
+k072,never_give_up,,prove_self,story,warm,both,en,20,s,start;distracted,,hvc1,True,True,,JustLowji,Haru Urara edit – never give up,"anime Haru Urara, ""i'm tired / give up?"""
+k073,never_give_up,,prove_self,edit,intense,push,en,207,xl,start;distracted,long,avc1,True,True,,HipHopRecordsMusic,Never give up – nhạc động lực,"ghép cảnh đường phố, chữ to, nhạc rap"
+k074,sport,football,health;prove_self,edit,warm,push,en,60,m,start,,hvc1,True,True,,Framez,"SOCCER GREATS // Messi, World Cup","Messi, World Cup"
+k075,sport,football,health;prove_self,edit,intense,push,en,20,s,start,,hvc1,True,True,,Dailymotivation,#footballquotes #workhard #discipline,"cầu thủ, cảnh tối ""My time is coming"""
+k076,sport,football,health;prove_self,edit,intense,push,en,26,s,start,,hvc1,True,True,,FD,#football #motivation #mindset,"cầu thủ tập luyện, cảnh tối"
+k077,sport,football,health;prove_self,edit,warm,push,en,23,s,start,,hvc1,True,True,,vxne.3,Ronaldo – most inspirational athlete,"Pelé, Ronaldo"
+k078,sport,football,health;prove_self,edit,intense,push,en,17,s,start,,hvc1,True,True,,sq! romoil,Kimmich mentality,"Kimmich, cảnh trận đấu"
+k079,sport,football,health;prove_self,edit,intense,push,en,15,s,start,fast_cuts,hvc1,True,True,,CR7,"God made you lose, to see if you will try to win.",Ronaldo cắt nhanh
+k080,sport,football,health;prove_self,edit,calm,push,en,31,m,start,,hvc1,True,True,,Quotes.XN1,every loss is a lesson,"Lamine Yamal đen trắng, ""keep trying"""
+k081,sport,boxing,health;prove_self,edit,intense,push,en,64,l,start,,hvc1,True,True,,GIU_BTI,Hard Work…,"đấm bao, ""DISCIPLINE"""
+k082,sport,boxing,health;prove_self,edit,warm,push,en,15,s,start,,hvc1,True,True,,Exodys,Shadowboxing #boxing #motivation,đấm gió trong phòng tập
+k083,sport,boxing,health;prove_self,speech,intense,push,en,15,s,start,,hvc1,True,True,,IWON.333,Maybe not today but I will win,"võ sĩ nói ""maybe not tomorrow… I'll be champion"""
+k084,sport,boxing,health;prove_self,speech,intense,push,en,41,m,start,loud,hvc1,True,True,,king Authentic,#boxing #motivation #quotes,huấn luyện viên quyền anh nói trong góc đài
+k085,sport,boxing,health;prove_self,speech,intense,push,en,12,s,start,loud,hvc1,True,True,,Motivate The Mind,Why Are You Holding Yourself Back?,huấn luyện viên quát võ sĩ trong góc đài
+k086,sport,boxing,health;prove_self,edit,intense,push,en,21,s,start,,hvc1,True,True,,ZB Boxing,Improve every day or stay the same,"võ sĩ đấm bao, ""body tired, mind wants to win"""
+k087,sport,boxing,health;prove_self,edit,intense,push,en,12,s,start,,hvc1,True,True,,Dark,"Motivation doesn't last, discipline does","đấm bóng ngoài trời, cảnh tối"
+k088,sport,running,health;prove_self,edit,warm,push,en,33,m,start,,hvc1,True,True,,Ponderia,"She stood strong, kept running and claimed the victory!","chạy điền kinh, ""a bad start isn't a bad finish"""
+k089,sport,running,health;prove_self,edit,calm,push,en,8,s,start,,hvc1,True,True,,Danny Jay,never forget.,chạy bộ đêm ven sông
+k090,sport,running,health;prove_self,edit,calm,push,en,12,s,start,,hvc1,True,True,,Marsha Dunkel,MAKE YOUR DREAM(s) come TRUE,"chạy một mình trong sân mưa, ""Why not you?"""
+k091,sport,running,health;prove_self,edit,calm,both,en,13,s,start,,hvc1,True,True,,Tim’s Running,You are your own greatest project.,"chạy bộ đen trắng, ""Reset. As many times as you need."""
+k092,sport,running,health;prove_self,edit,intense,push,en,61,l,start,,hvc1,True,True,,Fighting Centre,Mike Tyson Running Motivation,"Mike Tyson chạy bộ, đen trắng"
+k093,sport,running,health;prove_self,quote,warm,both,en,9,s,start,,hvc1,True,True,,Jake Taylor,every broken heart,"chạy bộ, ""every broken heart ends up with stronger legs"""
+k094,anime,,passion;prove_self,story,intense,push,en,61,l,start,fast_cuts,hvc1,True,True,,m0ney.d.luffy,"""Destroy... everything"" – Maki (JJK)","anime Jujutsu Kaisen, cắt nhanh"
+k095,anime,,passion;prove_self,story,intense,push,en,90,l,start,,hvc1,True,True,,STAY MOTIVATED,Anime edit cho buổi tập,"anime Naruto, cảnh đánh nhau"
+k096,anime,,passion;prove_self,story,warm,push,en,28,s,start,,hvc1,True,True,,aj.editz,Mumen Rider – symbol of heroism (One Punch Man),"anime One Punch Man, Mumen Rider"
+k097,anime,,passion;prove_self,story,intense,push,en,26,s,start,,hvc1,True,True,,NINE7,Vegeta edit,manga Vegeta
+k098,anime,,passion;prove_self,story,intense,push,en,20,s,start,,hvc1,True,True,,filmbykarlsefni,To be a hero – Mumen Rider edit,"anime Mumen Rider, cắt nhanh"
+k099,anime,,passion;prove_self,story,warm,push,en,68,l,start,,hvc1,True,True,,ForgoMation,Extraordinary results need extraordinary effort,"ghép nhiều anime, chữ từng từ"
+k100,anime,,passion;prove_self,edit,intense,push,en,21,s,start,,hvc1,True,True,,adeel.,Your Limit? Saitama #animegym,ghép gym và anime Saitama
+k101,discipline,,prove_self;peers,study_with,warm,push,vi,30,s,start;distracted,,hvc1,True,True,,Kthiee.,"""Just my daily routine."" #running #disciplined","cô gái Việt chạy bộ buổi tối, vlog"
+k102,discipline,,prove_self,edit,calm,push,vi,38,m,start;distracted,,hvc1,True,True,,Vòng Kiểm Soát,KHẮC KỶ #04 – Biết phải làm gì mà vẫn ngồi yên?,"tượng triết gia, chữ Việt, nền sao"
+k103,discipline,,prove_self,quote,calm,push,vi,31,m,start;distracted,,hvc1,True,True,,Study with me 2Am,Động lực để em cố gắng #kyluatbanthan,chữ Việt dài trên cảnh học và làm việc
+k104,discipline,,prove_self,edit,calm,both,vi,23,s,start;distracted,,hvc1,True,True,,Mê đọc sách,#kyluatbanthan #dongluchoctap,"chữ Việt ""Vì nó khó nên bạn mới có phần"", cảnh học bài"
+k105,discipline,,prove_self,edit,calm,push,vi_sub,78,l,start;distracted,,hvc1,True,True,,Mê đọc sách,Video tạo động lực có dịch tiếng Việt,"cảnh phim, phụ đề Việt"
+k106,talk,,prove_self;money_tuition,edit,calm,push,vi,45,m,start,,hvc1,True,True,,YoungDuyAnh,"Nếu bây giờ bỏ cuộc, bạn giải thích thế nào với chính mình?","đen trắng, chữ Việt"
+k107,talk,,prove_self;money_tuition,edit,calm,comfort,vi,30,s,start,,hvc1,True,True,,600Hz,Đứng dậy và bước tiếp,"chữ Việt trên cảnh bánh, quán, ""những lúc tệ hại nhất"""
+k108,talk,,prove_self;money_tuition,quote,calm,push,vi,20,s,start,,hvc1,True,True,,Workspace 24h,"""Không cho phép bản thân trở thành người tầm thường""",chữ Việt trên cảnh quán cà phê làm việc
+k109,talk,,prove_self;money_tuition,quote,calm,comfort,vi,30,s,start,,hvc1,True,True,,Meryl_corner,ở một khoảnh khắc nào đó…,chữ Việt dài trên cảnh viết sổ
+k110,talk,,prove_self;money_tuition,speech,calm,both,vi,13,s,start,,hvc1,True,True,,huetamvy,Bốn câu thiền ngữ Ấn Độ,"đoạn nói ở hội trường, chữ Việt dài"
+k111,talk,,prove_self;money_tuition,quote,calm,comfort,vi,16,s,start,,hvc1,True,True,,qb.,"""Mong bạn sẽ nỗ lực thật nhiều…""","chữ Việt trên cảnh phố cổ, nhẹ nhàng"
+k112,talk,,prove_self;peers,study_with,warm,push,en,30,s,start,,avc1,True,True,,aeris.mp4,Clip động lực (tiếng Việt),"góc học bừa bộn, ""get up and work for your dreams"""
+k113,talk,,prove_self;money_tuition,quote,calm,comfort,vi,30,s,start,,avc1,True,True,,meicorners_,Mindset của Khoai Lang Thang về lúc mất phương hướng,"cô gái học ở quán, trích lời Khoai Lang Thang"
+k114,study,,prove_self;peers,study_with,warm,push,en,11,s,start,loud,hvc1,True,True,,studywithkat,yes i am crazy #latenightstudy,"học ở thư viện, chữ ""f*ck sleep"""
+k115,study,,prove_self;peers,study_with,calm,comfort,en,23,s,start,,hvc1,True,True,,mia,Study with me at 10 PM,đêm mưa chép bài
+k116,study,,prove_self;peers,study_with,calm,comfort,en,47,m,start,,hvc1,True,True,,heather,Học đêm trong cơn bão – while the world sleeps,"học đêm cạnh cửa kính, mưa"
+k117,study,,prove_self;peers,study_with,calm,comfort,en,13,s,start,,hvc1,True,True,,midnightmiso,calm late night study vlog,"viết sổ đêm khuya, không lời"
+k118,study,,prove_self;peers,study_with,warm,push,vi,93,l,start,humor,hvc1,True,True,,alex,Pull an all nighter with me,"vlog học thâu đêm, chữ Việt"
+k119,study,,prove_self;peers,study_with,calm,comfort,en,23,s,start,,hvc1,True,True,,aimie,3am study sessions helping me become the best,"học đêm bên cửa sổ, ""study while the world is asleep"""
+k120,sport,basketball,health;prove_self,edit,intense,push,en,17,s,start,fast_cuts,hvc1,True,True,,hoop,Kobe Bryant edit #mambamentality,Kobe cắt nhanh
+k121,sport,basketball,health;prove_self,edit,intense,push,en,20,s,start,fast_cuts,hvc1,True,True,,SOUL,They feared the work before they feared the man.,Kobe cắt nhanh
+k122,sport,basketball,health;prove_self,speech,intense,push,en,36,m,start,,hvc1,True,True,,AD,Scariest Mentality We Will Ever See – Kobe,"Kobe phỏng vấn, ghép podcast"
+k123,sport,basketball,health;prove_self,speech,intense,push,en,21,s,start,,hvc1,True,True,,Never Finished,BLACK MAMBA mindset,Kobe phỏng vấn
+k124,sport,basketball,health;prove_self,edit,intense,push,en,61,l,start,,hvc1,True,True,,Love LeBron,They Call This The Mamba Mentality,"LeBron, Kobe, cảnh trận đấu"
+k125,money,,money_tuition;career,edit,warm,push,vi_sub,14,s,start,wealth,hvc1,True,True,,Chu Le Lam,努力赚钱吧 – Cố gắng kiếm tiền,"xoè tiền, phụ đề Việt"
+k126,money,,money_tuition;career,story,warm,push,vi,38,m,start,,hvc1,True,True,,Nhà của Golem,Nguyên lý cốt lõi của việc kiếm tiền,"hoạt hình màu, chữ Việt về kiếm tiền"
+k127,money,,money_tuition;career,speech,warm,push,vi_sub,19,s,start,,hvc1,True,True,,Những Bộ Não Thiên Tài,Nếu bạn chỉ kiếm tiền khi đang làm việc…,"Warren Buffett, phụ đề Việt"
+k128,money,,money_tuition;career,speech,calm,both,vi,19,s,start,,hvc1,True,True,,vietkhoi028,"“Nỗ lực kiếm tiền, không phải vì tôi ham tiền…”",anh Việt nói về nỗ lực kiếm tiền
+k129,money,,money_tuition;career,story,warm,push,vi_sub,131,xl,start,long,avc1,True,True,,Góc Kinh Tế,Chris Gardner – từ vô gia cư đến tỉ phú,"chuyện Chris Gardner, chữ Việt to"
+k130,sport,gym,health;peers,study_with,warm,push,en,26,s,start,,hvc1,True,True,,physique ni aki,3D shoulders calisthenics home workout,"bài tập vai tại nhà, hướng dẫn"
+k131,sport,gym,health;prove_self,edit,intense,push,en,57,m,start,fast_cuts,hvc1,True,True,,Calisthenics Empire,Power of Calisthenics,"calisthenics đường phố, cắt nhanh"
+k132,sport,gym,health;prove_self,edit,calm,push,en,13,s,start,,hvc1,True,True,,FalcoN Workout,2026 Begins – Keep Discipline,"cảnh đền tối, ít chữ"
+k133,sport,gym,health;prove_self,speech,warm,push,vi,41,m,start,,hvc1,True,True,,ZaraZ,Văn Tới Calisthenic Edit,anh Việt kể chuyện thi thể hình
+k134,sport,gym,health;prove_self,edit,warm,push,en,20,s,start,,hvc1,True,True,,NYANGYI,1% #streetworkout #motivation #edit,"calisthenics, ""1%"""
+k135,stoic,,prove_self,edit,calm,both,en,30,s,start;distracted,,avc1,True,True,,domsarkk,Fear Nothing #cinematic #motivation,"cảnh thiên nhiên, Yoda ""train yourself to let go"""
+k136,stoic,,prove_self;peers,study_with,warm,push,en,30,s,start;distracted,,avc1,True,True,,thetalesof_taraa,Lazy... until someone underestimated me (UPSC),"bàn học, đồng hồ bấm giờ, ""lazy genius"""
+k137,stoic,,prove_self,edit,intense,push,en,30,s,start;distracted,smoking;wealth,avc1,True,True,,togitoon,I WIN #success #mindset #edit,"người hút thuốc trong xe, ""I win"""
+k138,stoic,,prove_self,edit,calm,push,en,30,s,start;distracted,,avc1,True,True,,mindrize_.018,Silence Is Power – dark motivation,đồ họa đầu người tối
+k139,stoic,,prove_self,quote,calm,push,en,30,s,start;distracted,,avc1,True,True,,fardanardaani,Failure is better than never trying. #stoicism,"tranh vẽ, định nghĩa ""Stoic"""
+k140,gentle,,health;money_tuition,speech,warm,both,en,62,l,start,,hvc1,True,False,,Hope Along the Way,Please never forget #hopecoreedit #motivationalspeech,
+k141,gentle,,health;money_tuition,edit,warm,both,en,24,s,start,,hvc1,True,True,,forgiveneditz_,"Hopecore – don’t quit, keep going","cảnh người trong nước, hopecore"
+k142,gentle,,health;money_tuition,speech,warm,comfort,en,26,s,start,,hvc1,True,True,,tanofilms,Thank you loki.,"Tom Hiddleston nói, hopecore"
+k143,gentle,,health;money_tuition,edit,warm,comfort,en,26,s,start,,hvc1,True,True,,loukepookie,your imagination is far more wonderful than any computer,"Mr. Rogers, cảnh thiên nhiên, chữ to"
+k144,gentle,,health;money_tuition,speech,warm,push,vi_sub,39,m,start,,hvc1,True,True,,Move.on,Con tàu an toàn nhất khi ở trong cảng… #hopecore #tichcuc,"người nói vào camera, phụ đề Việt"
+k145,gentle,,health;money_tuition,speech,warm,comfort,en,46,m,start,,hvc1,True,True,,Crunchy,Be kind #hopecore #wholesome,người nói ngoài phố đêm về tử tế
+k146,gentle,,health;money_tuition,speech,warm,comfort,en,34,m,start,,hvc1,True,True,,Denzel,would you respect your own efforts?,"người nói, chữ chạy từng từ"
+k147,gentle,,health;money_tuition,story,warm,comfort,en,16,s,start,,hvc1,True,True,,Jovanism,Choose kindness in this world #hopecore,"hình biểu tượng ""choose kindness"""
+k148,gentle,,health;money_tuition,edit,warm,comfort,en,22,s,start,,hvc1,True,True,,Alexis.xmm,Good things will always come – edit happycore,"cảnh phim, mèo, happycore"
+k149,gentle,,health;money_tuition,edit,warm,comfort,en,20,s,start,,hvc1,True,True,,Loir,"There's no need to be sad, life still has many joys for you.","""HAPPY! You are amazing"""
+k150,gentle,,health;peers,study_with,calm,comfort,en,36,m,start,,hvc1,True,True,,Reagan Spencer,Healthy girl habits I never skip (morning routine),"buổi sáng của cô gái: dưỡng da, uống nước, tập"
+k151,gentle,,health;peers,study_with,calm,comfort,en,52,m,start,,hvc1,True,True,,Victoria Ortega,slow mornings at home #slowmorning #selfcare,buổi sáng chậm ở nhà
+k152,gentle,,health;peers,study_with,warm,push,en,21,s,start,,hvc1,True,True,,Valentina,"winter arc era starts now – lock in, show up for myself","vlog ""winter arc"", buổi sáng của cô gái"
+k153,study,,prove_self;career,edit,warm,push,en,9,s,start,,hvc1,True,True,,vi,motivation :),bài kiểm tra điểm tăng dần
+k154,study,,prove_self;peers,study_with,calm,push,en,20,s,start,,hvc1,True,True,,Aesthetic Academia,Why Not You?,"góc học sáng, ""Why not you?"""
+k155,study,,prove_self;peers,study_with,calm,push,en,22,s,start,,hvc1,True,True,,sally locke,back in my academic weapon era,bàn học đêm
+k156,study,,prove_self;career,edit,warm,both,vi,15,s,start,,none,False,False,"file là MP3, chỉ có tiếng, không có hình",plowii,"“Nếu cuộc đời không rực rỡ thì sao? Thì mình pastel, lung linh lấp lánh lên”",
+k157,gentle,,health;money_tuition,edit,calm,comfort,vi,88,l,start,,hvc1,True,True,,Hộp Tâm Trạng,"“Hôm nay khó khăn, ngày mai tồi tệ, nhưng ngày kia sẽ tuyệt vời…”","cảnh đồng cỏ, chữ Việt chữa lành"
+k158,gentle,,health;money_tuition,story,warm,comfort,vi,33,m,start,,hvc1,True,True,,Mon Kaka,"""CẬU ƠI!!!!""","hoạt hình Doraemon, phụ đề Việt"
+k159,family,,family;career,edit,calm,both,en,43,m,start;distracted,heavy_sad,hvc1,True,True,,Cassieeee,"Mệt vì học thì không sao, hãy nhớ bố mẹ còn làm việc vất vả hơn mỗi ngày","cha mẹ lao động vất vả, ""dad, I'm tired of school"""
+k160,family,,family;career,quote,calm,both,en,13,s,start;distracted,,hvc1,True,True,,kie’s Study Hub,today motivation – học vì bố mẹ,"chữ trên bàn học, ""bố mẹ làm việc vất vả"""
+k161,family,,family;career,edit,calm,both,vi,36,m,start;distracted,heavy_sad,hvc1,True,True,,Study with me 2Am,Ba mẹ dầm mưa dãi nắng nuôi mình… không có quyền bỏ cuộc với tương lai,"mẹ chạy xe mưa, chữ Việt về giọt mồ hôi bố mẹ"
+k162,family,,family;career,edit,calm,both,vi,17,s,start;distracted,,hvc1,True,True,,ntk,"Nhìn hy sinh, vất vả của bố mẹ để quyết tâm phải thành công",chữ Việt trên cảnh phố Nhật
+k163,family,,family;career,quote,calm,both,en,25,s,start;distracted,,hvc1,True,True,,Ainnul,Remember the sacrifice… one day your success will make them smile with pride,"chữ trên góc học tối, ""nhớ hy sinh của gia đình"""
+k164,family,,family;career,edit,calm,both,vi,35,m,start;distracted,,hvc1,True,True,,Study with me 2Am,“Áp lực lớn nhất mùa thi: sợ ba mẹ thất vọng” – cố gắng vì ba mẹ,"học sinh Việt mùa thi, bố mẹ chờ cổng trường"
+k165,family,,family;career,quote,calm,both,en,10,s,start;distracted,,hvc1,True,True,,star,Seeing my mom and dad spend so much money on my education makes me study harder,"chữ trên bàn học, ""bố mẹ tốn tiền cho mình học"""
+k166,family,,family;career,story,intense,push,vi,72,l,start;distracted,,hvc1,True,True,,Tốt Hơn Mỗi Ngày.,Đừng để bố mẹ phải thất vọng vì mày,"anime Naruto (Rock Lee), chữ Việt"
+k167,family,,family;career,quote,calm,both,en,16,s,start;distracted,,hvc1,True,True,,kie’s Study Hub,I hope one day I can give my parents the life they deserved,"chữ trên bàn học vàng, hứa đền đáp bố mẹ"
+k168,family,,family;career,edit,warm,push,en,11,s,start;distracted,,hvc1,True,True,,D,Study until your parents beg you to stop,"""study until your parents beg you to stop"", bài điểm cao"
+k169,family,,family;peers,study_with,calm,push,vi,43,m,start;distracted,,hvc1,True,True,,lười họcc,"POV: “Phía sau bạn là cha mẹ, đừng để họ phải thất vọng”","bàn học có đồng hồ bấm giờ, chữ Việt"
+k170,family,,family;career,edit,warm,push,vi,21,s,start;distracted,wealth,hvc1,True,True,,khnh_minhhh,“Động lực lớn nhất là ngày bố mẹ tự hào khi nhắc đến con mình”,"xoè tiền thưởng, bàn học, chữ Việt"
+k171,family,,family;career,edit,warm,comfort,vi,22,s,start;distracted,,hvc1,True,True,,Suu_Yii,Tấm bằng tốt nghiệp này cũng là của bố mẹ,"lễ tốt nghiệp, bố mẹ đội mũ cho con"
+k172,family,,family;career,story,warm,push,vi,131,xl,start;distracted,long,avc1,True,True,,NewKeye,"Hoạt hình: ""Con nhất định phải cố gắng học vì tương lai""","hoạt hình Việt ""Con nhất định phải cố gắng học"""
+k173,family,,family;career,quote,calm,comfort,vi,27,s,start;distracted,,hvc1,True,True,,r se on.,"Cố lên! Khó khăn rồi sẽ qua, vì tương lai, vì bố mẹ sau này","chữ Việt dài trên vở, ""khó khăn rồi sẽ qua"""
+k174,family,,family;career,edit,calm,both,vi,27,s,start;distracted,heavy_sad,hvc1,True,True,,Hoàng Ở Quê,Động lực để mình cố gắng học và không ngừng tiến lên,con trai bệnh cõng bố mẹ già
+k175,family,,family;peers,study_with,calm,push,en,11,s,start;distracted,,hvc1,True,True,,Morph,"This time, I study to win for my parents.","tay viết bài, ""God, let me win this time"""
+k176,family,,family;career,edit,calm,push,vi,22,s,start;distracted,,hvc1,True,True,,NãoĐangTải,Study with me – động lực học tập vì bố mẹ,"chữ Việt ""Em ơi học thôi, ba mẹ sắp già rồi"""
+k177,family,,family;money_tuition,edit,calm,both,en,50,m,start;distracted,heavy_sad,hvc1,True,True,,DaliyMindset,A man's dream is to give back to their parents,"đen trắng, con trai tặng nhà cho bố mẹ"
+k178,family,,family;money_tuition,edit,calm,both,vi,43,m,start;distracted,heavy_sad,hvc1,True,True,,yêusựtửtế,Bố mẹ vất vả mãi… sao mình chưa thành công trước khi bố mẹ già,"bố mẹ làm phụ hồ, chữ Việt"
+k179,family,,family;money_tuition,edit,calm,both,en,15,s,start;distracted,heavy_sad,hvc1,True,True,,Noxe,My only goal as a son. Soon mom and dad. I promise.,"đen trắng, mẹ khóc mở quà"
+k180,family,,family;money_tuition,edit,warm,both,en,20,s,start;distracted,,hvc1,True,True,,rawjohnmalek,Make your father proud.,"bố tự hào, tặng xe"
+k181,family,,family;money_tuition,edit,calm,push,vi,201,xl,start;distracted,long,avc1,True,True,,Động Lực Podcast,Ba mẹ đầu tư để bạn không phải sống lại cuộc đời vất vả họ từng sống,podcast tiếng Việt trên cảnh thiên nhiên
+k182,family,,family;money_tuition,speech,warm,push,vi,37,m,start;distracted,,hvc1,True,True,,Thay Đổi Tư Duy,“Tốc độ thành công phải nhanh hơn tốc độ già đi của bố mẹ” – Hoàng Nam Tiến,"doanh nhân Việt nói, phụ đề Việt"
+k183,family,,family;money_tuition,quote,calm,push,en,12,s,start;distracted,heavy_sad,hvc1,True,True,,RISE DAILY,Your parents gave you their youth so you could have a future,"cảnh đêm sương, ""bố mẹ đang già đi"""
+k184,sport,gym,health;prove_self,edit,intense,push,en,34,m,start,,avc1,True,True,,JC (yesjcxo),True discipline changes how you move…,"chạy, đấm gió ngoài trời đêm"
+k185,sport,gym,health;prove_self,edit,intense,push,en,17,s,start,,av01,False,False,,(gym motivation),Gym motivation reel,
+k186,discipline,,prove_self,edit,warm,both,en,8,s,start;distracted,,vp09,False,False,,—,Discipline motivation reel,
+k187,discipline,,prove_self,edit,warm,push,en,18,s,start;distracted,,avc1,True,True,,—,Discipline motivation reel,"chống đẩy ở nhà, ""Discipline"""
+k188,discipline,,prove_self,edit,warm,both,en,65,l,start;distracted,,av01,False,False,,—,Discipline motivation reel,
+k189,never_give_up,,prove_self,edit,intense,push,en,27,s,start;distracted,,avc1,True,True,,—,Never give up reel,"ghép Elon Musk, tên lửa nổ, ""never quit"""
