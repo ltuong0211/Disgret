@@ -307,7 +307,7 @@ void main() {
 
   group('Retired social boxes (spec 002 FR-009, SC-006)', () {
     test('Retired names are not opened and never reused', () {
-      expect(HiveBoxes.retired, ['reel_reactions', 'reel_comments']);
+      expect(HiveBoxes.retired, ['reel_reactions', 'reel_comments', 'account', 'sync_meta']);
       expect(HiveBoxes.all.toSet().intersection(HiveBoxes.retired.toSet()), isEmpty);
     });
 

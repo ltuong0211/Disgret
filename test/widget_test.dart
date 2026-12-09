@@ -10,8 +10,6 @@ import 'package:focus_app/data/repositories/habit_log_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/habit_check_ring.dart';
-import 'package:focus_app/widgets/progress_ring.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,11 +29,6 @@ Future<void> _tapSettingsItem(WidgetTester tester, String label) async {
   await tester.scrollUntilVisible(find.text(label), 200);
   await _tap(tester, find.text(label));
 }
-
-/// Vòng tick của thói quen đầu tiên đang hiện trên màn hình.
-Finder get _ring => find.byType(HabitCheckRing).first;
-
-bool _isTicked(WidgetTester tester) => tester.widget<HabitCheckRing>(_ring).done;
 
 /// Ô tên trên màn "Tạo thói quen" (chưa nhập gì nên còn chữ gợi ý).
 final Finder _habitNameField = find.widgetWithText(TextFormField, 'Ví dụ: Ôn bài');
@@ -388,7 +381,6 @@ void main() {
       expect(find.text('25 phút'), findsOneWidget);
       expect(find.text('Bắt đầu'), findsOneWidget);
       // Không còn danh sách thói quen hay điểm sức mạnh trên Hôm nay (FR-002).
-      expect(find.byType(HabitCheckRing), findsNothing);
       expect(find.textContaining('Sức mạnh'), findsNothing);
     });
 
@@ -431,92 +423,6 @@ void main() {
   });
 
   // Thẻ thói quen của Trang chủ cũ đã được cất (ADR-0004) nhưng vẫn được test trực tiếp.
-  group('Tick "Hôm nay đã làm" (thẻ đã cất)', () {
-    testWidgets('Tick thì lưu log manual đủ phút; bỏ tick thì xoá', (tester) async {
-      await _seedGoalAndHabit();
-      await pumpHabitCard(tester, _habit);
-      expect(find.text('0/25 phút hôm nay'), findsOneWidget);
-
-      await _tap(tester, _ring);
-      expect(find.text('25/25 phút hôm nay'), findsOneWidget);
-      final log = HabitLogRepository().getAll().single;
-      expect(log.source, HabitLogSource.manual);
-      expect(log.minutes, 25);
-
-      await _tap(tester, _ring);
-      expect(find.text('0/25 phút hôm nay'), findsOneWidget);
-      expect(HabitLogRepository().getAll(), isEmpty);
-    });
-
-    testWidgets('Vòng tiến độ phút chạy đúng tỉ lệ', (tester) async {
-      await _seedGoalAndHabit();
-      await _addFocusLog(10);
-      await pumpHabitCard(tester, _habit);
-
-      // Đã học 10/25 phút nên vòng chạy 40%.
-      expect(find.text('10/25 phút hôm nay'), findsOneWidget);
-      final ring = tester.widget<ProgressRing>(
-        find.descendant(of: _ring, matching: find.byType(ProgressRing)),
-      );
-      expect(ring.progress, closeTo(0.4, 0.001));
-      expect(_isTicked(tester), isFalse);
-    });
-
-    testWidgets('Sau khi tick cho thêm ghi chú, không bắt buộc, sửa lại được', (tester) async {
-      await _seedGoalAndHabit();
-      await pumpHabitCard(tester, _habit);
-      expect(find.text('Thêm ghi chú'), findsNothing);
-
-      await _tap(tester, _ring);
-
-      // Bỏ qua thì không có ghi chú nào được lưu.
-      await _tap(tester, find.text('Thêm ghi chú'));
-      await _tap(tester, find.text('Bỏ qua'));
-      expect(HabitLogRepository().getAll().single.note, '');
-
-      await _tap(tester, find.text('Thêm ghi chú'));
-      await tester.enterText(find.byType(TextField), 'Làm xong chương 3');
-      await _tap(tester, find.text('Lưu'));
-      expect(find.text('Làm xong chương 3'), findsOneWidget);
-      expect(HabitLogRepository().getAll().single.note, 'Làm xong chương 3');
-
-      // Bỏ tick thì ghi chú biến mất cùng log.
-      await _tap(tester, _ring);
-      expect(find.text('Làm xong chương 3'), findsNothing);
-    });
-
-    testWidgets('Đủ phút từ phiên Focus: ô tick khoá lại để không xoá nhầm phút học thật', (
-      tester,
-    ) async {
-      await _seedGoalAndHabit();
-      await _addFocusLog(25);
-      await pumpHabitCard(tester, _habit);
-
-      final ring = tester.widget<HabitCheckRing>(_ring);
-      expect(ring.done, isTrue);
-      expect(ring.onTap, isNull);
-      expect(ring.onLongPress, isNull);
-      expect(find.text('Đã đủ phút từ phiên Focus'), findsOneWidget);
-      expect(find.text('25/25 phút hôm nay'), findsOneWidget);
-    });
-
-    testWidgets('Focus chưa đủ phút: vẫn tick tay được, bỏ tick thì phút học vẫn còn', (
-      tester,
-    ) async {
-      await _seedGoalAndHabit();
-      await _addFocusLog(10);
-      await pumpHabitCard(tester, _habit);
-      expect(_isTicked(tester), isFalse);
-
-      await _tap(tester, _ring);
-      expect(find.text('25/25 phút hôm nay'), findsOneWidget);
-
-      await _tap(tester, _ring);
-      expect(find.text('10/25 phút hôm nay'), findsOneWidget);
-      expect(HabitLogRepository().getAll().single.source, HabitLogSource.focus);
-    });
-  });
-
   group('Màn Thói quen', () {
     Future<void> openHabits(WidgetTester tester) async {
       await _pumpApp(tester);
@@ -850,16 +756,6 @@ void main() {
 
       await _tap(tester, find.widgetWithText(NavigationDestination, 'Thói quen'));
       expect(find.byTooltip('Tạo thói quen'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('Thẻ đã cất với tên rất dài không gây tràn giao diện', (tester) async {
-      await _completeOnboarding();
-      final habit = Habit(id: 'h1', goalId: 'g1', name: 'Thói quen ' * 6, minMinutesPerDay: 1440);
-      await HabitRepository().save(habit);
-      await pumpHabitCard(tester, habit);
-
-      await _tap(tester, _ring);
       expect(tester.takeException(), isNull);
     });
   });

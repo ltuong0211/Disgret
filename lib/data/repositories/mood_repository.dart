@@ -1,5 +1,4 @@
-// 1.5 Tâm trạng buổi sáng (spec 026): date key → mood value, in the profile box. Not synced
-// (not on the ADR-0013 allow-list).
+// 1.5 Tâm trạng buổi sáng (spec 026): date key → mood value, in the profile box. Local only.
 import 'package:hive/hive.dart';
 
 import '../daily_mood.dart';

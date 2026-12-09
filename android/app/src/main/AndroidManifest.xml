@@ -1,8 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- 6.3 Optional online accounts (spec 016, ADR-0013): Firebase Auth + Firestore only, and
-         only when the build carries the Firebase settings. Fonts are bundled (spec 011). -->
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Local-only app (ADR-0015): no network permission. Fonts are bundled (spec 011). -->
 
     <!-- 7.1 Quyền cho Reset break. Hai quyền đầu người dùng phải tự bật trong Cài đặt của máy. -->
     <uses-permission

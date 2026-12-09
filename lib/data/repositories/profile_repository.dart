@@ -2,13 +2,11 @@
 import 'package:hive/hive.dart';
 
 import '../hive_boxes.dart';
-import '../sync_journal.dart';
 import '../models/user_profile.dart';
 
 class ProfileRepository {
   static const String _profileKey = 'user';
   static const String _onboardingDoneKey = 'onboarding_done';
-  static const String _celebratedLevelKey = 'celebrated_level';
   static const String _tourPendingKey = 'tour_pending';
 
   Box<dynamic> get _box => Hive.box<dynamic>(HiveBoxes.profile);
@@ -32,19 +30,9 @@ class ProfileRepository {
   /// Cho phép xem lại onboarding, hồ sơ đã lưu vẫn được giữ.
   Future<void> resetOnboarding() => _put(_onboardingDoneKey, false);
 
-  /// 6.3 Writes and journals the change for the account sync (spec 016).
-  Future<void> _put(String key, Object value) async {
-    await _box.put(key, value);
-    await SyncJournal.shared.touch(HiveBoxes.profile, key);
-  }
+  Future<void> _put(String key, Object value) => _box.put(key, value);
 
-  /// 4.2 Cấp thành tích cao nhất đã hiện hộp thoại chúc mừng, để mỗi cấp chỉ chúc mừng một lần.
-  int get celebratedLevel => _box.get(_celebratedLevelKey, defaultValue: 0) as int;
-
-  Future<void> saveCelebratedLevel(int level) => _put(_celebratedLevelKey, level);
-
-  /// 5.7 The guided tour waits to be shown on Hôm nay (spec 022). Phone-only: not on the
-  /// ADR-0013 allow-list, and cleared with the rest on sign-out.
+  /// 5.7 The guided tour waits to be shown on Hôm nay (spec 022).
   bool get isTourPending => _box.get(_tourPendingKey, defaultValue: false) as bool;
 
   Future<void> setTourPending(bool pending) => _box.put(_tourPendingKey, pending);

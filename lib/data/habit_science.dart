@@ -22,9 +22,6 @@ import 'habit_schedule.dart';
 import 'models/habit.dart';
 import 'models/habit_log.dart';
 
-/// Một huy hiệu trên Hành trình 66 ngày.
-typedef HabitBadge = ({int days, String name});
-
 /// 6. Kỳ của biểu đồ trong màn Báo cáo.
 enum ReportPeriod { thisWeek, lastWeek, thisMonth, lastMonth, sixMonths, thisYear, allTime }
 
@@ -125,14 +122,6 @@ class HabitScience {
 
   /// Làm bản 2 phút được tính nửa ngày trong điểm sức mạnh.
   static const double minimalValue = 0.5;
-
-  /// 4 huy hiệu trên Hành trình 66 ngày.
-  static const List<HabitBadge> badges = [
-    (days: 7, name: 'Khởi động'),
-    (days: 21, name: 'Bền bỉ'),
-    (days: 40, name: 'Vững vàng'),
-    (days: 66, name: 'Thành thói quen'),
-  ];
 
   // ---------- 2. Ngày nghỉ phép ----------
 
@@ -322,14 +311,6 @@ class HabitScience {
 
   /// Tổng số ngày hoàn thành (kể cả bản 2 phút), không cần liên tiếp.
   static int journeyDays(HabitHistory history) => history.doneDays.length;
-
-  /// Huy hiệu kế tiếp chưa đạt; null nếu đã đạt đủ 4 huy hiệu.
-  static HabitBadge? nextBadge(int journeyDays) {
-    for (final badge in badges) {
-      if (journeyDays < badge.days) return badge;
-    }
-    return null;
-  }
 
   // ---------- 5. Thống kê ----------
 

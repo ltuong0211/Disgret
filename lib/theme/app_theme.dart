@@ -885,12 +885,6 @@ class AppIcons {
   static const IconData focus = Icons.timer_outlined;
   static const IconData name = Icons.badge_outlined;
   // 6.3 Tài khoản và đồng bộ (spec 016).
-  static const IconData account = Icons.account_circle_outlined;
-  static const IconData sync = Icons.sync_rounded;
-  static const IconData signOut = Icons.logout_rounded;
-  static const IconData showPassword = Icons.visibility_outlined;
-  static const IconData hidePassword = Icons.visibility_off_outlined;
-  static const IconData privacy = Icons.lock_outline_rounded;
 
   /// 5.6 Study places: Gret's sea and Quán San Hô.
   static const IconData sea = Icons.waves_rounded;
@@ -1121,8 +1115,8 @@ class AppTheme {
     surfaceTint: Colors.transparent,
   );
 
-  /// 5.2 (spec 011): Baloo 2 for display, headline and title styles (rounded, lively), Nunito for
-  /// body and label styles (easy to read). Both are variable fonts bundled in assets/fonts/; each
+  /// 5.2 (spec 011, 026): Nunito for every style, extra bold for headings. It is a variable font
+  /// bundled in assets/fonts/; each
   /// style picks its weight on the `wght` axis, so screens should only change the colour, never
   /// the fontWeight.
   static TextTheme _textTheme(ColorScheme scheme) {

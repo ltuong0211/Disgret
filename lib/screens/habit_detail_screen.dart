@@ -110,8 +110,6 @@ class HabitDetailScreen extends ConsumerWidget {
               ],
             ),
           ),
-          // The 66-day journey and the 16-week heat map are parked (ADR-0004,
-          // docs/architecture/parked-features.md).
           const SizedBox(height: AppSpacing.md),
           _Section(
             title: 'Ghi chú',

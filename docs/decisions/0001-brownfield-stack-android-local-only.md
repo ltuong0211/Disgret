@@ -1,7 +1,7 @@
 # ADR-0001: Continue on the existing stack, Android-only, local-only data
 
-- Status: Accepted; the "local-only data" part is superseded by ADR-0013 (optional online
-  accounts, constitution 2.0.0, 2026-11-28)
+- Status: Accepted; ADR-0013 (online accounts) once superseded the "local-only data" part, and
+  ADR-0015 (2026-12-09) removed the accounts again, so all data is local-only
 - Date: 2026-11-22
 
 ## Context

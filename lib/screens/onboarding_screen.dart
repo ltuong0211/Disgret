@@ -15,7 +15,6 @@ import '../data/models/reel_preferences.dart';
 import '../data/motivation_quiz.dart';
 import '../data/repositories/blocked_apps_repository.dart';
 import '../l10n/app_strings.dart';
-import '../providers/account_providers.dart';
 import '../providers/tour_providers.dart';
 import '../providers/app_providers.dart';
 import '../providers/sea_providers.dart';
@@ -226,23 +225,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         key: const ValueKey('story-progress'),
                         count: _pages.length,
                         current: _step,
-                      ),
-                    ),
-                    SizedBox(
-                      height: AppSpacing.xxl,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                        child: Align(
-                          alignment: Alignment.centerRight,
-                          // 6.3 A secondary link for students who already have an account
-                          // (spec 016 FR-002), on the first page only.
-                          child: _step == 0 && ref.watch(accountsAvailableProvider)
-                              ? TextButton(
-                                  onPressed: () => context.push(AppRoutes.accountSignIn),
-                                  child: const Text(AppStrings.accountHaveAccount),
-                                )
-                              : null,
-                        ),
                       ),
                     ),
                     Expanded(child: _buildQuestion(context)),

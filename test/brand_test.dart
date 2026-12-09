@@ -66,7 +66,7 @@ void main() {
     });
   });
 
-  group('Baloo 2 and Nunito (spec 011 FR-001, FR-002)', () {
+  group('Nunito (specs 011, 026)', () {
     final text = AppTheme.light.textTheme;
 
     double weightOf(TextStyle? style) =>

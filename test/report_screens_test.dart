@@ -12,8 +12,6 @@ import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/habit_log_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
-import 'package:focus_app/screens/achievements_screen.dart';
-import 'package:focus_app/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -158,22 +156,6 @@ void main() {
       expect(find.text('Thành tích'), findsNothing);
     });
 
-    testWidgets('Màn Thành tích (không còn lối vào) vẫn dựng được: lưới 9 cấp', (tester) async {
-      await _onboard();
-      await MockData.createDemoData(now: _now);
-      await pumpStandalone(tester, const AchievementsScreen());
-
-      expect(find.bySemanticsLabel('Cấp 1, 10 lần, đã đạt'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.bySemanticsLabel('Cấp 9, 1000 lần, chưa đạt'),
-        200,
-        scrollable: _pageScroll,
-      );
-      expect(find.bySemanticsLabel('Cấp 9, 1000 lần, chưa đạt'), findsOneWidget);
-      expect(find.byIcon(AppIcons.lock), findsWidgets);
-      expect(tester.takeException(), isNull);
-    });
-
     testWidgets('Vượt mốc lên cấp thì không hiện hộp thoại chúc mừng', (tester) async {
       await _onboard();
       const habit = Habit(id: 'h1', goalId: 'g1', name: 'Ôn bài', minMinutesPerDay: 25);
@@ -190,17 +172,6 @@ void main() {
       expect(find.text('Đã xong (1)'), findsOneWidget);
       expect(find.text('Chúc mừng! 🎉'), findsNothing);
       expect(find.text('Bạn đã lên Cấp 1'), findsNothing);
-    });
-
-    testWidgets('Tạo dữ liệu mẫu không hiện hộp thoại chúc mừng', (tester) async {
-      await _onboard();
-      await pumpApp(tester, clock: () => _now);
-      await _tap(tester, find.byTooltip('Cài đặt'));
-      await tester.scrollUntilVisible(find.text('Tạo dữ liệu mẫu'), 200);
-      await _tap(tester, find.text('Tạo dữ liệu mẫu'));
-
-      expect(find.text('Chúc mừng! 🎉'), findsNothing);
-      expect(ProfileRepository().celebratedLevel, greaterThan(0));
     });
   });
 }

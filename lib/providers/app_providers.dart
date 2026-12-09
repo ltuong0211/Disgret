@@ -5,7 +5,6 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/achievements.dart';
 import '../data/daily_mood.dart';
 import '../data/date_utils.dart';
 import '../data/habit_schedule.dart';
@@ -432,13 +431,10 @@ final allHabitHistoriesProvider = Provider<List<HabitHistory>>((ref) {
   return [for (final habit in ref.watch(allHabitsProvider)) HabitHistory.of(habit, logs)];
 });
 
-/// 4.2 Tổng số lần hoàn thành và cấp thành tích hiện tại.
+/// 4.2 Tổng số lần hoàn thành: mỗi thói quen mỗi ngày làm xong được tính 1 lần.
 final completionTotalProvider = Provider<int>(
-  (ref) => Achievements.totalCompletions(ref.watch(allHabitHistoriesProvider)),
-);
-
-final achievementLevelProvider = Provider<int>(
-  (ref) => Achievements.levelFor(ref.watch(completionTotalProvider)),
+  (ref) =>
+      ref.watch(allHabitHistoriesProvider).fold(0, (sum, history) => sum + history.doneDays.length),
 );
 
 /// 4.2 Điểm sức mạnh trung bình của các thói quen, hiện ở Trang chủ.
@@ -519,15 +515,6 @@ class AppDataActions {
 
   Future<void> createDemoData() async {
     await MockData.createDemoData(now: _ref.read(clockProvider)());
-    // Dữ liệu mẫu không phải công sức thật: lưu luôn cấp hiện tại là "đã chúc mừng" TRƯỚC khi
-    // các màn tải lại, để hộp thoại chúc mừng lên cấp không bật lên.
-    final logs = _ref.read(habitLogRepositoryProvider).getAll();
-    final histories = [
-      for (final habit in _ref.read(habitRepositoryProvider).getAll()) HabitHistory.of(habit, logs),
-    ];
-    await _ref
-        .read(profileRepositoryProvider)
-        .saveCelebratedLevel(Achievements.levelFor(Achievements.totalCompletions(histories)));
     reloadAll();
   }
 

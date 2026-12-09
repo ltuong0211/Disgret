@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_app/app.dart';
 import 'package:focus_app/data/hive_boxes.dart';
-import 'package:focus_app/data/models/habit.dart';
 import 'package:focus_app/data/models/reel.dart';
 import 'package:focus_app/data/reminder_plan.dart';
 import 'package:focus_app/data/study_check_plan.dart';
@@ -21,7 +20,6 @@ import 'package:focus_app/providers/tour_providers.dart';
 import 'package:focus_app/services/native_bridge.dart';
 import 'package:focus_app/services/reminder_service.dart';
 import 'package:focus_app/theme/app_theme.dart';
-import 'package:focus_app/widgets/habit_card.dart';
 import 'package:focus_app/widgets/hold_to_start_button.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
@@ -132,24 +130,6 @@ Future<void> pumpStandalone(
   await tester.runAsync(GoogleFonts.pendingFonts);
   await tester.pumpAndSettle();
 }
-
-/// The parked Home habit card (ADR-0004), pumped alone.
-Future<void> pumpHabitCard(
-  WidgetTester tester,
-  Habit habit, {
-  Size size = smallPhone,
-  DateTime Function()? clock,
-}) => pumpStandalone(
-  tester,
-  Scaffold(
-    body: ListView(
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      children: [HabitCard(habit: habit)],
-    ),
-  ),
-  size: size,
-  clock: clock,
-);
 
 /// Holds Hôm nay's start bar for the full hold (spec 018), the way a student starts studying.
 /// With [settle] false it only pumps one frame after letting go.

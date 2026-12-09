@@ -187,15 +187,6 @@ void main() {
         expect(HabitScience.journeyDays(_history(logs)), 3);
       },
     );
-
-    test('Huy hiệu 7 "Khởi động", 21 "Bền bỉ", 40 "Vững vàng", 66 "Thành thói quen"', () {
-      expect(HabitScience.badges.map((badge) => badge.days), [7, 21, 40, 66]);
-      expect(HabitScience.nextBadge(0)?.name, 'Khởi động');
-      expect(HabitScience.nextBadge(7)?.name, 'Bền bỉ');
-      expect(HabitScience.nextBadge(39)?.name, 'Vững vàng');
-      expect(HabitScience.nextBadge(65)?.name, 'Thành thói quen');
-      expect(HabitScience.nextBadge(66), isNull);
-    });
   });
 
   group('5. Thống kê', () {

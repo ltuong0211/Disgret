@@ -6,7 +6,6 @@ import '../gret_corner_catalog.dart';
 import '../hive_boxes.dart';
 import '../mascot_species.dart';
 import '../sea_cafe.dart';
-import '../sync_journal.dart';
 
 class GretCornerRepository {
   static const String _ownedKey = 'corner_owned';
@@ -73,10 +72,5 @@ class GretCornerRepository {
   Future<void> saveDecor(Map<DecorSpot, String> decor) =>
       _put(_decorKey, {for (final entry in decor.entries) entry.key.name: entry.value});
 
-  /// 6.3 Writes and journals the change for the account sync (spec 016). The journal ignores
-  /// keys that are not on ADR-0013's allow-list.
-  Future<void> _put(String key, Object value) async {
-    await _box.put(key, value);
-    await SyncJournal.shared.touch(HiveBoxes.profile, key);
-  }
+  Future<void> _put(String key, Object value) => _box.put(key, value);
 }

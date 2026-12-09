@@ -1,6 +1,6 @@
 # ADR-0004: Park out-of-MVP habit features instead of deleting them
 
-- Status: Accepted
+- Status: Superseded by ADR-0015 (the parked code was deleted, 2026-12-09)
 - Date: 2026-11-22
 
 ## Context

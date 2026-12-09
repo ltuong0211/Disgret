@@ -1,6 +1,6 @@
 # ADR-0013: Optional online accounts on one backend, local-first sync
 
-- Status: Accepted (project lead, chat 2026-11-28, together with constitution 2.0.0)
+- Status: Superseded by ADR-0015 (accounts and Firebase removed, 2026-12-09). Was: Accepted (project lead, chat 2026-11-28, together with constitution 2.0.0)
 - Date: 2026-11-27 (accepted 2026-11-28)
 - Related: constitution Principle II (amendment 1.0.0 → 2.0.0), ADR-0001 (Android, local only —
   partly superseded once this is accepted), ADR-0012 (display name), spec 016

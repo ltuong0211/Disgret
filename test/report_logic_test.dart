@@ -1,7 +1,6 @@
 // 4.2 Unit test phần Báo cáo trong habit_science.dart (ngày hoàn hảo, gom theo kỳ, tỉ lệ)
 // và cấp thành tích trong achievements.dart. Hàm thuần, không cần Hive.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focus_app/data/achievements.dart';
 import 'package:focus_app/data/date_utils.dart';
 import 'package:focus_app/data/habit_science.dart';
 import 'package:focus_app/data/models/habit.dart';
@@ -173,38 +172,6 @@ void main() {
       final old = _histories([_daily], [_log(_daily, DateTime(2024, 6, 1))]);
       final buckets = HabitScience.buckets(old, ReportPeriod.allTime, _today);
       expect(buckets.map((bucket) => bucket.label), ['2024', '2025', '2026']);
-    });
-  });
-
-  group('Thành tích', () {
-    test('9 cấp theo tổng số lần hoàn thành', () {
-      expect(Achievements.levels, [10, 30, 66, 100, 200, 365, 500, 750, 1000]);
-      expect(Achievements.levelFor(0), 0);
-      expect(Achievements.levelFor(9), 0);
-      expect(Achievements.levelFor(10), 1);
-      expect(Achievements.levelFor(65), 2);
-      expect(Achievements.levelFor(66), 3);
-      expect(Achievements.levelFor(1000), 9);
-      expect(Achievements.levelFor(5000), 9);
-    });
-
-    test('Cấp kế tiếp và tiến độ tới cấp đó', () {
-      expect(Achievements.nextTarget(0), 10);
-      expect(Achievements.nextTarget(10), 30);
-      expect(Achievements.nextTarget(1000), isNull);
-      expect(Achievements.progressToNext(5), 0.5);
-      expect(Achievements.progressToNext(20), 0.5); // Từ 10 tới 30.
-      expect(Achievements.progressToNext(1200), 1);
-    });
-
-    test('Tổng số lần hoàn thành cộng mọi thói quen, mỗi ngày làm xong là 1 lần', () {
-      final logs = [
-        _log(_daily, _ago(1)),
-        _log(_daily, _ago(2)),
-        _log(_other, _ago(1)),
-        _log(_other, _ago(2), HabitLogSource.skip),
-      ];
-      expect(Achievements.totalCompletions(_histories([_daily, _other], logs)), 3);
     });
   });
 }

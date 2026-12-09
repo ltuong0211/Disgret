@@ -1,9 +1,8 @@
 // 4.1, 4.2 Kiểm thử giao diện Habit tracker: màn tạo/sửa thói quen, chọn icon, xoá; tab Thói quen
 // (Theo ngày: chạm, vuốt, giữ lâu, lọc theo buổi; Tuần; Tổng thể); màn chi tiết; nhắc trên thẻ
-// thói quen đã cất (HabitCard, ADR-0004).
+// thói quen.
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focus_app/data/habit_science.dart';
 import 'package:focus_app/data/mock_data.dart';
 import 'package:focus_app/data/models/goal.dart';
 import 'package:focus_app/data/models/habit.dart';
@@ -14,9 +13,6 @@ import 'package:focus_app/data/repositories/goal_repository.dart';
 import 'package:focus_app/data/repositories/habit_log_repository.dart';
 import 'package:focus_app/data/repositories/habit_repository.dart';
 import 'package:focus_app/data/repositories/profile_repository.dart';
-import 'package:focus_app/widgets/habit_card.dart';
-import 'package:focus_app/widgets/habit_heat_map.dart';
-import 'package:focus_app/widgets/habit_journey.dart';
 import 'package:focus_app/widgets/habit_today_card.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
@@ -443,30 +439,6 @@ void main() {
   });
 
   group('Với dữ liệu mẫu', () {
-    testWidgets(
-      'Thẻ đã cất: hôm qua bỏ thì nhắc "Đừng bỏ 2 lần liên tiếp", bấm là làm bản 2 phút',
-      (tester) async {
-        await _seedSampleData();
-        await pumpHabitCard(tester, MockData.readingHabit, clock: () => _now);
-
-        const nudge = 'Đừng bỏ 2 lần liên tiếp – làm bản 2 phút nhé';
-        await tester.scrollUntilVisible(find.text(nudge), 200);
-        expect(
-          find.descendant(
-            of: find.widgetWithText(HabitCard, 'Đọc sách 10 trang'),
-            matching: find.text(nudge),
-          ),
-          findsOne,
-        );
-
-        await _tap(tester, find.text(nudge));
-        final log = HabitLogRepository().getAll().where(
-          (log) => log.habitId == MockData.readingHabit.id && log.date == DateTime(2026, 3, 5),
-        );
-        expect(log.single.source, HabitLogSource.minimal);
-      },
-    );
-
     testWidgets('Tuần: 7 ô T2–CN, chạm để đổi xong → bỏ qua → chưa làm; ngày tới thì khoá', (
       tester,
     ) async {
@@ -567,34 +539,6 @@ void main() {
       // Parked (ADR-0004, spec 001 FR-014): no 66-day journey and no 16-week heat map.
       expect(find.textContaining('Hành trình'), findsNothing);
       expect(find.text('Lịch 16 tuần'), findsNothing);
-      expect(find.byType(HabitJourney), findsNothing);
-      expect(find.byType(HabitHeatCalendar), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('Đã cất: hành trình 66 ngày và lịch 16 tuần vẫn dựng được khi gọi trực tiếp', (
-      tester,
-    ) async {
-      await _seedSampleData();
-      final habit = HabitRepository().getById('demo_habit_review')!;
-      final history = HabitHistory.of(habit, HabitLogRepository().getAll());
-      await pumpStandalone(
-        tester,
-        Scaffold(
-          body: ListView(
-            children: [
-              HabitJourney(days: HabitScience.journeyDays(history)),
-              HabitHeatCalendar(history: history, today: DateTime(2026, 3, 5)),
-            ],
-          ),
-        ),
-        size: const Size(412, 915),
-      );
-
-      // Đủ 66 ngày nên có đủ 4 huy hiệu.
-      expect(find.text('66/66 ngày hoàn thành'), findsOneWidget);
-      expect(find.bySemanticsLabel('Huy hiệu Thành thói quen, 66 ngày, đã đạt'), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp(r'^Lịch 16 tuần: hoàn thành')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
