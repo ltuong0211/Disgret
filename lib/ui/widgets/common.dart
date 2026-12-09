@@ -6,18 +6,62 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../theme.dart';
+import '../shop/art.dart';
 
 enum DizzyFace { happy, cheer, sad, calm, excited, worried, wink, ask, proud, hug, reel, gentle, notice, think }
 
+const lureColors = {'gold': '#FFD166', 'coral': '#FF8FB1', 'jade': '#6EE7C8', 'violet': '#B79CFF'};
+
+/// Dizzy, có thể đeo phụ kiện: [wear] gồm hat, eyes, neck, lure (id trong Cửa hàng).
 class Dizzy extends StatelessWidget {
-  const Dizzy({super.key, this.face = DizzyFace.happy, this.size = 110, this.bob = true});
+  const Dizzy({super.key, this.face = DizzyFace.happy, this.size = 110, this.bob = true, this.wear});
   final DizzyFace face;
   final double size;
   final bool bob;
+  final Map<String, String>? wear;
+
+  static final _faces = <DizzyFace, Future<String>>{};
+
+  static String dress(String svg, Map<String, String> w) {
+    final lure = lureColors[w['lure']] ?? lureColors['gold']!;
+    var out = svg.replaceAll('#FFD166', lure);
+    final hat = w['hat'] ?? '';
+    final end = out.lastIndexOf('</svg>');
+    final b = StringBuffer(out.substring(0, end));
+    for (final k in [w['neck'], w['eyes']]) {
+      if (k != null) b.write(accessoryArt[k] ?? '');
+    }
+    if (hat.isNotEmpty && hat != 'bow') {
+      b.write(accessoryArt[hat] ?? '');
+      // Cần đèn lồng luôn nằm trên mũ.
+      b.write('<path d="M64 46 C62 26 72 18 86 22" stroke="#3B4FC4" stroke-width="4.6" fill="none" stroke-linecap="round"/>'
+          '<circle cx="86" cy="23" r="9.5" fill="$lure"/><circle cx="83" cy="20" r="3" fill="#fff" opacity=".7"/>');
+    }
+    if (hat == 'bow') b.write(accessoryArt['bow']);
+    b.write('</svg>');
+    return b.toString();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final img = SvgPicture.asset('assets/dizzy/${face.name}.svg', width: size, height: size, semanticsLabel: 'Dizzy, cá đèn lồng');
+    final w = wear ?? const {};
+    final plain = w.values.every((v) => v.isEmpty || v == 'gold');
+    final Widget img;
+    if (plain) {
+      img = SvgPicture.asset('assets/dizzy/${face.name}.svg', width: size, height: size, semanticsLabel: 'Dizzy, cá đèn lồng');
+    } else {
+      final src = _faces.putIfAbsent(face, () => rootBundle.loadString('assets/dizzy/${face.name}.svg'));
+      img = SizedBox(
+        width: size,
+        height: size,
+        child: FutureBuilder<String>(
+          future: src,
+          builder: (_, snap) => snap.hasData
+              ? SvgPicture.string(dress(snap.data!, w), width: size, height: size, semanticsLabel: 'Dizzy, cá đèn lồng')
+              : SvgPicture.asset('assets/dizzy/${face.name}.svg', width: size, height: size),
+        ),
+      );
+    }
     if (!bob) return img;
     return _Bob(child: img);
   }
@@ -49,12 +93,30 @@ class _BobState extends State<_Bob> with SingleTickerProviderStateMixin {
   }
 }
 
-/// Bầu trời và ba lớp sóng, dùng trên Trang chủ, màn chào và khoảng dừng.
+const sceneWaves = <String, List<Color>?>{
+  'day': [Color(0xFF6AA3C1), Color(0xFF3F7FA3), Color(0xFF265F82)],
+  'night': [Color(0xFF1E4660), Color(0xFF173A52), Color(0xFF0F2A3D)],
+  'rain': [Color(0xFF6F8D9C), Color(0xFF587887), Color(0xFF405F6E)],
+  'sunset': [Color(0xFFE89A8A), Color(0xFFC06D80), Color(0xFF8A4A6E)],
+  'forest': [Color(0xFF8DB3A6), Color(0xFF6A978A), Color(0xFF4E7A6E)],
+  'reef': null,
+  'tet': [Color(0xFF6AA3C1), Color(0xFF3F7FA3), Color(0xFF265F82)],
+  'aurora': [Color(0xFF1C3F66), Color(0xFF163353), Color(0xFF0E2440)],
+};
+const _skyBottom = {
+  'day': Color(0xFFD7E5EC), 'night': Color(0xFF14263A), 'rain': Color(0xFFA9B6BF), 'sunset': Color(0xFFDD8392),
+  'forest': Color(0xFFCBDBD1), 'reef': Color(0xFF2A7FA8), 'tet': Color(0xFFFFE1C0), 'aurora': Color(0xFF16305A),
+};
+
+String _sceneSvg(String body) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 240" preserveAspectRatio="xMidYMid slice">$body</svg>';
+
+/// Bầu trời và ba lớp sóng theo cảnh quan ([scene]: day, night, rain, sunset, forest, reef, tet, aurora).
 class Sea extends StatefulWidget {
-  const Sea({super.key, this.height = 200, this.night = false, this.child, this.calm = false});
+  const Sea({super.key, this.height = 200, this.night = false, this.child, this.calm = false, this.scene});
   final double height;
   final bool night;
   final bool calm;
+  final String? scene;
   final Widget? child;
   @override
   State<Sea> createState() => _SeaState();
@@ -71,52 +133,49 @@ class _SeaState extends State<Sea> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final t = context.tok;
-    final night = widget.night || t.dark;
+    var scene = widget.scene ?? (widget.night ? 'night' : 'day');
+    if (scene == 'day' && t.dark) scene = 'night';
+    if (!sceneSky.containsKey(scene)) scene = 'day';
     final still = MediaQuery.of(context).disableAnimations;
     return SizedBox(
       height: widget.height,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          AnimatedBuilder(
-            animation: c,
-            builder: (_, _) => CustomPaint(painter: _SeaPainter(still ? 0 : c.value, night, widget.calm)),
-          ),
-          ?widget.child,
-        ],
-      ),
+      child: LayoutBuilder(builder: (context, box) {
+        // Màn cao (Focus, khoảng dừng): bầu trời bám mép trên, phần dưới tô màu chân trời.
+        final tall = box.maxHeight > box.maxWidth * .9;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            ColoredBox(color: _skyBottom[scene]!),
+            SvgPicture.string(
+              _sceneSvg(sceneSky[scene]!),
+              fit: tall ? BoxFit.fitWidth : BoxFit.cover,
+              alignment: Alignment.topCenter,
+              excludeFromSemantics: true,
+            ),
+            AnimatedBuilder(
+              animation: c,
+              builder: (_, _) => CustomPaint(painter: _SeaPainter(still ? 0 : c.value, sceneWaves[scene], widget.calm)),
+            ),
+            if (!tall && sceneFx[scene] != null) SvgPicture.string(_sceneSvg(sceneFx[scene]!), fit: BoxFit.cover, excludeFromSemantics: true),
+            ?widget.child,
+          ],
+        );
+      }),
     );
   }
 }
 
 class _SeaPainter extends CustomPainter {
-  _SeaPainter(this.v, this.night, this.calm);
+  _SeaPainter(this.v, this.waves, this.calm);
   final double v;
-  final bool night;
+  final List<Color>? waves;
   final bool calm;
 
   @override
   void paint(Canvas canvas, Size s) {
-    final sky = night ? [const Color(0xFF0F1A22), const Color(0xFF14263A)] : [const Color(0xFFE9EFF2), const Color(0xFFD7E5EC)];
-    canvas.drawRect(
-      Offset.zero & s,
-      Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: sky).createShader(Offset.zero & s),
-    );
-    canvas.drawCircle(Offset(s.width * .84, s.height * .2), 26, Paint()..color = night ? const Color(0xFFE9EEF2) : const Color(0xFFF6F4F0));
-    if (night) {
-      final r = Random(4);
-      for (var i = 0; i < 18; i++) {
-        canvas.drawCircle(
-          Offset(r.nextDouble() * s.width, r.nextDouble() * s.height * .45),
-          r.nextDouble() * 1.3 + .4,
-          Paint()..color = Colors.white.withValues(alpha: .7),
-        );
-      }
-    }
-    final waves = night
-        ? [const Color(0xFF1E4660), const Color(0xFF173A52), const Color(0xFF0F2A3D)]
-        : [const Color(0xFF6AA3C1), const Color(0xFF3F7FA3), const Color(0xFF265F82)];
-    final ys = [.55, .65, .8];
+    final waves = this.waves;
+    if (waves == null) return; // Rạn san hô: đã ở dưới nước
+    final ys = [.59, .69, .825];
     final amps = calm ? [4.0, 5.0, 3.0] : [6.0, 8.0, 5.0];
     for (var i = 0; i < 3; i++) {
       final p = Path();
@@ -128,10 +187,10 @@ class _SeaPainter extends CustomPainter {
       }
       p.lineTo(s.width, s.height);
       p.close();
-      canvas.drawPath(p, Paint()..color = waves[i].withValues(alpha: i == 0 ? .9 : 1));
+      canvas.drawPath(p, Paint()..color = waves[i].withValues(alpha: i == 0 ? .92 : 1));
     }
     final fish = Paint()..color = const Color(0xFFF3F5F4).withValues(alpha: .35);
-    for (final (fx, fy) in [(.12, .8), (.55, .86), (.78, .76)]) {
+    for (final (fx, fy) in [(.12, .88), (.55, .93), (.78, .8)]) {
       final x = (fx * s.width + v * 40) % s.width, y = fy * s.height;
       canvas.drawOval(Rect.fromCenter(center: Offset(x, y), width: 16, height: 7), fish);
       canvas.drawPath(
@@ -146,7 +205,7 @@ class _SeaPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SeaPainter o) => o.v != v || o.night != night;
+  bool shouldRepaint(_SeaPainter o) => o.v != v || o.waves != waves || o.calm != calm;
 }
 
 class CardBox extends StatelessWidget {

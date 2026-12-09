@@ -54,3 +54,16 @@ String moodQuestion(int score) => switch (score) {
   3 => 'Có điều gì nhỏ muốn ghi lại không?',
   _ => 'Điều gì làm nên ngày tốt đó vậy?',
 };
+
+/// Câu dưới đồng hồ khoảng dừng: nhắc rằng lựa chọn tiếp theo nên có chủ đích, không theo thói quen tay.
+String intentionLine(String pledge, int minutesLeft, int seed) {
+  final lines = [
+    'Mười giây này là của bạn. Dù chọn gì, hãy chọn vì mình muốn, không phải vì tay quen.',
+    'Người làm chủ thời gian là người dừng lại một nhịp trước khi chọn.',
+    'Bạn đã hẹn với chính mình còn $minutesLeft phút. Giữ lời với bản thân cũng là một kiểu tự trọng.',
+    'Không ai bắt bạn cả. Chỉ cần lựa chọn tiếp theo là lựa chọn có ý thức.',
+    'Lướt thêm thì dễ. Quay lại mới là việc của người mạnh mẽ.',
+    if (pledge.isNotEmpty) 'Bạn từng viết: “$pledge”. Lựa chọn tiếp theo có xứng với câu đó không?',
+  ];
+  return lines[seed % lines.length];
+}

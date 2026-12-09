@@ -47,7 +47,6 @@ class HomeTab extends StatelessWidget {
     final total = app.todayTotal;
     final done = app.todayDone;
     final slot = app.nextFreeSlot();
-    final night = app.scene == 'night' || (t.dark && app.scene == 'day');
     return Stack(
       children: [
         ListView(
@@ -55,7 +54,7 @@ class HomeTab extends StatelessWidget {
           children: [
             Sea(
               height: 220,
-              night: night,
+              scene: app.scene,
               child: SafeArea(
                 bottom: false,
                 child: Padding(
@@ -96,7 +95,7 @@ class HomeTab extends StatelessWidget {
               offset: const Offset(0, -70),
               child: Column(
                 children: [
-                  Dizzy(face: done == total && total > 0 ? DizzyFace.proud : DizzyFace.happy, size: 96),
+                  Dizzy(face: done == total && total > 0 ? DizzyFace.proud : DizzyFace.happy, size: 96, wear: app.wear),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(

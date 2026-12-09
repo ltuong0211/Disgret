@@ -400,7 +400,7 @@ class FocusDoneScreen extends StatelessWidget {
           child: Column(
             children: [
               const Spacer(),
-              Dizzy(face: ok ? DizzyFace.proud : DizzyFace.hug, size: 150),
+              Dizzy(face: ok ? DizzyFace.proud : DizzyFace.hug, size: 150, wear: context.appRead.wear),
               const SizedBox(height: 16),
               Text(ok ? 'Xong phiên rồi' : 'Phiên đã dừng', style: context.tx.headlineMedium),
               const SizedBox(height: 6),
@@ -472,6 +472,7 @@ class PauseScreen extends StatefulWidget {
 
 class _PauseScreenState extends State<PauseScreen> {
   late int left = context.appRead.profile.pauseSeconds;
+  final seed = DateTime.now().millisecondsSinceEpoch ~/ 1000;
   Timer? timer;
 
   @override
@@ -491,6 +492,38 @@ class _PauseScreenState extends State<PauseScreen> {
 
   String get appName => blockApps.where((a) => a.packages.contains(widget.package)).map((a) => a.name).firstOrNull ?? 'app giải trí';
 
+  /// Xem 1 clip ngắn rồi vào thẳng màn Focus đang chạy. Phiên không dừng trong lúc xem.
+  void _clip() {
+    final app = context.appRead;
+    FocusSession.instance.countPause();
+    app.logPause();
+    final clips = app.rec.pick(1, app.profile, mood: app.moodToday, ctx: ClipCtx.notif);
+    final nav = Navigator.of(context);
+    if (clips.isEmpty) {
+      nav.pop();
+      return;
+    }
+    nav.pushReplacement(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (ctx) => ReelScreen(
+          clips: clips,
+          title: 'giữa phiên',
+          doneLabel: 'Quay lại học',
+          onDone: () {
+            for (final c in clips) {
+              app.rec.feedback(c, Signal.focus);
+            }
+            app.changed();
+            final n = Navigator.of(ctx);
+            n.popUntil((r) => r.isFirst);
+            if (FocusSession.instance.active) n.push(MaterialPageRoute<void>(builder: (_) => const FocusRunScreen()));
+          },
+        ),
+      ),
+    );
+  }
+
   void _back() {
     FocusSession.instance.countPause();
     context.appRead.logPause();
@@ -509,8 +542,9 @@ class _PauseScreenState extends State<PauseScreen> {
         body: Stack(
           children: [
             Positioned.fill(
-              child: Sea(height: double.infinity, night: true, calm: scene == 'forest'),
+              child: Sea(height: double.infinity, scene: scene == 'day' ? 'night' : scene, calm: true),
             ),
+            if (!const {'day', 'night', 'aurora'}.contains(scene)) const Positioned.fill(child: ColoredBox(color: Color(0x73101A22))),
             SafeArea(
               child: Padding(padding: const EdgeInsets.all(24), child: left > 0 ? _count(context, mins) : _choice(context, mins)),
             ),
@@ -545,16 +579,16 @@ class _PauseScreenState extends State<PauseScreen> {
         ),
         const Spacer(),
         BigButton('Quay lại học', icon: Icons.menu_book_outlined, color: Colors.white, fg: const Color(0xFF1D2B30), onPressed: _back),
-        const SizedBox(height: 10),
-        Text('Mở $appName sau $left giây', style: const TextStyle(color: Colors.white70)),
-        const SizedBox(height: 8),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.lock_outline, size: 14, color: Colors.white70),
-            SizedBox(width: 4),
-            Text('Dizzy chỉ biết tên app và thời lượng', style: TextStyle(color: Colors.white70, fontSize: 12)),
-          ],
+        const SizedBox(height: 16),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          decoration: BoxDecoration(color: Colors.white.withValues(alpha: .1), borderRadius: BorderRadius.circular(16)),
+          child: Text(
+            intentionLine(app.profile.pledge, mins, seed),
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white, fontSize: 15, height: 1.45, fontStyle: FontStyle.italic),
+          ),
         ),
       ],
     );
@@ -594,7 +628,7 @@ class _PauseScreenState extends State<PauseScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        const Center(child: Dizzy(face: DizzyFace.gentle, size: 110)),
+        Center(child: Dizzy(face: DizzyFace.gentle, size: 110, wear: context.appRead.wear)),
         const SizedBox(height: 12),
         const Text(
           'Hết 10 giây rồi',
@@ -613,7 +647,8 @@ class _PauseScreenState extends State<PauseScreen> {
           style: const TextStyle(color: Colors.white),
         ),
         const Spacer(),
-        opt(Icons.menu_book_outlined, 'Quay lại học', 'Còn $mins phút, phiên vẫn chạy', _back),
+        opt(Icons.play_circle_outline, 'Xem 1 clip lấy động lực rồi quay lại học', 'Clip ngắn, xem xong vào lại phiên ngay', _clip),
+      opt(Icons.menu_book_outlined, 'Quay lại học', 'Còn $mins phút, phiên vẫn chạy', _back),
         opt(
           Icons.timer_outlined,
           allow < 0 ? 'Mở tới hết phiên' : 'Mở $allow phút rồi quay lại',

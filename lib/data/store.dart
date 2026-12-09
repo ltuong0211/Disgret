@@ -12,25 +12,48 @@ import 'models.dart';
 import 'options.dart';
 
 class ShopItem {
-  const ShopItem(this.id, this.name, this.price, {this.scene = false, this.sub = ''});
+  const ShopItem(this.id, this.name, this.price, {this.slot = '', this.scene = false, this.sub = ''});
   final String id;
   final String name;
   final int price;
+
+  /// Chỗ đeo: hat, eyes, neck, lure. Rỗng với cảnh quan.
+  final String slot;
   final bool scene;
   final String sub;
 }
 
+const slotNames = {'hat': 'Mũ', 'eyes': 'Kính', 'neck': 'Cổ', 'lure': 'Đèn'};
+
 const shopItems = [
-  ShopItem('bow', 'Nơ hồng', 15),
-  ShopItem('goggles', 'Kính bơi', 20),
-  ShopItem('crown', 'Vương miện san hô', 40),
-  ShopItem('scarf', 'Khăn len', 25),
-  ShopItem('shades', 'Kính râm', 30),
-  ShopItem('sailor', 'Nón thuỷ thủ', 20),
+  ShopItem('bow', 'Nơ hồng', 15, slot: 'hat'),
+  ShopItem('sailor', 'Nón thuỷ thủ', 20, slot: 'hat'),
+  ShopItem('beanie', 'Mũ len', 25, slot: 'hat'),
+  ShopItem('nonla', 'Nón lá', 30, slot: 'hat'),
+  ShopItem('phones', 'Tai nghe', 35, slot: 'hat'),
+  ShopItem('crown', 'Vương miện san hô', 40, slot: 'hat'),
+  ShopItem('grad', 'Mũ tốt nghiệp', 50, slot: 'hat'),
+  ShopItem('goggles', 'Kính bơi', 20, slot: 'eyes'),
+  ShopItem('round', 'Kính tròn học bá', 20, slot: 'eyes'),
+  ShopItem('shades', 'Kính râm', 30, slot: 'eyes'),
+  ShopItem('bowtie', 'Nơ cổ', 15, slot: 'neck'),
+  ShopItem('scarf', 'Khăn len', 25, slot: 'neck'),
+  ShopItem('pearl', 'Chuỗi ngọc trai', 45, slot: 'neck'),
+  ShopItem('gold', 'Đèn vàng', 0, slot: 'lure'),
+  ShopItem('coral', 'Đèn san hô', 25, slot: 'lure'),
+  ShopItem('jade', 'Đèn ngọc bích', 25, slot: 'lure'),
+  ShopItem('violet', 'Đèn tím', 25, slot: 'lure'),
   ShopItem('day', 'Biển ban ngày', 0, scene: true, sub: 'Mặc định'),
-  ShopItem('night', 'Biển đêm', 30, scene: true, sub: 'Trăng, sao, ngọc trai phát sáng'),
-  ShopItem('forest', 'Rừng sương', 40, scene: true, sub: 'Nền dịu cho khoảng dừng 10 giây'),
+  ShopItem('night', 'Biển đêm', 30, scene: true, sub: 'Trăng, sao, ngọc trai sáng'),
+  ShopItem('rain', 'Mưa rào', 30, scene: true, sub: 'Mây xám, mưa lất phất'),
+  ShopItem('sunset', 'Hoàng hôn', 35, scene: true, sub: 'Mặt trời soi bóng trên sóng'),
+  ShopItem('forest', 'Rừng sương', 40, scene: true, sub: 'Nền dịu cho khoảng dừng'),
+  ShopItem('reef', 'Rạn san hô', 45, scene: true, sub: 'Tia nắng, san hô, bong bóng'),
+  ShopItem('tet', 'Xuân về', 50, scene: true, sub: 'Cành mai vàng, đèn lồng đỏ'),
+  ShopItem('aurora', 'Cực quang', 60, scene: true, sub: 'Dải sáng xanh tím trên núi băng'),
 ];
+
+ShopItem? shopItem(String id) => shopItems.where((i) => i.id == id).firstOrNull;
 
 class AppState extends ChangeNotifier {
   AppState({DateTime Function()? clock, this.persist = true}) : now = clock ?? DateTime.now;
@@ -49,8 +72,10 @@ class AppState extends ChangeNotifier {
   List<FocusLog> focusLogs = [];
   List<DateTime> pauseLog = [];
   int pearls = 0;
-  Set<String> owned = {'day'};
-  String? wearing;
+  Set<String> owned = {'day', 'gold'};
+
+  /// Mỗi chỗ đeo một món: hat, eyes, neck, lure.
+  Map<String, String> wear = {};
   String scene = 'day';
   Set<String> perfectPaid = {};
   String? moodPromptShownKey;
@@ -89,7 +114,7 @@ class AppState extends ChangeNotifier {
     'pauseLog': [for (final p in pauseLog) p.toIso8601String()],
     'pearls': pearls,
     'owned': owned.toList(),
-    'wearing': wearing,
+    'wear': wear,
     'scene': scene,
     'perfectPaid': perfectPaid.toList(),
     'moodPromptShownKey': moodPromptShownKey,
@@ -107,8 +132,11 @@ class AppState extends ChangeNotifier {
     focusLogs = [for (final f in (j['focusLogs'] as List? ?? [])) FocusLog.fromJson((f as Map).cast())];
     pauseLog = [for (final p in (j['pauseLog'] as List? ?? [])) DateTime.parse(p as String)];
     pearls = (j['pearls'] ?? 0) as int;
-    owned = ((j['owned'] as List?) ?? ['day']).cast<String>().toSet();
-    wearing = j['wearing'] as String?;
+    owned = {...((j['owned'] as List?) ?? const []).cast<String>(), 'day', 'gold'};
+    wear = ((j['wear'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as String));
+    // Bản cũ chỉ đeo một món (wearing): chuyển sang chỗ đeo tương ứng.
+    final old = shopItem((j['wearing'] ?? '') as String);
+    if (old != null && old.slot.isNotEmpty) wear.putIfAbsent(old.slot, () => old.id);
     scene = (j['scene'] ?? 'day') as String;
     perfectPaid = ((j['perfectPaid'] as List?) ?? []).cast<String>().toSet();
     moodPromptShownKey = j['moodPromptShownKey'] as String?;
@@ -350,12 +378,17 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
+  bool isWorn(ShopItem it) => it.scene ? scene == it.id : (wear[it.slot] ?? (it.slot == 'lure' ? 'gold' : null)) == it.id;
+
+  /// Đeo hoặc tháo (cảnh thì dùng). Đèn không tháo được, chỉ đổi màu.
   void use(ShopItem it) {
     if (!owned.contains(it.id)) return;
     if (it.scene) {
       scene = it.id;
+    } else if (isWorn(it)) {
+      if (it.slot != 'lure') wear.remove(it.slot);
     } else {
-      wearing = wearing == it.id ? null : it.id;
+      wear[it.slot] = it.id;
     }
     changed();
   }
