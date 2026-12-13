@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../logic/clip_source.dart';
 import '../logic/clips.dart';
 import 'day.dart';
 import 'models.dart';
@@ -88,9 +89,15 @@ class AppState extends ChangeNotifier {
   // ---------- Lưu, tải ----------
 
   Future<void> load() async {
-    library ??= await ClipLibrary.load();
-    if (!persist) return;
+    if (!persist) {
+      library ??= await ClipLibrary.load();
+      return;
+    }
     final dir = await getApplicationSupportDirectory();
+    _clipCache = File('${dir.path}/clips-cache.json');
+    // Mở app ngay bằng bản sao lần trước (hoặc clips.json đóng gói), rồi cập nhật từ database ở nền.
+    library ??= await _cachedLibrary() ?? await ClipLibrary.load();
+    unawaited(refreshLibrary());
     _file = File('${dir.path}/disgret.json');
     if (await _file!.exists()) {
       try {
@@ -99,6 +106,38 @@ class AppState extends ChangeNotifier {
         // File hỏng: giữ bản sao để không mất dữ liệu, rồi bắt đầu lại.
         await _file!.copy('${_file!.path}.broken');
       }
+    }
+  }
+
+  // ---------- Kho clip từ database ----------
+
+  File? _clipCache;
+
+  Future<ClipLibrary?> _cachedLibrary() async {
+    final f = _clipCache;
+    if (f == null || !ClipSource.instance.enabled || !await f.exists()) return null;
+    try {
+      final lib = ClipLibrary.fromJsonString(await f.readAsString());
+      return lib.clips.isEmpty ? null : lib;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Tải danh sách clip mới nhất từ Supabase, lưu bản sao trên máy. Trả về true nếu đã cập nhật.
+  Future<bool> refreshLibrary() async {
+    final src = ClipSource.instance;
+    if (!src.enabled) return false;
+    try {
+      final rows = await src.fetchAllRows();
+      if (rows.isEmpty) return false;
+      library = ClipLibrary.fromRows(rows);
+      _rec = null; // bộ gợi ý dựng lại với kho mới, giữ nguyên lịch sử xem và tim (clipState)
+      await _clipCache?.writeAsString(jsonEncode({'clips': rows}));
+      notifyListeners();
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 

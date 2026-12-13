@@ -1,5 +1,7 @@
 // Xem clip động lực. Trước Focus: 3 clips (bấm X để vào học luôn). Lời nhắc: 1 clip.
 // Không có nút "Không hợp": Dizzy học từ việc xem hết, thả tim, vào Focus sau khi xem, hay lướt qua.
+// Mỗi lần lướt tới một clip, app đọc dòng của clip đó trong database (Supabase) rồi phát video từ Storage.
+// Clip kế tiếp được chuẩn bị sẵn ở nền để lướt không phải chờ.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -8,6 +10,7 @@ import 'package:video_player/video_player.dart';
 
 import '../../data/options.dart';
 import '../../data/store.dart';
+import '../../logic/clip_source.dart';
 import '../../logic/clips.dart';
 import '../../theme.dart';
 import '../widgets/common.dart';
@@ -32,7 +35,17 @@ class _ReelScreenState extends State<ReelScreen> {
   bool reportedDone = false;
   bool failed = false;
 
-  ClipItem get clip => widget.clips[i];
+  /// Bản sao danh sách: mỗi clip được thay bằng dòng mới đọc từ database khi lướt tới.
+  late final List<ClipItem> clips = [...widget.clips];
+
+  /// Clip kế tiếp đang được chuẩn bị ở nền.
+  int? _preIndex;
+  Future<(ClipItem, VideoPlayerController)>? _pre;
+
+  /// Tăng mỗi lần đổi clip, để bỏ kết quả của lần tải cũ nếu người dùng lướt nhanh.
+  int _gen = 0;
+
+  ClipItem get clip => clips[i];
 
   @override
   void initState() {
@@ -44,33 +57,67 @@ class _ReelScreenState extends State<ReelScreen> {
   @override
   void dispose() {
     _report();
+    _gen++;
     vc?.dispose();
+    _dropPrefetch();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
+  void _dropPrefetch() {
+    final p = _pre;
+    _pre = null;
+    _preIndex = null;
+    p?.then<void>((r) => r.$2.dispose(), onError: (Object _) {});
+  }
+
   Future<void> _load() async {
+    final g = ++_gen;
     final old = vc;
     vc = null;
     failed = false;
     reportedDone = false;
     shownAt = DateTime.now();
     await old?.dispose();
-    final c = VideoPlayerController.asset(clip.file);
+    final Future<(ClipItem, VideoPlayerController)> job;
+    if (_preIndex == i && _pre != null) {
+      job = _pre!;
+      _pre = null;
+      _preIndex = null;
+    } else {
+      _dropPrefetch();
+      job = ClipSource.instance.prepare(clip);
+    }
+    (ClipItem, VideoPlayerController)? r;
     try {
-      await c.initialize();
+      r = await job;
     } catch (_) {
-      if (mounted) setState(() => failed = true);
+      r = null;
+    }
+    if (r == null) {
+      if (mounted && g == _gen) setState(() => failed = true);
       return;
     }
-    if (!mounted) {
+    final c = r.$2;
+    if (!mounted || g != _gen) {
       c.dispose();
       return;
     }
+    clips[i] = r.$1;
     await c.setVolume(muted ? 0 : 1);
     c.addListener(_tick);
     await c.play();
+    if (!mounted || g != _gen) {
+      c.dispose();
+      return;
+    }
     setState(() => vc = c);
+    // Chuẩn bị sẵn clip sau.
+    if (i + 1 < clips.length) {
+      _preIndex = i + 1;
+      _pre = ClipSource.instance.prepare(clips[i + 1]);
+      _pre!.ignore();
+    }
   }
 
   void _tick() {
@@ -101,7 +148,7 @@ class _ReelScreenState extends State<ReelScreen> {
 
   void _next() {
     _report();
-    if (i < widget.clips.length - 1) {
+    if (i < clips.length - 1) {
       setState(() => i++);
       _load();
     } else {
@@ -170,7 +217,7 @@ class _ReelScreenState extends State<ReelScreen> {
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                   child: Row(
                     children: [
-                      for (var k = 0; k < widget.clips.length; k++)
+                      for (var k = 0; k < clips.length; k++)
                         Expanded(
                           child: Container(
                             height: 3,
@@ -206,7 +253,7 @@ class _ReelScreenState extends State<ReelScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(99)),
                         child: Text(
-                          'Clip ${i + 1}/${widget.clips.length} ${widget.title}',
+                          'Clip ${i + 1}/${clips.length} ${widget.title}',
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12.5),
                         ),
                       ),
@@ -257,7 +304,7 @@ class _ReelScreenState extends State<ReelScreen> {
                               customBorder: const CircleBorder(),
                               onTap: _next,
                               child: Tooltip(
-                                message: i < widget.clips.length - 1 ? 'Clip tiếp' : widget.doneLabel,
+                                message: i < clips.length - 1 ? 'Clip tiếp' : widget.doneLabel,
                                 child: const SizedBox(width: 52, height: 52, child: Icon(Icons.arrow_forward, color: Color(0xFF1C2326))),
                               ),
                             ),
@@ -316,15 +363,21 @@ class _ClipCardState extends State<ClipCard> {
       return;
     }
     setState(() => loading = true);
-    final c = VideoPlayerController.asset(widget.clip.file);
     try {
-      await c.initialize();
+      // Đọc clip từ database rồi phát từ Storage (hoặc từ assets nếu chưa cấu hình Supabase).
+      final (_, c) = await ClipSource.instance.prepare(widget.clip);
+      if (!mounted) {
+        c.dispose();
+        return;
+      }
       await c.setLooping(true);
       await c.play();
-      if (mounted) setState(() => vc = c);
-    } catch (_) {
-      c.dispose();
-    }
+      if (mounted) {
+        setState(() => vc = c);
+      } else {
+        c.dispose();
+      }
+    } catch (_) {}
     if (mounted) setState(() => loading = false);
   }
 

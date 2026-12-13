@@ -28,7 +28,9 @@ flutter:
   uses-material-design: true
   assets:
     - assets/dizzy/
-    - assets/clips/
+    # Chỉ đóng gói nhãn clip. Video (611 MB) nằm trên Supabase Storage, xem docs/database.md.
+    # Muốn chạy offline không cần Supabase thì đổi dòng dưới thành: - assets/clips/
+    - assets/clips/clips.json
     - assets/sounds/
     - assets/fonts/PlusJakartaSans-OFL.txt
   fonts:

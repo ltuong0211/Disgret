@@ -21,23 +21,26 @@ import 'package:flutter/services.dart';
 import '../data/models.dart';
 
 class ClipItem {
+  /// Đọc được cả dòng trong clips.json (có `file`) lẫn dòng từ bảng `clips` trên Supabase (có `video`).
   ClipItem.fromJson(Map<String, Object?> j)
     : id = j['id'] as String,
-      file = j['file'] as String,
+      file = (j['file'] as String?) ?? 'assets/clips/${j['video']}',
+      video = (j['video'] as String?) ?? (j['file'] as String).split('/').last,
       title = j['title'] as String,
-      author = j['author'] as String,
+      author = (j['author'] as String?) ?? '—',
       theme = j['theme'] as String,
       sport = j['sport'] as String?,
-      motive = (j['motive'] as List).cast<String>(),
+      motive = ((j['motive'] as List?) ?? const []).cast<String>(),
       format = j['format'] as String,
       energy = j['energy'] as String,
       need = j['need'] as String,
       lang = j['lang'] as String,
-      sec = j['sec'] as int,
-      moment = (j['moment'] as List).cast<String>(),
-      flags = (j['flags'] as List).cast<String>();
+      sec = (j['sec'] as num).toInt(),
+      moment = ((j['moment'] as List?) ?? const []).cast<String>(),
+      flags = ((j['flags'] as List?) ?? const []).cast<String>();
 
-  final String id, file, title, author, theme, format, energy, need, lang;
+  /// [file]: đường dẫn trong assets. [video]: tên file trong bucket Storage (vd. k001.mp4).
+  final String id, file, video, title, author, theme, format, energy, need, lang;
   final String? sport;
   final List<String> motive, moment, flags;
   final int sec;
@@ -48,10 +51,16 @@ class ClipLibrary {
   final List<ClipItem> clips;
   final Map<String, ClipItem> byId;
 
-  static Future<ClipLibrary> load() async {
-    final raw = jsonDecode(await rootBundle.loadString('assets/clips/clips.json')) as Map<String, Object?>;
-    return ClipLibrary([for (final c in raw['clips'] as List) ClipItem.fromJson(c as Map<String, Object?>)]);
+  /// Danh sách đóng gói sẵn trong app (dùng khi chưa có mạng lần đầu hoặc chưa cấu hình Supabase).
+  static Future<ClipLibrary> load() async => fromJsonString(await rootBundle.loadString('assets/clips/clips.json'));
+
+  /// Từ chuỗi JSON dạng {"clips": [...]}: clips.json hoặc bản sao lưu trên máy của dữ liệu Supabase.
+  static ClipLibrary fromJsonString(String s) {
+    final raw = jsonDecode(s) as Map<String, Object?>;
+    return fromRows([for (final c in raw['clips'] as List) (c as Map).cast<String, Object?>()]);
   }
+
+  static ClipLibrary fromRows(List<Map<String, Object?>> rows) => ClipLibrary([for (final r in rows) ClipItem.fromJson(r)]);
 }
 
 /// Trạng thái gợi ý được lưu lại: túi, lịch sử xem, trọng số học được, clip thả tim.

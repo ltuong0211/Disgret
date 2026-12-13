@@ -1,6 +1,6 @@
 # DisGret 2.0 (bản làm lại)
 
-App Flutter giúp học sinh, sinh viên vào học nhanh hơn: nhắc vào giờ rảnh, clip động lực ngắn trước khi học, khoảng dừng 10 giây khi mở app giải trí giữa phiên Focus. Không có tài khoản: mọi dữ liệu nằm trên máy.
+App Flutter giúp học sinh, sinh viên vào học nhanh hơn: nhắc vào giờ rảnh, clip động lực ngắn trước khi học, khoảng dừng 10 giây khi mở app giải trí giữa phiên Focus. Không có tài khoản: dữ liệu cá nhân nằm trên máy. Kho clip nằm trên database Supabase (gói miễn phí), mỗi lần lướt tới một reel app lấy clip đó từ database, xem [docs/database.md](docs/database.md).
 
 Dựng lại từ đầu theo gói thiết kế `DisGret-Flow-Design` (bản sáng và tối, 68 màn). Chỉ lấy video từ repo cũ, không lấy code.
 
@@ -29,7 +29,8 @@ Thư mục nằm ngoài iCloud (`~/dev`) để tránh file trùng “ 2” làm 
 ## Cấu trúc
 
 - `lib/data`: mô hình, lựa chọn, trạng thái và lưu file JSON.
-- `lib/logic`: gợi ý clip, lời nhắc, phiên Focus, thống kê, đọc .ics, cầu nối Android.
+- `lib/logic`: gợi ý clip, lấy clip từ Supabase (`clip_source.dart`), lời nhắc, phiên Focus, thống kê, đọc .ics, cầu nối Android.
+- `supabase/`: SQL dựng database. `tool/`: sinh SQL, tải video lên Storage.
 - `lib/ui`: các màn theo thiết kế (mở đầu, Trang chủ, Focus, tâm trạng, Thói quen và Phân tích, Lịch, Cửa hàng, Cài đặt).
 - `android/.../FocusGuardService.kt`: dịch vụ Hỗ trợ tiếp cận chỉ đọc tên app đang mở trong giờ Focus để hiện khoảng dừng.
 
