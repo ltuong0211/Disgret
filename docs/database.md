@@ -20,6 +20,14 @@ Bộ cài không còn chứa 611 MB video (trong `pubspec.yaml` chỉ đóng gó
 
 Code: `lib/config.dart` (cấu hình), `lib/logic/clip_source.dart` (gọi Supabase), `lib/data/store.dart` (`refreshLibrary`), `lib/ui/focus/reel.dart` (lấy từng reel khi lướt).
 
+## Project đang dùng
+
+- Project `disgret` (Free, Southeast Asia (Singapore)): `https://iizwtjqcmtewppkzbopz.supabase.co`, đã điền sẵn trong `lib/config.dart` cùng khoá **publishable** (khoá công khai, chỉ đọc được).
+- Đã nạp 188 clip vào bảng `clips` và 188 video vào bucket `clips` ngày 13/12/2026, quyền tải lên tạm thời đã khoá.
+- Supabase có lịch bảo trì 15/12 từ 21:15 đến 22:15 (giờ theo máy của nhóm), trùng tối demo. Nếu lúc demo không tải được video: chạy app với `--dart-define=SUPABASE_URL= --dart-define=SUPABASE_ANON_KEY=` và đóng gói lại video (xem "Chạy offline không cần Supabase" bên dưới).
+
+Muốn dựng lại project mới (hoặc project bị xoá) thì làm theo các bước dưới.
+
 ## Dựng database (làm một lần, khoảng 10 phút)
 
 1. Vào https://supabase.com, đăng nhập, bấm **New project**. Đặt tên `disgret`, Region chọn **Southeast Asia (Singapore)**, gói **Free**. Mật khẩu database tự giữ, không gửi cho ai.
@@ -44,4 +52,4 @@ Code: `lib/config.dart` (cấu hình), `lib/logic/clip_source.dart` (gọi Supab
 
 ## Chạy offline không cần Supabase
 
-Để trống `lib/config.dart` và đổi dòng `- assets/clips/clips.json` trong `pubspec.yaml` thành `- assets/clips/`. App sẽ đóng gói video và phát từ máy như bản cũ.
+Chạy với `--dart-define=SUPABASE_URL= --dart-define=SUPABASE_ANON_KEY=` (hoặc xoá giá trị mặc định trong `lib/config.dart`) và đổi dòng `- assets/clips/clips.json` trong `pubspec.yaml` thành `- assets/clips/`. App sẽ đóng gói video và phát từ máy như bản cũ.

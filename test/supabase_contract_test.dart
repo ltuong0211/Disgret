@@ -31,7 +31,10 @@ Map<String, Object?> row(String id, {String title = 'Tiêu đề', int sec = 20}
 };
 
 void main() {
-  final skip = !ClipSource.instance.enabled;
+  // Tạo ClipSource (và HttpClient thật của nó) trước khi flutter_test cài HttpClient giả trả 400.
+  ClipSource.instance;
+  // Chỉ chạy khi trỏ vào server giả trên máy (127.0.0.1), không bao giờ gọi Supabase thật.
+  final skip = !const String.fromEnvironment('SUPABASE_URL').startsWith('http://127.0.0.1');
   HttpServer? server;
   final hits = <String>[]; // id được hỏi từng dòng
   final db = {

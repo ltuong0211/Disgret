@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:disgret/config.dart';
 import 'package:disgret/logic/clip_source.dart';
 import 'package:disgret/logic/clips.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,7 +29,10 @@ void main() {
     expect(lib.byId['r1']!.file, 'assets/clips/r1.mp4');
   });
 
-  test('chưa cấu hình Supabase thì dùng assets như cũ', () {
-    expect(ClipSource.instance.enabled, isFalse);
+  test('mặc định trỏ vào project Supabase của nhóm, chỉ dùng khoá công khai', () {
+    expect(ClipSource.instance.enabled, isTrue);
+    expect(supabaseUrl, startsWith('https://'));
+    expect(supabaseAnonKey, isNot(contains('secret')));
+    expect(supabaseAnonKey.startsWith('sb_publishable_') || supabaseAnonKey.startsWith('eyJ'), isTrue);
   });
 }
