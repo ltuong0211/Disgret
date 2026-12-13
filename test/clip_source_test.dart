@@ -6,10 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('đọc được dòng từ bảng clips trên Supabase (cột video thay cho file)', () {
-    final row = jsonDecode('''
+    final row =
+        jsonDecode('''
       {"id":"k011","video":"k011.mp4","title":"Sam Sulek gym edit","author":"TxxT","theme":"sport","sport":"gym",
        "motive":["health","prove_self"],"format":"edit","energy":"intense","need":"push","lang":"en","sec":25,
-       "moment":["start"],"flags":[]}''') as Map<String, Object?>;
+       "moment":["start"],"flags":[]}''')
+            as Map<String, Object?>;
     final c = ClipItem.fromJson(row);
     expect(c.video, 'k011.mp4');
     expect(c.file, 'assets/clips/k011.mp4');

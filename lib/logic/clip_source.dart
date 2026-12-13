@@ -67,8 +67,7 @@ class ClipSource {
   String videoUrl(ClipItem c) => '$_base/storage/v1/object/public/$supabaseClipBucket/${Uri.encodeComponent(c.video)}';
 
   /// Bộ phát cho clip: từ Supabase nếu đã cấu hình, không thì từ assets.
-  VideoPlayerController controllerFor(ClipItem c) =>
-      enabled ? VideoPlayerController.networkUrl(Uri.parse(videoUrl(c))) : VideoPlayerController.asset(c.file);
+  VideoPlayerController controllerFor(ClipItem c) => enabled ? VideoPlayerController.networkUrl(Uri.parse(videoUrl(c))) : VideoPlayerController.asset(c.file);
 
   /// Đọc dòng mới nhất của clip trong database rồi khởi tạo bộ phát.
   /// Lỗi khởi tạo thì giải phóng bộ phát và ném lỗi ra.

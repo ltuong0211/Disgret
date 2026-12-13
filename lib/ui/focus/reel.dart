@@ -54,6 +54,15 @@ class _ReelScreenState extends State<ReelScreen> {
     _load();
   }
 
+  /// Giữ sẵn AppState để dispose() không phải tra ngược cây widget (đã bị gỡ lúc đó).
+  late AppState _app;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _app = context.appRead;
+  }
+
   @override
   void dispose() {
     _report();
@@ -140,10 +149,10 @@ class _ReelScreenState extends State<ReelScreen> {
   /// Rời clip trong chưa đầy 3 giây = lướt qua.
   void _report() {
     if (!reportedDone && DateTime.now().difference(shownAt).inMilliseconds < 3000) {
-      final app = context.appRead;
-      app.rec.feedback(clip, Signal.skip);
-      app.changed();
+      _app.rec.feedback(clip, Signal.skip);
+      _app.changed();
     }
+    reportedDone = true; // mỗi clip chỉ tính một lần
   }
 
   void _next() {
