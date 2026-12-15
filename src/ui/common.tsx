@@ -1,5 +1,5 @@
 // Thành phần dùng chung: Dizzy, biển, nút giữ, lựa chọn, hộp thoại, thông báo nhỏ.
-import { Check, type LucideIcon, Plus } from 'lucide-react';
+import { Check, type LucideIcon, Minus, Plus } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { app, useApp, type Wear } from '../data/store';
 import type { Opt } from '../data/options';
@@ -278,6 +278,45 @@ export const Counter = ({ n, goal, unit, label, onClick }: { n: number; goal: nu
     </button>
   );
 };
+/** Thanh tiến độ chia ô, mỗi ô là một lần. */
+export const Pips = ({ n, goal }: { n: number; goal: number }) => (
+  <div className="pips" aria-hidden>
+    {Array.from({ length: goal }, (_, i) => (
+      <i key={i} className={i < n ? 'on' : undefined} />
+    ))}
+  </div>
+);
+/** Chọn tick một lần hay đếm số lần, kèm số lần và đơn vị. */
+export const GoalPicker = ({ goal, unit, per, onChange }: { goal: number; unit: string; per: string; onChange: (o: { goal: number; unit: string }) => void }) => (
+  <>
+    <div className="flex wrap g8">
+      <Chip on={goal === 1} onClick={() => onChange({ goal: 1, unit: '' })}>
+        Tick 1 lần
+      </Chip>
+      <Chip on={goal > 1} onClick={() => goal === 1 && onChange({ goal: 8, unit: unit || 'lần' })}>
+        Đếm số lần
+      </Chip>
+    </div>
+    {goal > 1 && (
+      <div className="flex wrap g10">
+        <span className="sm mut">{per}</span>
+        <div className="flex g6">
+          <button type="button" className="ib c" style={{ width: 34, height: 34 }} aria-label="Bớt 1" disabled={goal <= 2} onClick={() => onChange({ goal: goal - 1, unit })}>
+            <Minus size={15} />
+          </button>
+          <b className="num" style={{ minWidth: 28, textAlign: 'center', fontSize: 16 }} aria-live="polite">
+            {goal}
+          </b>
+          <button type="button" className="ib c" style={{ width: 34, height: 34 }} aria-label="Thêm 1" disabled={goal >= 30} onClick={() => onChange({ goal: goal + 1, unit })}>
+            <Plus size={15} />
+          </button>
+        </div>
+        <input className="inp" aria-label="Đơn vị" maxLength={12} value={unit} placeholder="ly, trang, lần" style={{ width: 120, height: 36 }} onChange={(e) => onChange({ goal, unit: e.target.value })} />
+        <span className="sm mut">Mỗi lần làm bấm 1 cái, đủ {goal} thì tính là xong.</span>
+      </div>
+    )}
+  </>
+);
 export const Info = ({ icon: Icon, children, style }: { icon: LucideIcon; children: ReactNode; style?: CSSProperties }) => (
   <div className="info" style={style}>
     <Icon size={15} />

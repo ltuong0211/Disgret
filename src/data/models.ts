@@ -81,6 +81,10 @@ export interface Task {
   dueKey: string;
   minutes: number | null;
   doneAt: string | null;
+  /** Việc đếm: cần bấm goal lần mới xong. Không có hoặc 1 = tick một lần. */
+  goal?: number;
+  unit?: string;
+  count?: number; // số lần đã làm, giữ qua ngày vì việc lẻ chỉ làm một lần
 }
 
 /** Một buổi lặp lại hằng tuần (thời khoá biểu) hoặc một lịch một lần. */

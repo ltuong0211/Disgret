@@ -25,7 +25,7 @@ const blank = {
   allowUntil: 0, // được rời trang tới lúc này
   lastSeen: 0,
   leftAt: 0, // lúc rời tab giữa vòng học, 0 = đang ở đây
-  last: { completed: false, minutes: 0, ticked: [] as string[] },
+  last: { completed: false, minutes: 0, ticked: [] as string[], pearls: 0, dayMinutes: 0 },
 };
 type State = typeof blank;
 
@@ -190,11 +190,11 @@ export class FocusSession {
     s.phase = 'done';
     s.leftAt = 0;
     s.pausedLeft = null;
-    const ticked = this.app.finishFocus(
+    const r = this.app.finishFocus(
       { start: new Date(s.startedAt).toISOString(), planned: s.minutes * s.rounds, done: minutes, label: s.label, pauses: s.pauses },
       completed,
     );
-    s.last = { completed, minutes, ticked: ticked.map((h) => h.name) };
+    s.last = { completed, minutes, ticked: r.ticked.map((h) => h.name), pearls: r.pearls, dayMinutes: r.dayMinutes };
     this.emit();
     this.onFinish?.();
   }

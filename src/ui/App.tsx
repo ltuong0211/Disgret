@@ -3,6 +3,7 @@ import { Calendar as CalIcon, ChartNoAxesColumn, House, Lock, Settings as Cog, S
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { hhmm } from '../data/day';
 import { app, useApp } from '../data/store';
+import { pearlRule, pearlText } from '../data/options';
 import { handlePayload, postponeNudge, setFlow, startFlow, useFlow } from '../logic/flow';
 import { mmss, useFocus } from '../logic/focus';
 import { staggerCards } from '../logic/ripple';
@@ -130,8 +131,8 @@ function Side({ base }: { base: string }) {
         <div className="card flex g10" style={{ padding: 12 }}>
           <Pearl size={24} />
           <div>
-            <b className="num">{app.pearls} ngọc trai</b>
-            <div className="sm mut">+5 mỗi phiên Focus</div>
+            <b className="num">{pearlText(app.pearls)} ngọc trai</b>
+            <div className="sm mut">+{pearlText(pearlRule.focusDay)} khi đủ {pearlRule.focusGoal} phút Focus mỗi ngày</div>
           </div>
         </div>
         <div className="sm mut flex g6" style={{ padding: '0 6px' }}>

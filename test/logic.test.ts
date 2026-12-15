@@ -21,17 +21,17 @@ test('ngày khoá lúc 03:00', () => {
   expect(keyOf(dayOf(new Date(2026, 11, 10, 3, 0)))).toBe('2026-12-10');
 });
 
-test('tick hôm nay +1, ngày hoàn hảo +10 đúng một lần', () => {
+test('tick hôm nay +0,2, ngày hoàn hảo +0,2 đúng một lần', () => {
   const s = at(2026, 12, 9, 10);
   const h = makeHabit({ name: 'Đọc sách', startKey: '2026-12-01' });
   s.saveHabit(h);
   s.toggleHabit(h);
   expect(s.isTicked(h, '2026-12-09')).toBe(true);
-  expect(s.pearls).toBe(11);
+  expect(s.pearls).toBe(0.4);
   s.toggleHabit(h);
-  expect(s.pearls).toBe(10);
+  expect(s.pearls).toBe(0.2);
   s.toggleHabit(h);
-  expect(s.pearls).toBe(11);
+  expect(s.pearls).toBe(0.4);
 });
 
 test('tâm trạng thấp: giọng nhẹ, mức nhắc giảm', () => {
@@ -118,6 +118,52 @@ test('lưu và đọc lại; nhận file của bản mobile; từ chối file l�
   expect(profileFrom({ maxLen: 'x', tone: 'funny' })).toMatchObject({ maxLen: 60, tone: 'funny' });
 });
 
+test('đủ 60 phút Focus trong ngày: +5 đúng một lần, tính cả phiên dừng sớm, sang ngày mới tính lại', () => {
+  const s = at(2026, 12, 9, 10);
+  const log = (d: number, h: number, done: number) => ({ start: new Date(2026, 11, d, h).toISOString(), planned: 25, done, label: 'Học', pauses: 0 });
+  expect(s.finishFocus(log(9, 8, 25), true)).toMatchObject({ pearls: 0, dayMinutes: 25 });
+  expect(s.finishFocus(log(9, 9, 34), false)).toMatchObject({ pearls: 0, dayMinutes: 59 });
+  expect(s.finishFocus(log(9, 10, 1), false)).toMatchObject({ pearls: 5, dayMinutes: 60 });
+  expect(s.finishFocus(log(9, 11, 90), true)).toMatchObject({ pearls: 0, dayMinutes: 150 });
+  expect(s.pearls).toBe(5);
+  const b = at(2026, 12, 9, 12);
+  b.fromJson(JSON.parse(JSON.stringify(s.toJson()))); // tải lại trang không được thưởng lần hai
+  b.finishFocus(log(9, 12, 60), true);
+  expect(b.pearls).toBe(5);
+  b.clock.t = new Date(2026, 11, 10, 10);
+  expect(b.focusMinutesOn()).toBe(0);
+  b.finishFocus(log(10, 9, 60), true);
+  expect(b.pearls).toBe(10);
+});
+
+test('việc lẻ đếm số lần: 0/3 lên từng lần, giữ qua ngày, bớt được, đủ thì xong', () => {
+  const s = at(2026, 12, 9, 10);
+  s.tasks.push({ ...task('Làm đề', '2026-12-09'), goal: 3, unit: 'đề', count: 0 }, task('Khác', '2026-12-09'));
+  const t = s.tasks[0];
+  s.toggleTask(t);
+  s.toggleTask(t);
+  expect([s.taskCount(t), t.doneAt, s.pearls]).toEqual([2, null, 0]);
+  s.undoTask(t);
+  s.clock.t = new Date(2026, 11, 10, 10);
+  expect(s.taskCount(t)).toBe(1);
+  s.toggleTask(t);
+  s.toggleTask(t);
+  expect(s.taskCount(t)).toBe(3);
+  expect(t.doneAt).not.toBeNull();
+  expect(s.pearls).toBe(0.2);
+  s.toggleTask(t); // đã đủ mà bấm nữa: làm lại từ 0
+  expect([s.taskCount(t), t.doneAt, s.pearls]).toEqual([0, null, 0]);
+});
+
+test('thói quen uống nước cũ chuyển thành đếm 8 ly; ngọc trai cộng lẻ không lệch', () => {
+  const s = at(2026, 12, 9, 10);
+  s.fromJson({ profile: {}, habits: [{ id: 'w', name: 'Uống 2L nước', icon: 'water', days: [1, 2, 3, 4, 5, 6, 7], startKey: '2026-12-01' }] });
+  expect(s.habits[0]).toMatchObject({ goal: 8, unit: 'ly' });
+  for (let i = 0; i < 7; i++) s.tasks.push(task(`v${i}`, '2026-12-09'));
+  s.tasks.forEach((t) => s.toggleTask(t));
+  expect(s.pearls).toBe(1.4);
+});
+
 describe('phiên Focus', () => {
   const run = () => {
     const s = at(2026, 12, 9, 10);
@@ -135,7 +181,7 @@ describe('phiên Focus', () => {
   };
   const opts = { label: 'Ôn bài', minutes: 25, rounds: 2, breakMin: 5, sound: 'none' };
 
-  test('2 vòng có nghỉ giữa, xong được +5, tự tick', () => {
+  test('2 vòng có nghỉ giữa, xong thì tự tick; 50 phút chưa đủ thưởng Focus', () => {
     const { s, h, f, go } = run();
     f.start(opts);
     go(25);
@@ -147,7 +193,8 @@ describe('phiên Focus', () => {
     expect(f.st.last).toMatchObject({ completed: true, minutes: 50, ticked: ['Ôn bài'] });
     expect(s.focusLogs[0].done).toBe(50);
     expect(s.isTicked(h)).toBe(true);
-    expect(s.pearls).toBe(6);
+    expect(s.pearls).toBe(0.2);
+    expect(s.focusPaid).toEqual([]);
   });
   test('kết thúc sớm: ghi phút đã học, không có ngọc trai', () => {
     const { s, f, go } = run();
@@ -193,7 +240,7 @@ test('thói quen đếm: bấm từng lần, đủ mới tính xong, bớt đư�
   expect(s.pearls).toBe(0);
   s.toggleHabit(h);
   expect(s.isTicked(h)).toBe(true);
-  expect(s.pearls).toBe(11); // +1 tick, +10 ngày hoàn hảo
+  expect(s.pearls).toBe(0.4); // +0,2 tick, +0,2 ngày hoàn hảo
   s.undoCount(h);
   expect(s.countOf(h)).toBe(7);
   expect(s.isTicked(h)).toBe(false);

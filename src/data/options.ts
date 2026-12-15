@@ -72,6 +72,10 @@ export const levels = [
 export const levelGap: Record<string, number> = { light: 60, mid: 30, hard: 15 };
 export const levelMax: Record<string, number> = { light: 3, mid: 6, hard: 10 };
 
+/** Cách kiếm ngọc trai. Focus tính theo ngày: cộng phút của mọi phiên, kể cả phiên dừng sớm. */
+export const pearlRule = { focusGoal: 60, focusDay: 5, tick: 0.2, perfect: 0.2 };
+export const pearlText = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+
 export const habitPresets = [
   { group: 'Học tập', name: 'Ôn bài 25 phút', anchor: 'Tự tick khi xong 1 phiên Focus', icon: 'timer', autoFocus: true },
   { group: 'Học tập', name: 'Đọc sách 20 phút', anchor: 'Sau khi ăn trưa', icon: 'book' },

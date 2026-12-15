@@ -1,12 +1,12 @@
 // Thói quen: bảng tháng (chỉ tick hôm nay), tâm trạng tháng; Phân tích Tuần, Tháng, Năm.
-import { Check, ChevronLeft, ChevronRight, Info as InfoIcon, Lock, Minus, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Info as InfoIcon, Lock, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { addDays, keyOf, monday, parseKey, shortDate, wd, weekdayShort } from '../data/day';
 import { type Habit, makeHabit } from '../data/models';
 import { moodLabels } from '../data/options';
 import { app, useApp } from '../data/store';
 import { comments, currentStreak, daysTracked, hours, pct, rateOf, statRange, suggestion } from '../logic/stats';
-import { Chip, Dizzy, Info, Modal, moodFaces, toast } from './common';
+import { Chip, Dizzy, GoalPicker, Info, Modal, moodFaces, toast } from './common';
 import { habitIcons } from './icons';
 
 type Edit = { habit?: Habit; hint?: string };
@@ -472,32 +472,7 @@ export function HabitModal({ habit, hint, onClose }: Edit & { onClose: () => voi
         </div>
         <div className="col g8">
           <b style={{ fontSize: 13 }}>Cách đánh dấu</b>
-          <div className="flex wrap g8">
-            <Chip on={h.goal === 1} onClick={() => up({ goal: 1, unit: '' })}>
-              Tick 1 lần
-            </Chip>
-            <Chip on={h.goal > 1} onClick={() => h.goal === 1 && up({ goal: 8, unit: h.unit || 'lần' })}>
-              Đếm số lần
-            </Chip>
-          </div>
-          {h.goal > 1 && (
-            <div className="flex wrap g10">
-              <span className="sm mut">Mỗi ngày</span>
-              <div className="flex g6">
-                <button type="button" className="ib c" style={{ width: 34, height: 34 }} aria-label="Bớt 1" disabled={h.goal <= 2} onClick={() => up({ goal: h.goal - 1 })}>
-                  <Minus size={15} />
-                </button>
-                <b className="num" style={{ minWidth: 28, textAlign: 'center', fontSize: 16 }} aria-live="polite">
-                  {h.goal}
-                </b>
-                <button type="button" className="ib c" style={{ width: 34, height: 34 }} aria-label="Thêm 1" disabled={h.goal >= 30} onClick={() => up({ goal: h.goal + 1 })}>
-                  <Plus size={15} />
-                </button>
-              </div>
-              <input className="inp" aria-label="Đơn vị" maxLength={12} value={h.unit} placeholder="ly, trang, lần" style={{ width: 120, height: 36 }} onChange={(e) => up({ unit: e.target.value })} />
-              <span className="sm mut">Mỗi lần làm bấm 1 cái, đủ {h.goal} thì tính là xong.</span>
-            </div>
-          )}
+          <GoalPicker goal={h.goal} unit={h.unit} per="Mỗi ngày" onChange={up} />
         </div>
         <label className="f">
           Bản nhỏ khi bận
