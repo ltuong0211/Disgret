@@ -203,6 +203,7 @@ class _HabitsTabState extends State<HabitsTab> {
       return Text('–', style: context.tx.bodySmall);
     }
     final done = app.isTicked(h, k);
+    final n = isToday && h.goal > 1 && !done ? app.countOf(h) : 0;
     final box = Container(
       width: 24,
       height: 24,
@@ -211,12 +212,26 @@ class _HabitsTabState extends State<HabitsTab> {
         shape: BoxShape.circle,
         border: isToday && !done ? Border.all(color: t.ring, width: 2) : null,
       ),
-      child: done ? const Icon(Icons.check, size: 15, color: Colors.white) : null,
+      child: done
+          ? const Icon(Icons.check, size: 15, color: Colors.white)
+          : n > 0
+          ? Center(
+              child: Text(
+                '$n',
+                style: context.tx.bodySmall?.copyWith(fontSize: 11, height: 1, fontWeight: FontWeight.w800, color: t.green),
+              ),
+            )
+          : null,
     );
     if (!isToday) return Semantics(label: '${h.name} ${shortDate(d)}: ${done ? 'đã làm' : 'chưa làm'}', child: box);
     return Semantics(
       button: true,
-      label: '${h.name} hôm nay: ${done ? 'đã làm, chạm để bỏ' : 'chạm để tick'}',
+      label:
+          '${h.name} hôm nay: ${done
+              ? 'đã làm, chạm để bỏ'
+              : h.goal > 1
+              ? '$n/${h.goal}, chạm để thêm 1'
+              : 'chạm để tick'}',
       child: InkResponse(
         onTap: () => app.toggleHabit(h),
         radius: 20,
@@ -665,6 +680,8 @@ class _HabitSheetState extends State<_HabitSheet> {
   late final name = TextEditingController(text: widget.edit?.name ?? '');
   late final anchor = TextEditingController(text: widget.edit?.anchor ?? '');
   late final small = TextEditingController(text: widget.edit?.small ?? '');
+  late final unit = TextEditingController(text: (widget.edit?.unit ?? '').isEmpty ? 'lần' : widget.edit!.unit);
+  late int goal = widget.edit?.goal ?? 1;
   late List<int> days = [
     ...(widget.edit?.days ?? const [1, 2, 3, 4, 5, 6, 7]),
   ];
@@ -677,6 +694,7 @@ class _HabitSheetState extends State<_HabitSheet> {
     name.dispose();
     anchor.dispose();
     small.dispose();
+    unit.dispose();
     super.dispose();
   }
 
@@ -734,6 +752,8 @@ class _HabitSheetState extends State<_HabitSheet> {
               ),
             ],
             const SizedBox(height: 12),
+            GoalPicker(goal: goal, unit: unit, onGoal: (g) => setState(() => goal = g)),
+            const SizedBox(height: 12),
             TextField(
               controller: small,
               maxLength: 40,
@@ -754,7 +774,11 @@ class _HabitSheetState extends State<_HabitSheet> {
               ],
             ),
             const SizedBox(height: 12),
-            if (widget.edit == null) InfoLine(Icons.info_outline, 'Tính từ hôm nay (${app.today.day}/${app.today.month}). Mỗi ngày chỉ có tick hoặc trống.'),
+            if (widget.edit == null)
+              InfoLine(
+                Icons.info_outline,
+                'Tính từ hôm nay (${app.today.day}/${app.today.month}). ${goal > 1 ? 'Ngày nào đủ $goal lần thì ô ngày đó được tick.' : 'Mỗi ngày chỉ có tick hoặc trống.'}',
+              ),
             const SizedBox(height: 12),
             BigButton(
               widget.edit == null ? 'Thêm thói quen' : 'Lưu',
@@ -765,7 +789,17 @@ class _HabitSheetState extends State<_HabitSheet> {
                 final e = widget.edit;
                 if (e == null) {
                   app.addHabit(
-                    Habit(id: newId(), name: n, anchor: anchor.text.trim(), days: days..sort(), small: small.text.trim(), icon: '$icon', startKey: app.todayK),
+                    Habit(
+                      id: newId(),
+                      name: n,
+                      anchor: anchor.text.trim(),
+                      days: days..sort(),
+                      small: small.text.trim(),
+                      icon: '$icon',
+                      startKey: app.todayK,
+                      goal: goal,
+                      unit: goal > 1 ? unit.text.trim() : '',
+                    ),
                   );
                 } else {
                   e
@@ -773,7 +807,9 @@ class _HabitSheetState extends State<_HabitSheet> {
                     ..anchor = anchor.text.trim()
                     ..days = (days..sort())
                     ..small = small.text.trim()
-                    ..icon = '$icon';
+                    ..icon = '$icon'
+                    ..goal = goal
+                    ..unit = goal > 1 ? unit.text.trim() : '';
                   app.changed();
                 }
                 Reminders.reschedule(app);

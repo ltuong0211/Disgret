@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
@@ -66,18 +67,20 @@ class AppState extends ChangeNotifier {
   Profile profile = Profile();
   List<Habit> habits = [];
   Map<String, Set<String>> ticks = {}; // habitId -> dayKeys
+  Map<String, Map<String, int>> counts = {}; // habitId -> dayKey -> số lần đã làm (thói quen đếm, chưa đủ)
   List<Task> tasks = [];
   List<CalEvent> events = [];
   Map<String, Mood> moods = {}; // dayKey của ngày được chấm (hôm qua)
   List<FocusLog> focusLogs = [];
   List<DateTime> pauseLog = [];
-  int pearls = 0;
+  double pearls = 0;
   Set<String> owned = {'day', 'gold'};
 
   /// Mỗi chỗ đeo một món: hat, eyes, neck, lure.
   Map<String, String> wear = {};
   String scene = 'day';
   Set<String> perfectPaid = {};
+  Set<String> focusPaid = {}; // dayKeys đã thưởng đủ phút Focus
   String? moodPromptShownKey;
   ClipState clipState = ClipState();
   ClipLibrary? library;
@@ -107,6 +110,7 @@ class AppState extends ChangeNotifier {
     'profile': profile.toJson(),
     'habits': [for (final h in habits) h.toJson()],
     'ticks': ticks.map((k, v) => MapEntry(k, v.toList()..sort())),
+    'counts': counts,
     'tasks': [for (final t in tasks) t.toJson()],
     'events': [for (final e in events) e.toJson()],
     'moods': moods.map((k, v) => MapEntry(k, v.toJson())),
@@ -117,6 +121,7 @@ class AppState extends ChangeNotifier {
     'wear': wear,
     'scene': scene,
     'perfectPaid': perfectPaid.toList(),
+    'focusPaid': focusPaid.toList(),
     'moodPromptShownKey': moodPromptShownKey,
     'clips': clipState.toJson(),
   };
@@ -126,12 +131,13 @@ class AppState extends ChangeNotifier {
     profile = Profile.fromJson((j['profile'] as Map).cast<String, Object?>());
     habits = [for (final h in (j['habits'] as List? ?? [])) Habit.fromJson((h as Map).cast())];
     ticks = ((j['ticks'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, (v as List).cast<String>().toSet()));
+    counts = ((j['counts'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, (v as Map).map((d, n) => MapEntry(d as String, (n as num).toInt()))));
     tasks = [for (final t in (j['tasks'] as List? ?? [])) Task.fromJson((t as Map).cast())];
     events = [for (final e in (j['events'] as List? ?? [])) CalEvent.fromJson((e as Map).cast())];
     moods = ((j['moods'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, Mood.fromJson((v as Map).cast())));
     focusLogs = [for (final f in (j['focusLogs'] as List? ?? [])) FocusLog.fromJson((f as Map).cast())];
     pauseLog = [for (final p in (j['pauseLog'] as List? ?? [])) DateTime.parse(p as String)];
-    pearls = (j['pearls'] ?? 0) as int;
+    pearls = ((j['pearls'] ?? 0) as num).toDouble();
     owned = {...((j['owned'] as List?) ?? const []).cast<String>(), 'day', 'gold'};
     wear = ((j['wear'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as String));
     // Bản cũ chỉ đeo một món (wearing): chuyển sang chỗ đeo tương ứng.
@@ -139,6 +145,7 @@ class AppState extends ChangeNotifier {
     if (old != null && old.slot.isNotEmpty) wear.putIfAbsent(old.slot, () => old.id);
     scene = (j['scene'] ?? 'day') as String;
     perfectPaid = ((j['perfectPaid'] as List?) ?? []).cast<String>().toSet();
+    focusPaid = ((j['focusPaid'] as List?) ?? []).cast<String>().toSet();
     moodPromptShownKey = j['moodPromptShownKey'] as String?;
     clipState = ClipState.fromJson((j['clips'] as Map?)?.cast());
     _rec = null;
@@ -227,15 +234,29 @@ class AppState extends ChangeNotifier {
 
   bool isTicked(Habit h, String dayKey) => ticks[h.id]?.contains(dayKey) ?? false;
 
+  /// Số lần đã làm hôm nay. Đã xong thì bằng đúng goal.
+  int countOf(Habit h) => isTicked(h, todayK) ? h.goal : min(h.goal, counts[h.id]?[todayK] ?? 0);
+
   /// Chỉ tick được hôm nay. Ngày khoá lúc 03:00 sáng hôm sau.
-  void toggleHabit(Habit h) {
+  /// Thói quen đếm: mỗi lần bấm +1, đủ thì tính là xong; bấm khi đã đủ thì làm lại từ 0.
+  void toggleHabit(Habit h) => _setCount(h, isTicked(h, todayK) ? 0 : countOf(h) + 1);
+
+  /// Bớt 1 lần khi lỡ bấm nhầm.
+  void undoCount(Habit h) => _setCount(h, countOf(h) - 1);
+
+  void _setCount(Habit h, int to) {
+    final n = to.clamp(0, h.goal);
     final s = ticks.putIfAbsent(h.id, () => {});
-    if (s.remove(todayK)) {
-      pearls = (pearls - 1).clamp(0, 1 << 30);
-    } else {
-      s.add(todayK);
-      pearls += 1;
-      _checkPerfect();
+    // Chỉ giữ số đếm của hôm nay, ngày cũ đã khoá.
+    counts.remove(h.id);
+    if (n > 0 && n < h.goal) counts[h.id] = {todayK: n};
+    if (n >= h.goal) {
+      if (s.add(todayK)) {
+        _addPearls(pearlTick);
+        _checkPerfect();
+      }
+    } else if (s.remove(todayK)) {
+      _addPearls(-pearlTick);
     }
     changed();
   }
@@ -270,14 +291,25 @@ class AppState extends ChangeNotifier {
     changed();
   }
 
-  void toggleTask(Task t) {
-    if (t.doneAt == null) {
+  /// Số lần đã làm của việc đếm. Đã xong thì bằng đúng goal.
+  int taskCount(Task t) => t.doneAt != null ? t.goal : min(t.goal, t.count);
+
+  /// Việc đếm: mỗi lần bấm +1, đủ thì xong; bấm khi đã đủ thì làm lại từ 0.
+  void toggleTask(Task t) => _setTaskCount(t, t.doneAt != null ? 0 : taskCount(t) + 1);
+
+  /// Bớt 1 lần khi lỡ bấm nhầm.
+  void undoTask(Task t) => _setTaskCount(t, taskCount(t) - 1);
+
+  void _setTaskCount(Task t, int to) {
+    final n = to.clamp(0, t.goal);
+    t.count = n;
+    if (n >= t.goal && t.doneAt == null) {
       t.doneAt = now();
-      pearls += 1;
+      _addPearls(pearlTick);
       _checkPerfect();
-    } else {
+    } else if (n < t.goal && t.doneAt != null) {
       t.doneAt = null;
-      pearls = (pearls - 1).clamp(0, 1 << 30);
+      _addPearls(-pearlTick);
     }
     changed();
   }
@@ -306,22 +338,29 @@ class AppState extends ChangeNotifier {
   int get todayLeft => todayTotal - todayDone;
 
   void _checkPerfect() {
-    if (todayTotal > 0 && todayDone == todayTotal && perfectPaid.add(todayK)) pearls += 10;
+    if (todayTotal > 0 && todayDone == todayTotal && perfectPaid.add(todayK)) _addPearls(pearlPerfect);
   }
+
+  /// Làm tròn một chữ số lẻ để cộng 0,2 nhiều lần không bị lệch.
+  void _addPearls(double n) => pearls = max(0.0, ((pearls + n) * 10).round() / 10);
 
   // ---------- Focus ----------
 
-  /// Xong phiên: +5 ngọc trai, tự tick thói quen gắn với Focus.
+  /// Tổng phút Focus trong một ngày. Phiên thuộc về ngày nó bắt đầu.
+  int focusMinutesOn(String dayKey) => focusLogs.where((l) => keyOf(dayOf(l.start)) == dayKey).fold(0, (a, l) => a + l.done);
+
+  /// Ghi phiên. Ngày đủ 60 phút Focus được thưởng một lần; xong trọn phiên thì tự tick thói quen gắn với Focus.
   List<Habit> finishFocus(FocusLog log, {required bool completed}) {
     focusLogs.add(log);
+    final day = keyOf(dayOf(log.start));
+    if (focusMinutesOn(day) >= pearlFocusGoal && focusPaid.add(day)) _addPearls(pearlFocusDay);
     final ticked = <Habit>[];
     if (completed) {
-      pearls += 5;
       for (final h in todayHabits.where((h) => h.autoFocus)) {
         final s = ticks.putIfAbsent(h.id, () => {});
         if (s.add(todayK)) {
           ticked.add(h);
-          pearls += 1;
+          _addPearls(pearlTick);
         }
       }
       _checkPerfect();
@@ -372,7 +411,7 @@ class AppState extends ChangeNotifier {
   bool buy(ShopItem it) {
     if (owned.contains(it.id)) return true;
     if (pearls < it.price) return false;
-    pearls -= it.price;
+    _addPearls(-it.price.toDouble());
     owned.add(it.id);
     changed();
     return true;

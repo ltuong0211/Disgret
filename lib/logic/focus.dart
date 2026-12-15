@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
+import '../data/day.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import 'native.dart';
@@ -155,11 +156,16 @@ class FocusSession extends ChangeNotifier {
     _sound(false);
     final a = app;
     var ticked = <Habit>[];
+    lastPearls = 0;
+    lastDayMinutes = 0;
     if (a != null && startedAt != null) {
+      final before = a.pearls;
       ticked = a.finishFocus(
         FocusLog(start: startedAt!, planned: minutes * rounds, done: (studiedSec / 60).round(), label: label, pauses: pauses),
         completed: completed,
       );
+      lastPearls = a.pearls - before;
+      lastDayMinutes = a.focusMinutesOn(keyOf(dayOf(startedAt!)));
     }
     lastTicked = ticked;
     lastCompleted = completed;
@@ -174,6 +180,8 @@ class FocusSession extends ChangeNotifier {
   List<Habit> lastTicked = [];
   bool lastCompleted = false;
   int lastMinutes = 0;
+  double lastPearls = 0;
+  int lastDayMinutes = 0; // tổng phút Focus của ngày, gồm phiên vừa xong
 
   void reset() {
     phase = FocusPhase.idle;

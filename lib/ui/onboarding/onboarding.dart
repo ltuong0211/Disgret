@@ -64,7 +64,7 @@ class _OnboardingState extends State<Onboarding> {
       : Step.values;
   int i = 0;
   final nameCtl = TextEditingController();
-  final pickedHabits = <String>{'Ôn bài 25 phút', 'Đọc sách 20 phút', 'Uống 2L nước'};
+  final pickedHabits = <String>{'Ôn bài 25 phút', 'Đọc sách 20 phút', 'Uống 8 ly nước'};
   final customHabits = <String>[];
   late Profile p;
 
@@ -122,7 +122,18 @@ class _OnboardingState extends State<Onboarding> {
     app.profile = p;
     final startK = app.todayK;
     for (final pre in habitPresets.where((h) => pickedHabits.contains(h.name))) {
-      app.habits.add(Habit(id: newId(), name: pre.name, anchor: pre.anchor, icon: pre.icon.codePoint.toString(), autoFocus: pre.autoFocus, startKey: startK));
+      app.habits.add(
+        Habit(
+          id: newId(),
+          name: pre.name,
+          anchor: pre.anchor,
+          icon: pre.icon.codePoint.toString(),
+          autoFocus: pre.autoFocus,
+          startKey: startK,
+          goal: pre.goal,
+          unit: pre.unit,
+        ),
+      );
     }
     for (final c in customHabits) {
       app.habits.add(Habit(id: newId(), name: c, startKey: startK));

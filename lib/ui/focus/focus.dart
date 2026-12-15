@@ -328,7 +328,7 @@ class FocusRunScreen extends StatelessWidget {
                           child: Text(
                             rest
                                 ? 'Đứng dậy, vươn vai, uống nước. Vòng sau tự bắt đầu.'
-                                : 'Dizzy không nhắc việc khác. ${context.appRead.profile.focusPause ? 'Mở app giải trí sẽ gặp khoảng dừng ${context.appRead.profile.pauseSeconds} giây. ' : ''}Xong phiên được +5 ngọc trai.',
+                                : 'Dizzy không nhắc việc khác. ${context.appRead.profile.focusPause ? 'Mở app giải trí sẽ gặp khoảng dừng ${context.appRead.profile.pauseSeconds} giây. ' : ''}${_pearlHint(context.appRead)}',
                             style: const TextStyle(color: Color(0xFF1D2B30), height: 1.4),
                           ),
                         ),
@@ -368,13 +368,17 @@ class FocusRunScreen extends StatelessWidget {
     );
   }
 
+  String _pearlHint(AppState a) => a.focusPaid.contains(a.todayK)
+      ? 'Hôm nay đã nhận ngọc trai Focus.'
+      : 'Hôm nay đủ $pearlFocusGoal phút Focus được +${pearlText(pearlFocusDay)} ngọc trai, đã có ${a.focusMinutesOn(a.todayK)} phút từ các phiên trước.';
+
   Future<void> _confirmEnd(BuildContext context) async {
     final s = FocusSession.instance;
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Kết thúc phiên?'),
-        content: Text('Bạn đã học ${(s.studiedSec / 60).round()} phút. Phiên kết thúc sớm không được ngọc trai, nhưng thời gian học vẫn được ghi.'),
+        content: Text('Bạn đã học ${(s.studiedSec / 60).round()} phút. Kết thúc bây giờ thì số phút này vẫn được cộng vào $pearlFocusGoal phút Focus hôm nay.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Học tiếp')),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Kết thúc')),
@@ -414,10 +418,18 @@ class FocusDoneScreen extends StatelessWidget {
                 children: [
                   Expanded(child: _stat(context, '${s.lastMinutes}', 'phút học')),
                   const SizedBox(width: 10),
-                  Expanded(child: _stat(context, ok ? '+5' : '0', 'ngọc trai', pearl: true)),
+                  Expanded(child: _stat(context, s.lastPearls > 0 ? '+${pearlText(s.lastPearls)}' : '0', 'ngọc trai', pearl: true)),
                   const SizedBox(width: 10),
                   Expanded(child: _stat(context, '${app.todayLeft}', 'việc còn lại')),
                 ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                s.lastDayMinutes >= pearlFocusGoal
+                    ? 'Hôm nay đã đủ $pearlFocusGoal phút Focus.'
+                    : 'Hôm nay ${s.lastDayMinutes}/$pearlFocusGoal phút Focus. Thêm ${pearlFocusGoal - s.lastDayMinutes} phút nữa là được +${pearlText(pearlFocusDay)} ngọc trai.',
+                textAlign: TextAlign.center,
+                style: context.tx.bodySmall,
               ),
               const SizedBox(height: 16),
               for (final h in s.lastTicked) InfoLine(Icons.check_circle, 'Đã tự tick ${h.name} cho hôm nay', color: context.tok.green),

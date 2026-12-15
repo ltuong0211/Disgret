@@ -71,7 +71,7 @@ class HomeTab extends StatelessWidget {
                             const Pearl(),
                             const SizedBox(width: 6),
                             Text(
-                              '${app.pearls}',
+                              pearlText(app.pearls),
                               style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF1D2B30)),
                             ),
                           ],
@@ -122,7 +122,7 @@ class HomeTab extends StatelessWidget {
                                     Text(
                                       total == 0
                                           ? 'Chưa có việc nào hôm nay'
-                                          : (done == total ? 'Xong hết rồi! +10 ngọc trai' : 'Còn ${total - done} việc hôm nay'),
+                                          : (done == total ? 'Xong hết rồi! +${pearlText(pearlPerfect)} ngọc trai' : 'Còn ${total - done} việc hôm nay'),
                                       style: context.tx.titleMedium,
                                     ),
                                     const SizedBox(height: 2),
@@ -168,6 +168,8 @@ class HomeTab extends StatelessWidget {
                         for (final x in app.todayTasks) _TaskRow(x, key: ValueKey(x.id)),
                         const SizedBox(height: 8),
                         if (app.todayTasks.any((x) => x.doneAt == null)) InfoLine(Icons.swipe_left_outlined, 'Vuốt trái để xoá, vuốt phải để dời sang mai'),
+                        const SizedBox(height: 10),
+                        const _FocusPearls(),
                         const SizedBox(height: 40),
                       ],
                     ),
@@ -198,6 +200,39 @@ class HomeTab extends StatelessWidget {
   );
 }
 
+/// Tiến độ tới phần thưởng Focus của ngày.
+class _FocusPearls extends StatelessWidget {
+  const _FocusPearls();
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final m = app.focusMinutesOn(app.todayK);
+    return CardBox(
+      child: Row(
+        children: [
+          ProgressRing(value: (m / pearlFocusGoal).clamp(0.0, 1.0), size: 44, color: context.tok.green, child: const Pearl()),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Focus hôm nay $m/$pearlFocusGoal phút', style: context.tx.titleSmall),
+                Text(
+                  app.focusPaid.contains(app.todayK)
+                      ? 'Đã nhận +${pearlText(pearlFocusDay)} ngọc trai'
+                      : 'Đủ $pearlFocusGoal phút được +${pearlText(pearlFocusDay)} ngọc trai',
+                  style: context.tx.bodySmall,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _HabitRow extends StatelessWidget {
   const _HabitRow(this.h);
   final Habit h;
@@ -206,6 +241,9 @@ class _HabitRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.app;
     final done = app.isTicked(h, app.todayK);
+    final many = h.goal > 1;
+    final n = app.countOf(h);
+    final unit = h.unit.isEmpty ? 'lần' : h.unit;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: CardBox(
@@ -220,11 +258,20 @@ class _HabitRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(h.name, style: context.tx.titleSmall?.copyWith(decoration: done ? TextDecoration.lineThrough : null)),
-                  if (h.anchor.isNotEmpty) Text(h.anchor, style: context.tx.bodySmall),
+                  if (many || h.anchor.isNotEmpty)
+                    Text([if (many) '$n/${h.goal} $unit', if (h.anchor.isNotEmpty) h.anchor].join(' · '), style: context.tx.bodySmall),
+                  if (many) Pips(n: n, goal: h.goal),
                 ],
               ),
             ),
-            TickCircle(done: done, label: h.name, onTap: () => context.appRead.toggleHabit(h)),
+            if (many && n > 0 && !done) ...[
+              const SizedBox(width: 6),
+              RoundIcon(Icons.remove, size: 32, tooltip: 'Bớt 1 $unit', onTap: () => context.appRead.undoCount(h)),
+            ],
+            if (many)
+              CounterButton(n: n, goal: h.goal, unit: unit, label: h.name, onTap: () => context.appRead.toggleHabit(h))
+            else
+              TickCircle(done: done, label: h.name, onTap: () => context.appRead.toggleHabit(h)),
           ],
         ),
       ),
@@ -240,6 +287,9 @@ class _TaskRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.app;
     final t = context.tok;
+    final many = x.goal > 1;
+    final n = app.taskCount(x);
+    final unit = x.unit.isEmpty ? 'lần' : x.unit;
     final overdue = x.doneAt == null && x.dueKey.compareTo(app.todayK) < 0;
     final sub = x.doneAt != null
         ? 'Xong lúc ${clock(x.doneAt!)}'
@@ -259,11 +309,19 @@ class _TaskRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(x.title, style: context.tx.titleSmall?.copyWith(decoration: x.doneAt != null ? TextDecoration.lineThrough : null)),
-                  Text(sub, style: context.tx.bodySmall?.copyWith(color: overdue ? t.red : null)),
+                  Text(many ? '$n/${x.goal} $unit · $sub' : sub, style: context.tx.bodySmall?.copyWith(color: overdue ? t.red : null)),
+                  if (many) Pips(n: n, goal: x.goal),
                 ],
               ),
             ),
-            TickCircle(done: x.doneAt != null, label: x.title, onTap: () => context.appRead.toggleTask(x)),
+            if (many && n > 0 && x.doneAt == null) ...[
+              const SizedBox(width: 6),
+              RoundIcon(Icons.remove, size: 32, tooltip: 'Bớt 1 $unit', onTap: () => context.appRead.undoTask(x)),
+            ],
+            if (many)
+              CounterButton(n: n, goal: x.goal, unit: unit, label: x.title, onTap: () => context.appRead.toggleTask(x))
+            else
+              TickCircle(done: x.doneAt != null, label: x.title, onTap: () => context.appRead.toggleTask(x)),
           ],
         ),
       ),
@@ -336,6 +394,8 @@ class _TaskSheet extends StatefulWidget {
 
 class _TaskSheetState extends State<_TaskSheet> {
   final name = TextEditingController();
+  final unit = TextEditingController(text: 'lần');
+  int goal = 1;
   int due = 0; // 0 hôm nay, 1 mai, 2 chọn ngày
   DateTime? picked;
   int? minutes = 30;
@@ -344,6 +404,7 @@ class _TaskSheetState extends State<_TaskSheet> {
   @override
   void dispose() {
     name.dispose();
+    unit.dispose();
     super.dispose();
   }
 
@@ -353,86 +414,92 @@ class _TaskSheetState extends State<_TaskSheet> {
     final slot = app.nextFreeSlot();
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Thêm việc lẻ', style: context.tx.titleLarge),
-          const SizedBox(height: 12),
-          TextField(
-            controller: name,
-            autofocus: true,
-            maxLength: 60,
-            decoration: const InputDecoration(hintText: 'Tên việc'),
-          ),
-          const Lbl('Hạn'),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: [
-              ChoiceChipX('Hôm nay', selected: due == 0, onTap: () => setState(() => due = 0)),
-              ChoiceChipX('Ngày mai', selected: due == 1, onTap: () => setState(() => due = 1)),
-              ChoiceChipX(
-                due == 2 && picked != null ? shortDate(picked!) : 'Chọn ngày',
-                selected: due == 2,
-                onTap: () async {
-                  final r = await showDatePicker(
-                    context: context,
-                    firstDate: app.today,
-                    lastDate: addDays(app.today, 365),
-                    initialDate: picked ?? addDays(app.today, 2),
-                  );
-                  if (r != null) {
-                    setState(() {
-                      due = 2;
-                      picked = r;
-                    });
-                  }
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          const Lbl('Mất khoảng'),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final m in [15, 30, 60])
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Thêm việc lẻ', style: context.tx.titleLarge),
+            const SizedBox(height: 12),
+            TextField(
+              controller: name,
+              autofocus: true,
+              maxLength: 60,
+              decoration: const InputDecoration(hintText: 'Tên việc'),
+            ),
+            const Lbl('Hạn'),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                ChoiceChipX('Hôm nay', selected: due == 0, onTap: () => setState(() => due = 0)),
+                ChoiceChipX('Ngày mai', selected: due == 1, onTap: () => setState(() => due = 1)),
                 ChoiceChipX(
-                  m == 60 ? '1 giờ' : '$m phút',
-                  selected: !unknown && minutes == m,
-                  onTap: () => setState(() {
-                    unknown = false;
-                    minutes = m;
-                  }),
+                  due == 2 && picked != null ? shortDate(picked!) : 'Chọn ngày',
+                  selected: due == 2,
+                  onTap: () async {
+                    final r = await showDatePicker(
+                      context: context,
+                      firstDate: app.today,
+                      lastDate: addDays(app.today, 365),
+                      initialDate: picked ?? addDays(app.today, 2),
+                    );
+                    if (r != null) {
+                      setState(() {
+                        due = 2;
+                        picked = r;
+                      });
+                    }
+                  },
                 ),
-              ChoiceChipX('Không rõ', selected: unknown, onTap: () => setState(() => unknown = true)),
-            ],
-          ),
-          const SizedBox(height: 14),
-          InfoLine(
-            Icons.auto_awesome_outlined,
-            'Không cần chọn giờ. Dizzy xem lịch và nhắc vào giờ rảnh.${slot == null ? '' : ' Gần nhất: ${hhmm(slot.$1)} đến ${hhmm(slot.$2)}.'}',
-          ),
-          const SizedBox(height: 14),
-          BigButton(
-            'Thêm việc',
-            icon: Icons.add,
-            onPressed: () {
-              final n = name.text.trim();
-              if (n.isEmpty) return;
-              final d = switch (due) {
-                0 => app.today,
-                1 => addDays(app.today, 1),
-                _ => picked ?? app.today,
-              };
-              app.addTask(Task(id: newId(), title: n, dueKey: keyOf(d), minutes: unknown ? null : minutes));
-              Reminders.reschedule(app);
-              Navigator.of(context).pop();
-            },
-          ),
-        ],
+              ],
+            ),
+            const SizedBox(height: 16),
+            const Lbl('Mất khoảng'),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final m in [15, 30, 60])
+                  ChoiceChipX(
+                    m == 60 ? '1 giờ' : '$m phút',
+                    selected: !unknown && minutes == m,
+                    onTap: () => setState(() {
+                      unknown = false;
+                      minutes = m;
+                    }),
+                  ),
+                ChoiceChipX('Không rõ', selected: unknown, onTap: () => setState(() => unknown = true)),
+              ],
+            ),
+            const SizedBox(height: 16),
+            GoalPicker(goal: goal, unit: unit, onGoal: (g) => setState(() => goal = g)),
+            const SizedBox(height: 14),
+            InfoLine(
+              Icons.auto_awesome_outlined,
+              'Không cần chọn giờ. Dizzy xem lịch và nhắc vào giờ rảnh.${slot == null ? '' : ' Gần nhất: ${hhmm(slot.$1)} đến ${hhmm(slot.$2)}.'}',
+            ),
+            const SizedBox(height: 14),
+            BigButton(
+              'Thêm việc',
+              icon: Icons.add,
+              onPressed: () {
+                final n = name.text.trim();
+                if (n.isEmpty) return;
+                final d = switch (due) {
+                  0 => app.today,
+                  1 => addDays(app.today, 1),
+                  _ => picked ?? app.today,
+                };
+                app.addTask(
+                  Task(id: newId(), title: n, dueKey: keyOf(d), minutes: unknown ? null : minutes, goal: goal, unit: goal > 1 ? unit.text.trim() : ''),
+                );
+                Reminders.reschedule(app);
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

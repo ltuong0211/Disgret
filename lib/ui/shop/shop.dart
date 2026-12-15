@@ -2,6 +2,7 @@
 // Chỉ trừ ngọc trai khi bấm Đổi. Không bán ngọc trai bằng tiền thật.
 import 'package:flutter/material.dart';
 
+import '../../data/options.dart';
 import '../../data/store.dart';
 import '../../theme.dart';
 import '../widgets/common.dart';
@@ -39,11 +40,11 @@ class _ShopTabState extends State<ShopTab> {
               ]),
             ),
             Semantics(
-              label: '${app.pearls} ngọc trai',
+              label: '${pearlText(app.pearls)} ngọc trai',
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(color: t.card, borderRadius: BorderRadius.circular(999), border: Border.all(color: t.line)),
-                child: Row(children: [const Pearl(), const SizedBox(width: 6), Text('${app.pearls}', style: context.tx.titleSmall)]),
+                child: Row(children: [const Pearl(), const SizedBox(width: 6), Text(pearlText(app.pearls), style: context.tx.titleSmall)]),
               ),
             ),
           ]),
@@ -105,7 +106,10 @@ class _ShopTabState extends State<ShopTab> {
             ] else
               for (final it in items) _sceneRow(context, it),
             const SizedBox(height: 12),
-            Text('+5 mỗi phiên Focus xong · +1 mỗi việc đã tick · +10 cho ngày hoàn hảo. Không bán ngọc trai bằng tiền thật.', style: context.tx.bodySmall),
+            Text(
+              '+${pearlText(pearlFocusDay)} mỗi ngày đủ $pearlFocusGoal phút Focus (cộng mọi phiên) · +${pearlText(pearlTick)} mỗi việc đã xong · +${pearlText(pearlPerfect)} cho ngày xong hết việc. Không bán ngọc trai bằng tiền thật.',
+              style: context.tx.bodySmall,
+            ),
             const SizedBox(height: 80),
           ]),
         ),
@@ -206,7 +210,7 @@ class _ShopTabState extends State<ShopTab> {
       label = fixed ? (it.scene ? 'Đang dùng' : 'Đang đeo') : (worn ? 'Tháo' : (it.scene ? 'Dùng' : 'Đeo'));
       ok = !fixed;
     } else {
-      sub = enough ? '${it.price} ngọc trai · còn ${app.pearls - it.price} sau khi đổi' : 'Cần ${it.price}, bạn có ${app.pearls}. Thêm vài phiên Focus nhé!';
+      sub = enough ? '${it.price} ngọc trai · còn ${pearlText(app.pearls - it.price)} sau khi đổi' : 'Cần ${it.price}, bạn có ${pearlText(app.pearls)}. Học đủ $pearlFocusGoal phút mỗi ngày để kiếm thêm nhé!';
       label = enough ? 'Đổi' : 'Chưa đủ';
       ok = enough;
     }
@@ -241,7 +245,7 @@ class _ShopTabState extends State<ShopTab> {
                   if (!own) {
                     ScaffoldMessenger.of(context)
                       ..clearSnackBars()
-                      ..showSnackBar(SnackBar(content: Text('Đã đổi ${it.name}. Còn ${app.pearls} ngọc trai.')));
+                      ..showSnackBar(SnackBar(content: Text('Đã đổi ${it.name}. Còn ${pearlText(app.pearls)} ngọc trai.')));
                   }
                 }
               : null,
