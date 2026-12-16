@@ -7,6 +7,7 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../logic/clip_store.dart';
 import '../logic/clips.dart';
 import 'day.dart';
 import 'models.dart';
@@ -91,9 +92,14 @@ class AppState extends ChangeNotifier {
   // ---------- Lưu, tải ----------
 
   Future<void> load() async {
-    library ??= await ClipLibrary.load();
-    if (!persist) return;
+    if (!persist) {
+      library ??= await ClipLibrary.load();
+      return;
+    }
     final dir = await getApplicationSupportDirectory();
+    final catalog = File('${dir.path}/catalog.json');
+    library ??= await savedLibrary(catalog) ?? await ClipLibrary.load();
+    unawaited(refreshLibrary(catalog));
     _file = File('${dir.path}/disgret.json');
     if (await _file!.exists()) {
       try {
@@ -102,6 +108,29 @@ class AppState extends ChangeNotifier {
         // File hỏng: giữ bản sao để không mất dữ liệu, rồi bắt đầu lại.
         await _file!.copy('${_file!.path}.broken');
       }
+    }
+  }
+
+  /// Danh mục clip nhận được lần trước. null khi chưa có hoặc file hỏng.
+  static Future<ClipLibrary?> savedLibrary(File file) async {
+    try {
+      return ClipLibrary.fromCatalog(jsonDecode(await file.readAsString()));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Hỏi danh mục mới ở nền. Không có mạng thì giữ danh mục đang dùng.
+  Future<void> refreshLibrary(File? file, {Future<Map<String, Object?>?> Function(String) fetch = fetchCatalog}) async {
+    final j = await fetch(library?.version ?? '');
+    final lib = ClipLibrary.fromCatalog(j);
+    if (lib == null) return;
+    library = lib;
+    _rec = null;
+    try {
+      await file?.writeAsString(jsonEncode(j));
+    } catch (_) {
+      // Không ghi được: lần mở sau hỏi lại.
     }
   }
 

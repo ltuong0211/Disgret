@@ -8,6 +8,7 @@ import 'package:video_player/video_player.dart';
 
 import '../../data/options.dart';
 import '../../data/store.dart';
+import '../../logic/clip_store.dart';
 import '../../logic/clips.dart';
 import '../../theme.dart';
 import '../widgets/common.dart';
@@ -28,7 +29,7 @@ class _ReelScreenState extends State<ReelScreen> {
   int i = 0;
   VideoPlayerController? vc;
   bool muted = false;
-  DateTime shownAt = DateTime.now();
+  DateTime? startedAt; // null: clip chưa kịp chạy (mạng chậm hoặc lỗi)
   bool reportedDone = false;
   bool failed = false;
 
@@ -50,27 +51,34 @@ class _ReelScreenState extends State<ReelScreen> {
   }
 
   Future<void> _load() async {
-    final old = vc;
+    final old = vc, at = i, lib = context.appRead.library!;
     vc = null;
     failed = false;
     reportedDone = false;
-    shownAt = DateTime.now();
+    startedAt = null;
     await old?.dispose();
-    final c = VideoPlayerController.asset(clip.file);
+    VideoPlayerController? c;
     try {
+      c = VideoPlayerController.file(await ClipCache.instance.get(lib.urlOf(widget.clips[at])));
       await c.initialize();
     } catch (_) {
-      if (mounted) setState(() => failed = true);
+      c?.dispose();
+      if (mounted && at == i) setState(() => failed = true);
       return;
     }
-    if (!mounted) {
+    // Đã qua clip khác trong lúc chờ tải.
+    if (!mounted || at != i) {
       c.dispose();
       return;
     }
     await c.setVolume(muted ? 0 : 1);
     c.addListener(_tick);
     await c.play();
+    if (!mounted) return;
+    startedAt = DateTime.now();
     setState(() => vc = c);
+    // Tải sẵn clip kế tiếp để bấm qua là chạy ngay.
+    if (at < widget.clips.length - 1) ClipCache.instance.get(lib.urlOf(widget.clips[at + 1])).ignore();
   }
 
   void _tick() {
@@ -92,7 +100,8 @@ class _ReelScreenState extends State<ReelScreen> {
 
   /// Rời clip trong chưa đầy 3 giây = lướt qua.
   void _report() {
-    if (!reportedDone && DateTime.now().difference(shownAt).inMilliseconds < 3000) {
+    final at = startedAt;
+    if (!reportedDone && at != null && DateTime.now().difference(at).inMilliseconds < 3000) {
       final app = context.appRead;
       app.rec.feedback(clip, Signal.skip);
       app.changed();
@@ -144,11 +153,35 @@ class _ReelScreenState extends State<ReelScreen> {
                         children: [
                           const Dizzy(face: DizzyFace.worried, size: 110),
                           const SizedBox(height: 12),
-                          const Text('Clip này không phát được trên máy bạn.', style: TextStyle(color: Colors.white)),
-                          TextButton(onPressed: _next, child: const Text('Clip khác')),
+                          const Text('Không tải được clip. Kiểm tra mạng nhé.', style: TextStyle(color: Colors.white)),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              TextButton(
+                                style: TextButton.styleFrom(foregroundColor: Colors.white),
+                                onPressed: () {
+                                  _load();
+                                  setState(() {});
+                                },
+                                child: const Text('Thử lại'),
+                              ),
+                              TextButton(
+                                style: TextButton.styleFrom(foregroundColor: Colors.white),
+                                onPressed: _exit,
+                                child: Text(widget.doneLabel),
+                              ),
+                            ],
+                          ),
                         ],
                       )
-                    : const Dizzy(face: DizzyFace.reel, size: 120),
+                    : const Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Dizzy(face: DizzyFace.reel, size: 120),
+                          SizedBox(height: 12),
+                          Text('Đang tải clip…', style: TextStyle(color: Colors.white70)),
+                        ],
+                      ),
               ),
             ),
           // Lớp tối phía dưới để chữ dễ đọc.
@@ -157,9 +190,12 @@ class _ReelScreenState extends State<ReelScreen> {
             right: 0,
             bottom: 0,
             height: 260,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0xCC000000)]),
+            // Chỉ để làm nền, không được chặn nút Thử lại nằm dưới nó.
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0xCC000000)]),
+                ),
               ),
             ),
           ),
@@ -316,14 +352,18 @@ class _ClipCardState extends State<ClipCard> {
       return;
     }
     setState(() => loading = true);
-    final c = VideoPlayerController.asset(widget.clip.file);
+    final url = context.appRead.library!.urlOf(widget.clip);
+    VideoPlayerController? c;
     try {
+      c = VideoPlayerController.file(await ClipCache.instance.get(url));
       await c.initialize();
       await c.setLooping(true);
+      if (!mounted) throw StateError('Đã rời màn');
       await c.play();
-      if (mounted) setState(() => vc = c);
+      setState(() => vc = c);
     } catch (_) {
-      c.dispose();
+      c?.dispose();
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Không tải được clip. Kiểm tra mạng nhé.')));
     }
     if (mounted) setState(() => loading = false);
   }

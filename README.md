@@ -1,6 +1,6 @@
 # DisGret 2.0 (bản làm lại)
 
-App Flutter giúp học sinh, sinh viên vào học nhanh hơn: nhắc vào giờ rảnh, clip động lực ngắn trước khi học, khoảng dừng 10 giây khi mở app giải trí giữa phiên Focus. Không có tài khoản: mọi dữ liệu nằm trên máy.
+App Flutter giúp học sinh, sinh viên vào học nhanh hơn: nhắc vào giờ rảnh, clip động lực ngắn trước khi học, khoảng dừng 10 giây khi mở app giải trí giữa phiên Focus. Không có tài khoản: mọi dữ liệu của bạn nằm trên máy. Clip tải từ kho trên mạng.
 
 Dựng lại từ đầu theo gói thiết kế `DisGret-Flow-Design` (bản sáng và tối, 68 màn). Chỉ lấy video từ repo cũ, không lấy code.
 
@@ -16,7 +16,9 @@ Thư mục nằm ngoài iCloud (`~/dev`) để tránh file trùng “ 2” làm 
 
 ## Clip và cách gợi ý
 
-- `assets/clips/clips.json`: 188 clip có nhãn. Mỗi clip có chủ đề, động lực, kiểu clip, năng lượng, nhu cầu (vỗ về / thúc), ngôn ngữ, độ dài, thời điểm hợp (bắt đầu / quay lại / đang học) và cờ nội dung (khoe tiền, cảnh buồn, la hét, cắt cảnh nhanh).
+- Video nằm trên kho Firebase dùng chung với bản web, không nằm trong app. Cách thêm và gỡ clip ở README của nhánh `disgret-web`, mục Kho clip.
+- `lib/logic/clip_store.dart`: hỏi danh mục mới mỗi lần mở app, tải clip khi cần và giữ tối đa 200 MB clip vừa xem trong bộ nhớ tạm.
+- `assets/clips/clips.json`: danh mục đóng gói sẵn cho lần mở đầu tiên, 188 clip có nhãn. Mỗi clip có chủ đề, động lực, kiểu clip, năng lượng, nhu cầu (vỗ về / thúc), ngôn ngữ, độ dài, thời điểm hợp (bắt đầu / quay lại / đang học) và cờ nội dung (khoe tiền, cảnh buồn, la hét, cắt cảnh nhanh).
 - 7 file không đưa vào vì máy Android phổ thông khó phát: k033, k034, k048, k186 (VP9), k185, k188 (AV1), k156 (chỉ có tiếng). Danh sách nằm ở `held` trong clips.json.
 - 22 clip có độ dài ghi sai (30 giây) đã được sửa theo thời lượng thật đọc từ file MP4.
 - Câu hỏi mở đầu sinh ra hồ sơ: thời điểm hay vướng, động lực (tối đa 3), chủ đề (tối đa 3), môn thể thao, kiểu clip, năng lượng, nhu cầu sau khi lướt, ngôn ngữ, độ dài, nội dung không muốn thấy.

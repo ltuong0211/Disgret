@@ -210,7 +210,8 @@ class SettingsScreen extends StatelessWidget {
     builder: (c) => AlertDialog(
       title: const Text('Quyền riêng tư'),
       content: const Text(
-        'DisGret không có tài khoản và không gửi dữ liệu lên mạng. Thói quen, việc, tâm trạng, lịch đều lưu trong máy này.\n\n'
+        'DisGret không có tài khoản. Thói quen, việc, tâm trạng, lịch đều lưu trong máy này, không gửi lên mạng.\n\n'
+        'Clip động lực nằm trên kho Firebase của Google, nên cần mạng để xem clip mới. Kho chỉ thấy máy bạn tải clip nào, không biết bạn là ai trong DisGret.\n\n'
         'Khoảng dừng 10 giây dùng dịch vụ Hỗ trợ tiếp cận của Android chỉ để biết tên app đang mở trong giờ Focus. Dizzy không đọc nội dung màn hình.\n\n'
         'Xoá app là xoá hết dữ liệu. Muốn giữ lại, dùng Xuất dữ liệu.',
       ),

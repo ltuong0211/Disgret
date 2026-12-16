@@ -1,9 +1,14 @@
+import 'dart:io';
+
 import 'package:disgret/app.dart';
 import 'package:disgret/data/models.dart';
 import 'package:disgret/data/store.dart';
+import 'package:disgret/logic/clip_store.dart';
 import 'package:disgret/logic/clips.dart';
+import 'package:disgret/ui/focus/reel.dart';
 import 'package:disgret/ui/widgets/common.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'recommender_test.dart' show loadLib;
@@ -53,6 +58,30 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     expect(find.text('0/8 ly'), findsOneWidget);
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('mất mạng: báo không tải được clip, vẫn vào học được, không tính là lướt qua', (t) async {
+    final s = seeded();
+    final dir = Directory.systemTemp.createTempSync('kho');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    ClipCache.instance = ClipCache(() async => dir); // flutter_test chặn mạng: mọi lượt tải đều lỗi
+    var done = false;
+    await t.pumpWidget(DisGretApp(state: s));
+    navKey.currentState!.push(MaterialPageRoute<void>(builder: (_) => ReelScreen(clips: [s.library!.clips.first], onDone: () => done = true)));
+    // Đọc ghi file là việc thật, nên phải xen kẽ thời gian thật với khung hình giả.
+    for (var i = 0; i < 20; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.textContaining('Không tải được clip'), findsOneWidget);
+    for (final label in ['Thử lại', 'Vào học']) {
+      final color = t.renderObject<RenderParagraph>(find.text(label)).text.style!.color!;
+      expect(color.computeLuminance(), greaterThan(.5), reason: 'chữ "$label" phải sáng vì nằm trên nền tối');
+    }
+    await t.tap(find.widgetWithText(TextButton, 'Vào học'));
+    await t.pump();
+    expect(done, isTrue);
+    expect(s.clipState.affinity, isEmpty);
   });
 
   testWidgets('thêm việc lẻ có đếm số lần', (t) async {

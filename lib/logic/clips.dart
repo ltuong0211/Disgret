@@ -37,6 +37,26 @@ class ClipItem {
       moment = (j['moment'] as List).cast<String>(),
       flags = (j['flags'] as List).cast<String>();
 
+  /// Clip đọc từ database, nơi ô null và danh sách rỗng bị bỏ hẳn. null khi thiếu thông tin cần để chọn và phát.
+  static ClipItem? tryParse(Object? v) {
+    if (v is! Map) return null;
+    const text = ['id', 'file', 'title', 'theme', 'format', 'energy', 'need', 'lang'];
+    if (text.any((k) => v[k] is! String || (v[k] as String).isEmpty)) return null;
+    if (!const {'calm', 'warm', 'intense'}.contains(v['energy'])) return null;
+    final sec = v['sec'];
+    if (sec is! num || sec <= 0) return null;
+    List<String> list(String k) => [...(v[k] is List ? v[k] as List : const []).whereType<String>()];
+    return ClipItem.fromJson({
+      for (final k in text) k: v[k],
+      'author': v['author'] is String ? v['author'] : '—',
+      'sport': v['sport'] is String ? v['sport'] : null,
+      'sec': sec.round(),
+      'motive': list('motive'),
+      'moment': list('moment'),
+      'flags': list('flags'),
+    });
+  }
+
   final String id, file, title, author, theme, format, energy, need, lang;
   final String? sport;
   final List<String> motive, moment, flags;
@@ -44,10 +64,25 @@ class ClipItem {
 }
 
 class ClipLibrary {
-  ClipLibrary(this.clips) : byId = {for (final c in clips) c.id: c};
+  ClipLibrary(this.clips, {this.base = 'https://disgret-video.web.app/', this.version = ''}) : byId = {for (final c in clips) c.id: c};
   final List<ClipItem> clips;
+
+  /// Địa chỉ kho video. Video không nằm trong app.
+  final String base, version;
   final Map<String, ClipItem> byId;
 
+  String urlOf(ClipItem c) => '$base${c.file}';
+
+  /// Danh mục lấy từ database. null khi không dùng được, lúc đó app giữ danh mục đang có.
+  static ClipLibrary? fromCatalog(Object? j) {
+    if (j is! Map || j['clips'] is! Map) return null;
+    final base = j['base'], version = j['version'];
+    if (base is! String || !base.startsWith('https://') || version is! String) return null;
+    final clips = [for (final c in (j['clips'] as Map).values) ?ClipItem.tryParse(c)];
+    return clips.isEmpty ? null : ClipLibrary(clips, base: base, version: version);
+  }
+
+  /// Danh mục đóng gói sẵn, dùng cho tới khi nhận được danh mục từ database.
   static Future<ClipLibrary> load() async {
     final raw = jsonDecode(await rootBundle.loadString('assets/clips/clips.json')) as Map<String, Object?>;
     return ClipLibrary([for (final c in raw['clips'] as List) ClipItem.fromJson(c as Map<String, Object?>)]);
