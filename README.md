@@ -20,6 +20,7 @@ Mở http://localhost:5173.
 | `npm run preview` | Xem thử bản đã đóng gói |
 | `npm test` | Chạy kiểm thử phần logic |
 | `npm run clips` | Nén clip mới, tải kho lên Firebase, cập nhật danh mục |
+| `npm run deploy` | Kiểm thử, đóng gói rồi đưa lên https://disgret.web.app |
 
 ## Có gì
 

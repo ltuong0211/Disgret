@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "clips": "node kho-video/tai-len.ts"
+    "clips": "node kho-video/tai-len.ts",
+    "deploy": "npm test && npm run build && firebase deploy --only hosting"
   },
   "dependencies": {
     "lucide-react": "^1.89.0",
