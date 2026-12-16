@@ -2,7 +2,7 @@
 // (nhịp 1 giây, canh rời tab, gửi lời nhắc).
 import { useSyncExternalStore } from 'react';
 import { hhmm, isQuiet, keyOf, minOf } from '../data/day';
-import type { Site } from '../data/options';
+import { pearlText, type Site } from '../data/options';
 import { app, syncTabs } from '../data/store';
 import { go, toast } from '../ui/common';
 import { type Clip, feedback, pickClips } from './clips';
@@ -211,7 +211,8 @@ export function startEngine() {
   focus.onRest = () => notify(`Nghỉ ${focus.st.breakMin} phút nhé.${app.profile.focusWater ? ' Uống một ngụm nước đi nè.' : ''}`, toFocus, 'focus');
   focus.onAllowEnd = () => void (document.hidden && notify('Hết giờ rồi. Quay lại học nha, phiên vẫn đang chạy.', toFocus, 'focus'));
   focus.onFinish = () => {
-    if (focus.st.last.completed) notify(`Xong phiên rồi! ${focus.st.last.minutes} phút tập trung, +5 ngọc trai.`, toFocus, 'focus');
+    const { completed, minutes, pearls } = focus.st.last;
+    if (completed) notify(`Xong phiên rồi! ${minutes} phút tập trung${pearls > 0 ? `, +${pearlText(pearls)} ngọc trai` : ''}.`, toFocus, 'focus');
     if (st.overlay?.type === 'pause') setFlow({ overlay: null });
   };
   // Nhịp chạy trong Worker vì trình duyệt làm chậm setInterval của tab nền.

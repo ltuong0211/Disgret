@@ -2,7 +2,7 @@
 import { BookOpen, Check, CirclePlay, CircleStop, Clock, ExternalLink, List, Minus, Pause, Play, Plus, Square, Timer } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { clock } from '../data/day';
-import { blockSites, labelOf, sounds } from '../data/options';
+import { blockSites, labelOf, pearlRule, pearlText, sounds } from '../data/options';
 import { app, useApp } from '../data/store';
 import { feedback } from '../logic/clips';
 import { clipThenBack, type PauseOverlay, setFlow, startFlow, useFlow } from '../logic/flow';
@@ -208,6 +208,7 @@ function Run() {
   const p = app.profile;
   const sites = blockSites.filter((b) => p.blocked.includes(b.id));
   const auto = app.todayHabits.find((h) => h.autoFocus && !app.isTicked(h));
+  const paid = app.focusPaid.includes(app.todayK);
   const ringSize = Math.min(280, innerWidth - 64);
   return (
     <Sea
@@ -240,7 +241,7 @@ function Run() {
         <p className="sm" style={{ marginTop: 2 }}>
           {rest
             ? 'Đứng dậy, vươn vai, uống nước. Vòng sau tự bắt đầu.'
-            : `${p.focusDnd ? 'Dizzy không nhắc việc khác. ' : ''}${p.focusPause ? `Rời tab rồi quay lại sẽ gặp khoảng dừng ${p.pauseSeconds} giây. ` : ''}Xong phiên được +5 ngọc trai${auto ? `, “${auto.name}” tự được tick` : ''}.`}
+            : `${p.focusDnd ? 'Dizzy không nhắc việc khác. ' : ''}${p.focusPause ? `Rời tab rồi quay lại sẽ gặp khoảng dừng ${p.pauseSeconds} giây. ` : ''}${paid ? 'Hôm nay đã nhận ngọc trai Focus' : `Hôm nay đủ ${pearlRule.focusGoal} phút Focus được +${pearlText(pearlRule.focusDay)} ngọc trai, đã có ${app.focusMinutesOn()} phút từ các phiên trước`}${auto ? `, “${auto.name}” tự được tick khi xong phiên` : ''}.`}
         </p>
         {!rest && p.focusPause && sites.length > 0 && (
           <details className="sm" style={{ marginTop: 8 }}>
@@ -259,7 +260,7 @@ function Run() {
       {ask && (
         <Confirm
           title="Kết thúc phiên?"
-          text={`Bạn đã học ${f.studiedMin} phút. Phiên kết thúc sớm không được ngọc trai, nhưng thời gian học vẫn được ghi.`}
+          text={`Bạn đã học ${f.studiedMin} phút. Kết thúc bây giờ thì số phút này vẫn được cộng vào ${pearlRule.focusGoal} phút Focus hôm nay.`}
           yes="Kết thúc"
           no="Học tiếp"
           onYes={() => f.finish(false)}
@@ -273,6 +274,8 @@ function Run() {
 function Done() {
   const { last } = focus.st;
   const ok = last.completed;
+  const day = last.dayMinutes ?? 0;
+  const missing = pearlRule.focusGoal - day;
   const stat = (v: string, l: string, pearl = false, d = 0) => (
     <div className="card col rise" style={{ flex: '1 1 120px', padding: 18, alignItems: 'center', ['--d' as string]: `${d}ms` }}>
       <b className="flex g6 num" style={{ fontSize: 26 }}>
@@ -289,9 +292,10 @@ function Done() {
       <h1 className="ttl">{ok ? `${last.minutes} phút tập trung. Ngon lành!` : `Bạn đã học ${last.minutes} phút. Vậy cũng tính rồi.`}</h1>
       <div className="flex wrap g14" style={{ width: 'min(500px,100%)', marginTop: 10 }}>
         {stat(`${last.minutes}`, 'phút học')}
-        {stat(ok ? '+5' : '0', 'ngọc trai', true, 90)}
+        {stat(last.pearls > 0 ? `+${pearlText(last.pearls)}` : '0', 'ngọc trai', true, 90)}
         {stat(`${app.todayLeft}`, 'việc còn lại', false, 160)}
       </div>
+      <p className="mut">{missing > 0 ? `Hôm nay ${day}/${pearlRule.focusGoal} phút Focus. Thêm ${missing} phút nữa là được +${pearlText(pearlRule.focusDay)} ngọc trai.` : `Hôm nay đã đủ ${pearlRule.focusGoal} phút Focus.`}</p>
       {last.ticked.map((n) => (
         <div key={n} className="card flex g10" style={{ padding: '10px 16px' }}>
           <span className="ck on" style={{ width: 26, height: 26 }}>

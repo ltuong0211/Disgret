@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "public": "cong-khai",
+    "ignore": ["**/.*", "**/*.tmp.mp4"],
+    "headers": [
+      {
+        "source": "/clips/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+          { "key": "X-Robots-Tag", "value": "noindex" }
+        ]
+      }
+    ]
+  },
+  "database": { "rules": "database.rules.json" }
+}

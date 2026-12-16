@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { type ClipState, clipStateFrom } from '../logic/clips';
 import { addDays, dayOf, keyOf, minOf, quietEnd, quietStart, wd } from './day';
 import { type CalEvent, type FocusLog, type Habit, type Mood, type Task, defaultProfile, makeEvent, makeHabit, type Profile, profileFrom } from './models';
-import { habitPresets } from './options';
+import { habitPresets, pearlRule } from './options';
 
 export interface ShopItem {
   id: string;
@@ -64,6 +64,7 @@ export class AppState {
   wear: Wear = {};
   scene = 'day';
   perfectPaid: string[] = [];
+  focusPaid: string[] = []; // dayKeys đã thưởng đủ phút Focus
   moodPromptShownKey: string | null = null;
   clips: ClipState = clipStateFrom();
   sent: Sent | null = null;
@@ -106,8 +107,8 @@ export class AppState {
   }
 
   toJson() {
-    const { profile, habits, ticks, counts, tasks, events, moods, focusLogs, pauseLog, pearls, owned, wear, scene, perfectPaid, moodPromptShownKey, clips, sent } = this;
-    return { version: 1, profile, habits, ticks, counts, tasks, events, moods, focusLogs, pauseLog, pearls, owned, wear, scene, perfectPaid, moodPromptShownKey, clips, sent };
+    const { profile, habits, ticks, counts, tasks, events, moods, focusLogs, pauseLog, pearls, owned, wear, scene, perfectPaid, focusPaid, moodPromptShownKey, clips, sent } = this;
+    return { version: 1, profile, habits, ticks, counts, tasks, events, moods, focusLogs, pauseLog, pearls, owned, wear, scene, perfectPaid, focusPaid, moodPromptShownKey, clips, sent };
   }
 
   /** Nhận cả file .json xuất từ bản mobile. Ném lỗi nếu không phải dữ liệu DisGret. */
@@ -115,7 +116,9 @@ export class AppState {
     if (!j || typeof j !== 'object' || !j.profile || typeof j.profile !== 'object') throw new Error('Không phải dữ liệu DisGret');
     // Bản mobile lưu biểu tượng bằng mã số: tra lại theo tên gợi ý.
     const icon = (h: Habit) => (/^\d+$/.test(h.icon ?? '') ? (habitPresets.find((p) => p.name === h.name || (h.name === 'Uống 2L nước' && p.icon === 'water'))?.icon ?? 'check') : h.icon || 'check');
-    const habits = arr<Habit>(j.habits).map((h) => makeHabit({ ...h, icon: icon(h) }));
+    // Dữ liệu cũ chưa có bộ đếm: thói quen uống nước mẫu chuyển thành 8 ly.
+    const water = (h: Habit) => (h.goal === undefined && h.name === 'Uống 2L nước' ? { goal: 8, unit: 'ly' } : {});
+    const habits = arr<Habit>(j.habits).map((h) => makeHabit({ ...h, ...water(h), icon: icon(h) }));
     const events = arr<CalEvent>(j.events).map(makeEvent);
     this.profile = profileFrom(j.profile as Json);
     this.habits = habits;
@@ -131,6 +134,7 @@ export class AppState {
     this.wear = obj(j.wear) as Wear;
     this.scene = scenes.some((s) => s.id === j.scene) ? (j.scene as string) : 'day';
     this.perfectPaid = arr(j.perfectPaid);
+    this.focusPaid = arr(j.focusPaid);
     this.moodPromptShownKey = (j.moodPromptShownKey as string) ?? null;
     this.clips = clipStateFrom(obj(j.clips));
     this.sent = (j.sent as Sent) ?? null;
@@ -219,11 +223,11 @@ export class AppState {
     if (h.goal > 1) this.counts[h.id] = n && n < h.goal ? { [k]: n } : {};
     if (n >= h.goal && !was) {
       (this.ticks[h.id] ??= []).push(k);
-      this.pearls += 1;
+      this.addPearls(pearlRule.tick);
       this.checkPerfect();
     } else if (n < h.goal && was) {
       this.ticks[h.id] = this.ticks[h.id].filter((x) => x !== k);
-      this.pearls = Math.max(0, this.pearls - 1);
+      this.addPearls(-pearlRule.tick);
     }
     this.changed();
   }
@@ -249,14 +253,30 @@ export class AppState {
     this.tasks.push(t);
     this.changed();
   }
+  /** Số lần đã làm của việc đếm. Đã xong thì bằng đúng goal. */
+  taskCount(t: Task) {
+    const goal = t.goal ?? 1;
+    return t.doneAt ? goal : Math.min(goal, t.count ?? 0);
+  }
+  /** Việc đếm: mỗi lần bấm +1, đủ thì xong; bấm khi đã đủ thì làm lại từ 0. */
   toggleTask(t: Task) {
-    if (t.doneAt) {
-      t.doneAt = null;
-      this.pearls = Math.max(0, this.pearls - 1);
-    } else {
+    this.setTaskCount(t, t.doneAt ? 0 : this.taskCount(t) + 1);
+  }
+  /** Bớt 1 lần khi lỡ bấm nhầm. */
+  undoTask(t: Task) {
+    this.setTaskCount(t, this.taskCount(t) - 1);
+  }
+  private setTaskCount(t: Task, n: number) {
+    const goal = t.goal ?? 1;
+    n = Math.max(0, Math.min(goal, n));
+    if (goal > 1) t.count = n;
+    if (n >= goal && !t.doneAt) {
       t.doneAt = this.now().toISOString();
-      this.pearls += 1;
+      this.addPearls(pearlRule.tick);
       this.checkPerfect();
+    } else if (n < goal && t.doneAt) {
+      t.doneAt = null;
+      this.addPearls(-pearlRule.tick);
     }
     this.changed();
   }
@@ -296,27 +316,41 @@ export class AppState {
     const k = this.todayK;
     if (this.todayTotal > 0 && this.todayLeft === 0 && !this.perfectPaid.includes(k)) {
       this.perfectPaid.push(k);
-      this.pearls += 10;
+      this.addPearls(pearlRule.perfect);
     }
+  }
+  /** Làm tròn một chữ số lẻ để cộng 0,2 nhiều lần không bị lệch. */
+  private addPearls(n: number) {
+    this.pearls = Math.max(0, Math.round((this.pearls + n) * 10) / 10);
   }
 
   // ---------- Focus ----------
 
-  /** Xong phiên: +5 ngọc trai, tự tick thói quen gắn với Focus. Trả về các thói quen vừa tick. */
-  finishFocus(log: FocusLog, completed: boolean): Habit[] {
+  /** Tổng phút Focus trong một ngày. Phiên thuộc về ngày nó bắt đầu. */
+  focusMinutesOn(dayKey = this.todayK) {
+    return this.focusLogs.filter((l) => keyOf(dayOf(new Date(l.start))) === dayKey).reduce((a, l) => a + l.done, 0);
+  }
+  /** Ghi phiên. Ngày đủ 60 phút Focus được thưởng một lần; xong trọn phiên thì tự tick thói quen gắn với Focus. */
+  finishFocus(log: FocusLog, completed: boolean): { ticked: Habit[]; pearls: number; dayMinutes: number } {
+    const before = this.pearls;
     this.focusLogs.push(log);
+    const day = keyOf(dayOf(new Date(log.start)));
+    const dayMinutes = this.focusMinutesOn(day);
+    if (dayMinutes >= pearlRule.focusGoal && !this.focusPaid.includes(day)) {
+      this.focusPaid.push(day);
+      this.addPearls(pearlRule.focusDay);
+    }
     const ticked: Habit[] = [];
     if (completed) {
-      this.pearls += 5;
       for (const h of this.todayHabits.filter((x) => x.autoFocus && !this.isTicked(x))) {
         (this.ticks[h.id] ??= []).push(this.todayK);
-        this.pearls += 1;
+        this.addPearls(pearlRule.tick);
         ticked.push(h);
       }
       this.checkPerfect();
     }
     this.changed();
-    return ticked;
+    return { ticked, pearls: Math.round((this.pearls - before) * 10) / 10, dayMinutes };
   }
   logPause() {
     this.pauseLog.push(this.now().toISOString());
@@ -366,7 +400,7 @@ export class AppState {
   buy(it: ShopItem) {
     if (this.owned.includes(it.id)) return true;
     if (this.pearls < it.price) return false;
-    this.pearls -= it.price;
+    this.addPearls(-it.price);
     this.owned.push(it.id);
     this.changed();
     return true;

@@ -16,6 +16,7 @@ export function Reel({ clips, title, doneLabel, onDone }: ReelOverlay) {
   const [paused, setPaused] = useState(false);
   const [pos, setPos] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(true);
   const video = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const seen = useRef({ at: 0, done: false });
@@ -24,7 +25,8 @@ export function Reel({ clips, title, doneLabel, onDone }: ReelOverlay) {
   const liked = app.clips.liked.includes(clip.id);
 
   useEffect(() => {
-    seen.current = { at: Date.now(), done: false };
+    seen.current = { at: 0, done: false };
+    setLoading(true);
     setPos(0);
     setFailed(false);
     setPaused(false);
@@ -38,8 +40,9 @@ export function Reel({ clips, title, doneLabel, onDone }: ReelOverlay) {
     });
   }, [i]);
 
+  // at = 0: clip chưa kịp chạy (mạng chậm hoặc lỗi), không tính là lướt qua.
   const report = () => {
-    if (seen.current.done || Date.now() - seen.current.at >= 3000) return;
+    if (seen.current.done || !seen.current.at || Date.now() - seen.current.at >= 3000) return;
     feedback(app.clips, clip, 'skip');
     app.changed();
   };
@@ -98,6 +101,11 @@ export function Reel({ clips, title, doneLabel, onDone }: ReelOverlay) {
           onClick={toggle}
           onPlay={() => setPaused(false)}
           onPause={() => setPaused(true)}
+          onPlaying={() => {
+            seen.current.at ||= Date.now();
+            setLoading(false);
+          }}
+          onWaiting={() => setLoading(true)}
           onError={() => setFailed(true)}
           onEnded={next}
           onTimeUpdate={(e) => {
@@ -112,12 +120,17 @@ export function Reel({ clips, title, doneLabel, onDone }: ReelOverlay) {
           }}
         />
         {!last && <video key={`next-${clips[i + 1].id}`} src={clipUrl(clips[i + 1])} preload="auto" muted hidden />}
-        {(failed || paused) && (
+        {(failed || paused || loading) && (
           <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', alignContent: 'center', gap: 12, pointerEvents: 'none' }}>
             {failed ? (
               <>
                 <Dizzy face="worried" size={110} />
-                Clip này không phát được.
+                <span role="alert">Không tải được clip. Kiểm tra mạng, hoặc bấm {last ? doneLabel : 'Tiếp'}.</span>
+              </>
+            ) : loading && !paused ? (
+              <>
+                <Dizzy face="reel" size={110} />
+                <span role="status">Đang tải clip…</span>
               </>
             ) : (
               <Play size={64} fill="#fff" opacity={0.85} />

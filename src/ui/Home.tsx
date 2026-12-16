@@ -3,13 +3,14 @@ import { Bell, CalendarClock, List, Minus, Plus, Settings as Cog, Timer, Trash2 
 import { useState } from 'react';
 import { addDays, clock, dayOf, greeting, hhmm, keyOf, longDate, minOf, monday, parseKey, shortDate } from '../data/day';
 import { newId, type Task } from '../data/models';
+import { pearlRule, pearlText } from '../data/options';
 import { app, useApp } from '../data/store';
 import { startFlow } from '../logic/flow';
 import { focus, useFocus } from '../logic/focus';
 import { planDay } from '../logic/reminders';
 import { currentStreak, hours, pct, statRange } from '../logic/stats';
 import { evColor } from './Calendar';
-import { Chip, Counter, Dizzy, go, Info, Ring, Sea, Tick, toast, useHold, useNow } from './common';
+import { Chip, Counter, Dizzy, go, GoalPicker, Info, Pearl, Pips, Ring, Sea, Tick, toast, useHold, useNow } from './common';
 import { HabitModal } from './Habits';
 import { HabitIcon } from './icons';
 
@@ -80,7 +81,7 @@ export function Home() {
                 </b>
               </Ring>
               <div className="grow">
-                <h2 className="h2">{!total ? 'Chưa có việc nào hôm nay' : !left ? 'Xong hết rồi! +10 ngọc trai' : `Còn ${left} việc hôm nay`}</h2>
+                <h2 className="h2">{!total ? 'Chưa có việc nào hôm nay' : !left ? `Xong hết rồi! +${pearlText(pearlRule.perfect)} ngọc trai` : `Còn ${left} việc hôm nay`}</h2>
                 <p className="mut">
                   {!app.profile.notifAllowed && left ? (
                     <>
@@ -129,13 +130,7 @@ export function Home() {
                         )}
                         {h.autoFocus ? 'Tự tick khi xong 1 phiên Focus' : [h.anchor, h.small && `bản nhỏ: ${h.small}`].filter(Boolean).join(' · ')}
                       </div>
-                      {many && (
-                        <div className="pips" aria-hidden>
-                          {Array.from({ length: h.goal }, (_, i) => (
-                            <i key={i} className={i < n ? 'on' : undefined} />
-                          ))}
-                        </div>
-                      )}
+                      {many && <Pips n={n} goal={h.goal} />}
                     </div>
                     {many && n > 0 && !on && (
                       <button className="ib act" style={{ width: 32, height: 32 }} aria-label={`Bớt 1 ${h.unit}: ${h.name}`} title={`Bớt 1 ${h.unit}`} onClick={() => app.undoCount(h)}>
@@ -153,6 +148,7 @@ export function Home() {
 
           <div>
             <Today now={m} reminders={plans.filter((x) => x.id === 'task' || x.id === 'later').slice(0, 1)} />
+            <FocusPearls />
             <LastFocus />
             <Week />
           </div>
@@ -167,17 +163,19 @@ function Tasks() {
   const [title, setTitle] = useState('');
   const [due, setDue] = useState('today');
   const [mins, setMins] = useState<number | null>(null);
+  const [many, setMany] = useState({ goal: 1, unit: '' });
   const tomorrow = keyOf(addDays(app.today, 1));
   const dueKey = due === 'today' ? app.todayK : due === 'tomorrow' ? tomorrow : due;
   const save = (e: React.FormEvent) => {
     e.preventDefault();
     const t = title.trim();
     if (!t) return;
-    app.addTask({ id: newId(), title: t, dueKey, minutes: mins, doneAt: null });
+    app.addTask({ id: newId(), title: t, dueKey, minutes: mins, doneAt: null, ...(many.goal > 1 && { goal: many.goal, unit: many.unit.trim() || 'lần', count: 0 }) });
     if (dueKey !== app.todayK) toast(`Đã thêm “${t}” cho ${dueKey === tomorrow ? 'ngày mai' : shortDate(parseKey(dueKey))}.`);
     setTitle('');
     setDue('today');
     setMins(null);
+    setMany({ goal: 1, unit: '' });
   };
   const sub = (t: Task) =>
     t.doneAt
@@ -227,29 +225,52 @@ function Tasks() {
             ))}
           </div>
         )}
-      </form>
-      {app.todayTasks.map((t) => (
-        <div className="row" key={t.id} style={{ borderTop: '1px solid var(--line)' }}>
-          <span className="it">
-            <List size={18} />
-          </span>
-          <div className="grow">
-            <b className={t.doneAt ? 'strike' : ''}>{t.title}</b>
-            <div className={`sm ${!t.doneAt && t.dueKey < app.todayK ? 'red' : 'mut'}`}>{sub(t)}</div>
+        {title.trim() && (
+          <div className="col g8 fade">
+            <GoalPicker goal={many.goal} unit={many.unit} per="Cần làm" onChange={setMany} />
           </div>
-          <span className="act flex">
-            {!t.doneAt && (
-              <button className="ib" aria-label={`Dời sang mai: ${t.title}`} title="Dời sang mai" onClick={() => toast(`Đã dời “${t.title}” sang mai.`, app.postponeTask(t))}>
-                <CalendarClock size={18} />
+        )}
+      </form>
+      {app.todayTasks.map((t) => {
+        const goal = t.goal ?? 1;
+        const unit = t.unit || 'lần';
+        const n = app.taskCount(t);
+        return (
+          <div className="row" key={t.id} style={{ borderTop: '1px solid var(--line)' }}>
+            <span className="it">
+              <List size={18} />
+            </span>
+            <div className="grow">
+              <b className={t.doneAt ? 'strike' : ''}>{t.title}</b>
+              <div className={`sm ${!t.doneAt && t.dueKey < app.todayK ? 'red' : 'mut'}`}>
+                {goal > 1 && (
+                  <span className={t.doneAt ? 'grn' : undefined} style={{ fontWeight: 700 }}>
+                    {n}/{goal} {unit} ·{' '}
+                  </span>
+                )}
+                {sub(t)}
+              </div>
+              {goal > 1 && <Pips n={n} goal={goal} />}
+            </div>
+            <span className="act flex">
+              {!t.doneAt && (
+                <button className="ib" aria-label={`Dời sang mai: ${t.title}`} title="Dời sang mai" onClick={() => toast(`Đã dời “${t.title}” sang mai.`, app.postponeTask(t))}>
+                  <CalendarClock size={18} />
+                </button>
+              )}
+              <button className="ib" aria-label={`Xoá: ${t.title}`} title="Xoá" onClick={() => toast(`Đã xoá “${t.title}”.`, app.removeTask(t))}>
+                <Trash2 size={18} />
+              </button>
+            </span>
+            {goal > 1 && n > 0 && !t.doneAt && (
+              <button className="ib act" style={{ width: 32, height: 32 }} aria-label={`Bớt 1 ${unit}: ${t.title}`} title={`Bớt 1 ${unit}`} onClick={() => app.undoTask(t)}>
+                <Minus size={16} />
               </button>
             )}
-            <button className="ib" aria-label={`Xoá: ${t.title}`} title="Xoá" onClick={() => toast(`Đã xoá “${t.title}”.`, app.removeTask(t))}>
-              <Trash2 size={18} />
-            </button>
-          </span>
-          <Tick on={!!t.doneAt} label={t.title} onClick={() => app.toggleTask(t)} />
-        </div>
-      ))}
+            {goal > 1 ? <Counter n={n} goal={goal} unit={unit} label={t.title} onClick={() => app.toggleTask(t)} /> : <Tick on={!!t.doneAt} label={t.title} onClick={() => app.toggleTask(t)} />}
+          </div>
+        );
+      })}
       <p className="sm mut" style={{ padding: '12px 18px 16px', borderTop: '1px solid var(--line)' }}>
         Không cần chọn giờ. Rê chuột lên một việc để dời sang mai hoặc xoá.
       </p>
@@ -284,6 +305,27 @@ function Today({ now, reminders }: { now: number; reminders: { at: number; open?
         </div>
       ))}
       <Info icon={Bell}>Không nhắc trong giờ bận, lúc Focus và từ 22:00 đến 07:00.</Info>
+    </section>
+  );
+}
+
+/** Tiến độ tới phần thưởng Focus của ngày. */
+function FocusPearls() {
+  const { focusGoal, focusDay } = pearlRule;
+  const m = app.focusMinutesOn();
+  const paid = app.focusPaid.includes(app.todayK);
+  return (
+    <section className="card pad flex g14">
+      <Ring value={Math.min(1, m / focusGoal)} size={56}>
+        <Pearl size={20} />
+      </Ring>
+      <div className="grow">
+        <p className="lbl">Focus hôm nay</p>
+        <b>
+          {m}/{focusGoal} phút
+        </b>
+        <p className="sm mut">{paid ? `Đã nhận +${pearlText(focusDay)} ngọc trai` : `Đủ ${focusGoal} phút được +${pearlText(focusDay)} ngọc trai`}</p>
+      </div>
     </section>
   );
 }

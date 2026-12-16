@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { profileFrom } from '../src/data/models';
 import { clipStateFrom, feedback, library, pickClips, score } from '../src/logic/clips';
@@ -8,10 +7,6 @@ const student = (o = {}) =>
 const rng = (seed: number) => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
 const hour = (h: number) => new Date(2026, 11, 1, 0, h * 60);
 
-test('188 clip, mọi file video tồn tại', () => {
-  expect(library).toHaveLength(188);
-  for (const c of library) expect(existsSync(`public/clips/${c.id}.mp4`), c.id).toBe(true);
-});
 test('xem 40 lần liền không lặp clip nào', () => {
   const st = clipStateFrom();
   const r = rng(1);

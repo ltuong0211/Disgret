@@ -1,6 +1,7 @@
 // Cửa hàng Gret: thử đồ cho Dizzy và đổi bằng ngọc trai. Không bán bằng tiền thật.
 import { useState } from 'react';
 import { app, scenes, type ShopItem, shopItems, slotNames, useApp } from '../data/store';
+import { pearlRule, pearlText } from '../data/options';
 import { Chip, Dizzy, lureColors, Pearl, resolveScene, Sea, toast } from './common';
 
 export function Shop() {
@@ -30,7 +31,7 @@ export function Shop() {
         </div>
         <div className="card flex g8" style={{ padding: '10px 16px', borderRadius: 99 }}>
           <Pearl size={22} />
-          <b className="num">{app.pearls} ngọc trai</b>
+          <b className="num">{pearlText(app.pearls)} ngọc trai</b>
         </div>
       </div>
       <div className="shop">
@@ -46,13 +47,13 @@ export function Shop() {
           <section className="card pad g8">
             <p className="lbl">Kiếm ngọc trai</p>
             {[
-              ['+5', 'mỗi phiên Focus xong'],
-              ['+1', 'mỗi việc đã tick'],
-              ['+10', 'cho ngày hoàn hảo'],
+              [`+${pearlText(pearlRule.focusDay)}`, `mỗi ngày đủ ${pearlRule.focusGoal} phút Focus, cộng mọi phiên`],
+              [`+${pearlText(pearlRule.tick)}`, 'mỗi việc đã xong'],
+              [`+${pearlText(pearlRule.perfect)}`, 'cho ngày xong hết việc'],
             ].map(([a, b]) => (
-              <div key={a} className="flex g8">
+              <div key={b} className="flex g8">
                 <Pearl size={18} />
-                <b className="num" style={{ width: 32 }}>
+                <b className="num" style={{ width: 36 }}>
                   {a}
                 </b>
                 {b}
@@ -123,7 +124,7 @@ function Buy({ it, onClose }: { it: ShopItem; onClose: () => void }) {
     if (!own) {
       if (!app.buy(it)) return;
       app.use(it);
-      toast(`Đã đổi ${it.name}. Còn ${app.pearls} ngọc trai.`);
+      toast(`Đã đổi ${it.name}. Còn ${pearlText(app.pearls)} ngọc trai.`);
     } else app.use(it);
     if (worn) onClose();
   };
@@ -133,7 +134,7 @@ function Buy({ it, onClose }: { it: ShopItem; onClose: () => void }) {
         <p className="lbl">{own ? 'Đồ của bạn' : 'Đang thử'}</p>
         <h2 className="h2">{it.name}</h2>
         <p className="sm mut">
-          {own ? (worn ? `Đang ${verb.toLowerCase()}` : 'Đã có') : enough ? `${it.price} ngọc trai · còn ${app.pearls - it.price} sau khi đổi` : `Cần ${it.price}, bạn có ${app.pearls}. Thêm vài phiên Focus nhé!`}
+          {own ? (worn ? `Đang ${verb.toLowerCase()}` : 'Đã có') : enough ? `${it.price} ngọc trai · còn ${pearlText(app.pearls - it.price)} sau khi đổi` : `Cần ${it.price}, bạn có ${pearlText(app.pearls)}. Học đủ ${pearlRule.focusGoal} phút mỗi ngày để kiếm thêm nhé!`}
         </p>
       </div>
       <div className="flex g8">

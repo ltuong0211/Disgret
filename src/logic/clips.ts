@@ -29,9 +29,16 @@ export interface Clip {
   moment: string[];
   flags: string[];
 }
-export const library = raw.clips as unknown as Clip[];
-const byId = new Map(library.map((c) => [c.id, c]));
-export const clipUrl = (c: Clip) => `${import.meta.env.BASE_URL}clips/${c.file.split('/').pop()}`;
+// Video nằm trên kho mạng, không nằm trong app. Danh mục đóng gói sẵn dùng cho tới khi nhận được danh mục mới (catalog.ts).
+export let library = raw.clips as unknown as Clip[];
+let base = 'https://disgret-video.web.app/';
+let byId = new Map(library.map((c) => [c.id, c]));
+export function useCatalog(c: { base: string; clips: Clip[] }) {
+  library = c.clips;
+  base = c.base;
+  byId = new Map(library.map((x) => [x.id, x]));
+}
+export const clipUrl = (c: Clip) => base + c.file;
 export const clipMeta = (c: Clip) => `${labelOf(themes, c.theme)} · ${labelOf(formats, c.format)} · ${c.sec} giây`;
 
 /** Vì sao Dizzy chọn clip này, nói bằng lựa chọn của người dùng. */
