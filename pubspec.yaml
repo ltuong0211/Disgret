@@ -28,7 +28,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/dizzy/
-    - assets/clips/
+    - assets/clips/clips.json
     - assets/sounds/
     - assets/fonts/PlusJakartaSans-OFL.txt
   fonts:

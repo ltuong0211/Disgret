@@ -22,10 +22,10 @@ Profile student() => Profile()
 void main() {
   final lib = loadLib();
 
-  test('thư viện có 188 clip, mọi file video tồn tại', () {
+  test('188 clip đóng gói sẵn đều trỏ tới kho trên mạng, không còn trong app', () {
     expect(lib.clips.length, 188);
     for (final c in lib.clips) {
-      expect(File(c.file).existsSync(), isTrue, reason: c.file);
+      expect(lib.urlOf(c), matches(r'^https://disgret-video\.web\.app/clips/[a-z0-9]+\.[0-9a-f]{8}\.mp4$'));
     }
   });
 

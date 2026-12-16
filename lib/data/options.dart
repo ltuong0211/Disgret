@@ -96,14 +96,28 @@ const levels = [
 const levelGap = {'light': 60, 'mid': 30, 'hard': 15};
 const levelMax = {'light': 3, 'mid': 6, 'hard': 10};
 
+/// Cách kiếm ngọc trai. Focus tính theo ngày: cộng phút của mọi phiên, kể cả phiên dừng sớm.
+const pearlFocusGoal = 60;
+const pearlFocusDay = 5.0;
+const pearlTick = 0.2;
+const pearlPerfect = 0.2;
+
+/// 3 → "3", 3.2 → "3,2".
+String pearlText(double n) {
+  final s = n.toStringAsFixed(1);
+  return (s.endsWith('.0') ? s.substring(0, s.length - 2) : s).replaceAll('.', ',');
+}
+
 // Câu 8: thói quen gợi ý
 class HabitPreset {
-  const HabitPreset(this.group, this.name, this.anchor, this.icon, {this.autoFocus = false});
+  const HabitPreset(this.group, this.name, this.anchor, this.icon, {this.autoFocus = false, this.goal = 1, this.unit = ''});
   final String group;
   final String name;
   final String anchor;
   final IconData icon;
   final bool autoFocus;
+  final int goal;
+  final String unit;
 }
 
 const habitPresets = [
@@ -111,7 +125,7 @@ const habitPresets = [
   HabitPreset('Học tập', 'Đọc sách 20 phút', 'Sau khi ăn trưa', Icons.crop_portrait),
   HabitPreset('Học tập', 'Luyện một kỹ năng', 'Sau giờ học', Icons.extension_outlined),
   HabitPreset('Thể chất', 'Tập thể dục 30 phút', 'Sau giờ học', Icons.directions_run),
-  HabitPreset('Thể chất', 'Uống 2L nước', 'Sau mỗi bữa ăn', Icons.water_drop_outlined),
+  HabitPreset('Thể chất', 'Uống 8 ly nước', 'Bấm mỗi lần uống 1 ly', Icons.water_drop_outlined, goal: 8, unit: 'ly'),
   HabitPreset('Tinh thần', 'Ngủ trước 23:00', 'Sau 22:00 Dizzy không nhắc', Icons.bed_outlined),
   HabitPreset('Tinh thần', 'Thiền 10 phút', 'Sau khi thức dậy', Icons.self_improvement),
 ];

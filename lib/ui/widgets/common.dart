@@ -578,6 +578,124 @@ class TickCircle extends StatelessWidget {
   }
 }
 
+/// Nút đếm của việc nhiều lần: vòng đầy dần theo số lần, bấm +1, đủ thì thành dấu ✓.
+class CounterButton extends StatelessWidget {
+  const CounterButton({super.key, required this.n, required this.goal, required this.unit, required this.label, required this.onTap});
+  final int n;
+  final int goal;
+  final String unit;
+  final String label;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tok;
+    final full = n >= goal;
+    return Semantics(
+      button: true,
+      label: full ? 'Đã đủ $goal $unit: $label. Chạm để làm lại từ đầu' : 'Thêm 1 $unit: $label, đang $n/$goal',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: InkResponse(
+        onTap: () {
+          HapticFeedback.lightImpact();
+          onTap();
+        },
+        radius: 26,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: ProgressRing(
+              value: n / goal,
+              size: 40,
+              stroke: 4,
+              color: t.green,
+              child: full
+                  ? Icon(Icons.check, size: 18, color: t.green)
+                  : n == 0
+                  ? Icon(Icons.add, size: 18, color: t.ink)
+                  : Text('$n', style: context.tx.labelLarge?.copyWith(fontWeight: FontWeight.w800)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Thanh tiến độ chia ô, mỗi ô là một lần.
+class Pips extends StatelessWidget {
+  const Pips({super.key, required this.n, required this.goal});
+  final int n;
+  final int goal;
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tok;
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        children: [
+          for (var i = 0; i < goal; i++)
+            Expanded(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                height: 5,
+                margin: EdgeInsets.only(right: i == goal - 1 ? 0 : (goal > 15 ? 1 : 3)),
+                decoration: BoxDecoration(color: i < n ? t.green : t.cell, borderRadius: BorderRadius.circular(3)),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Chọn tick một lần hay đếm số lần, kèm số lần và đơn vị.
+class GoalPicker extends StatelessWidget {
+  const GoalPicker({super.key, required this.goal, required this.unit, required this.onGoal});
+  final int goal;
+  final TextEditingController unit;
+  final ValueChanged<int> onGoal;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Lbl('Cách đánh dấu'),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        children: [
+          ChoiceChipX('Tick 1 lần', selected: goal == 1, onTap: () => onGoal(1)),
+          ChoiceChipX('Đếm số lần', selected: goal > 1, onTap: () => goal == 1 ? onGoal(8) : null),
+        ],
+      ),
+      if (goal > 1) ...[
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            RoundIcon(Icons.remove, size: 36, tooltip: 'Bớt 1', onTap: goal <= 2 ? null : () => onGoal(goal - 1)),
+            SizedBox(
+              width: 44,
+              child: Text('$goal', textAlign: TextAlign.center, style: context.tx.titleMedium),
+            ),
+            RoundIcon(Icons.add, size: 36, tooltip: 'Thêm 1', onTap: goal >= 30 ? null : () => onGoal(goal + 1)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: TextField(
+                controller: unit,
+                maxLength: 12,
+                decoration: const InputDecoration(hintText: 'Đơn vị: ly, trang, lần', counterText: ''),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text('Mỗi lần làm bấm 1 cái, đủ $goal thì tính là xong.', style: context.tx.bodySmall),
+      ],
+    ],
+  );
+}
+
 class IconBox extends StatelessWidget {
   const IconBox(this.icon, {super.key, this.size = 36, this.bg, this.fg});
   final IconData icon;

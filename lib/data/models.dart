@@ -3,6 +3,7 @@ import 'dart:math';
 
 String newId() => '${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}${Random().nextInt(1 << 20).toRadixString(36)}';
 
+int _goal(Object? v) => v is num ? v.round().clamp(1, 99) : 1;
 List<String> _strs(Object? v) => (v as List?)?.map((e) => e.toString()).toList() ?? [];
 
 class Profile {
@@ -143,6 +144,8 @@ class Habit {
     this.autoFocus = false,
     required this.startKey,
     this.archived = false,
+    this.goal = 1,
+    this.unit = '',
   });
   final String id;
   String name;
@@ -153,6 +156,12 @@ class Habit {
   bool autoFocus;
   String startKey;
   bool archived;
+
+  /// Số lần cần làm mỗi ngày. 1 = tick một lần; 8 = bấm 8 lần (ví dụ 8 ly nước).
+  int goal;
+
+  /// Đơn vị của mỗi lần: ly, trang, lần…
+  String unit;
 
   bool onWeekday(int wd) => days.contains(wd);
 
@@ -166,6 +175,8 @@ class Habit {
     'autoFocus': autoFocus,
     'startKey': startKey,
     'archived': archived,
+    'goal': goal,
+    'unit': unit,
   };
   static Habit fromJson(Map<String, Object?> j) => Habit(
     id: j['id'] as String,
@@ -177,24 +188,44 @@ class Habit {
     autoFocus: (j['autoFocus'] ?? false) as bool,
     startKey: j['startKey'] as String,
     archived: (j['archived'] ?? false) as bool,
+    // Dữ liệu cũ chưa có bộ đếm: thói quen uống nước mẫu chuyển thành 8 ly.
+    goal: _goal(j['goal'] ?? (j['name'] == 'Uống 2L nước' ? 8 : 1)),
+    unit: (j['unit'] ?? (j['goal'] == null && j['name'] == 'Uống 2L nước' ? 'ly' : '')) as String,
   );
 }
 
 class Task {
-  Task({required this.id, required this.title, required this.dueKey, this.minutes, this.doneAt});
+  Task({required this.id, required this.title, required this.dueKey, this.minutes, this.doneAt, this.goal = 1, this.unit = '', this.count = 0});
   final String id;
   String title;
   String dueKey;
   int? minutes;
   DateTime? doneAt;
 
-  Map<String, Object?> toJson() => {'id': id, 'title': title, 'dueKey': dueKey, 'minutes': minutes, 'doneAt': doneAt?.toIso8601String()};
+  /// Việc đếm: cần bấm [goal] lần mới xong. 1 = tick một lần.
+  int goal;
+  String unit;
+
+  /// Số lần đã làm, giữ qua ngày vì việc lẻ chỉ làm một lần.
+  int count;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'title': title,
+    'dueKey': dueKey,
+    'minutes': minutes,
+    'doneAt': doneAt?.toIso8601String(),
+    if (goal > 1) ...{'goal': goal, 'unit': unit, 'count': count},
+  };
   static Task fromJson(Map<String, Object?> j) => Task(
     id: j['id'] as String,
     title: j['title'] as String,
     dueKey: j['dueKey'] as String,
     minutes: j['minutes'] as int?,
     doneAt: j['doneAt'] == null ? null : DateTime.parse(j['doneAt'] as String),
+    goal: _goal(j['goal']),
+    unit: (j['unit'] ?? '') as String,
+    count: (j['count'] as num? ?? 0).toInt(),
   );
 }
 
