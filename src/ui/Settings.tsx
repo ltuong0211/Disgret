@@ -165,7 +165,8 @@ function Overview() {
       {dlg === 'week' && <WeekTemplate onClose={() => setDlg('')} />}
       {dlg === 'privacy' && (
         <Modal title="Quyền riêng tư" onClose={() => setDlg('')}>
-          <p>DisGret không có tài khoản và không gửi dữ liệu lên mạng. Thói quen, việc, tâm trạng, lịch đều lưu trong trình duyệt trên máy này.</p>
+          <p>DisGret không có tài khoản. Thói quen, việc, tâm trạng, lịch đều lưu trong trình duyệt trên máy này, không gửi lên mạng.</p>
+          <p>Clip động lực nằm trên kho Firebase của Google, nên cần mạng để xem. Kho chỉ thấy máy bạn tải clip nào, không biết bạn là ai trong DisGret.</p>
           <p>Trong giờ Focus, trang chỉ biết bạn rời tab lúc nào và bao lâu. Dizzy không biết bạn mở trang gì hay xem gì.</p>
           <p>Xoá dữ liệu duyệt web là mất hết. Muốn giữ lại, dùng Xuất dữ liệu.</p>
           <button className="btn b1" onClick={() => setDlg('')}>

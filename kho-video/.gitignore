@@ -1,0 +1,5 @@
+goc/
+cong-khai/
+.firebase/
+*.log
+*.local.json
