@@ -108,6 +108,34 @@ String pearlText(double n) {
   return (s.endsWith('.0') ? s.substring(0, s.length - 2) : s).replaceAll('.', ',');
 }
 
+/// Biểu tượng thói quen. Tên dùng chung với bản web; trên máy này lưu bằng mã số của IconData.
+const habitIconNames = <String, IconData>{
+  'check': Icons.check_circle_outline,
+  'timer': Icons.timer_outlined,
+  'book': Icons.menu_book_outlined,
+  'water': Icons.water_drop_outlined,
+  'gym': Icons.fitness_center,
+  'run': Icons.directions_run,
+  'bed': Icons.bedtime_outlined,
+  'calm': Icons.self_improvement,
+  'skill': Icons.edit_note,
+  'lang': Icons.language,
+  'music': Icons.music_note_outlined,
+  'clean': Icons.cleaning_services_outlined,
+};
+// Biểu tượng riêng của thói quen gợi ý, web dùng hình gần nhất.
+const _presetIconNames = <String, IconData>{'book': Icons.crop_portrait, 'skill': Icons.extension_outlined, 'bed': Icons.bed_outlined};
+
+String iconName(String code) {
+  if (habitIconNames.containsKey(code)) return code;
+  for (final e in [...habitIconNames.entries, ..._presetIconNames.entries]) {
+    if (e.value.codePoint.toString() == code) return e.key;
+  }
+  return 'check';
+}
+
+String iconCode(String name) => (habitIconNames[name] ?? Icons.check_circle_outline).codePoint.toString();
+
 // Câu 8: thói quen gợi ý
 class HabitPreset {
   const HabitPreset(this.group, this.name, this.anchor, this.icon, {this.autoFocus = false, this.goal = 1, this.unit = ''});

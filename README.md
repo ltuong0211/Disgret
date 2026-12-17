@@ -1,6 +1,6 @@
 # DisGret 2.0 (bản làm lại)
 
-App Flutter giúp học sinh, sinh viên vào học nhanh hơn: nhắc vào giờ rảnh, clip động lực ngắn trước khi học, khoảng dừng 10 giây khi mở app giải trí giữa phiên Focus. Không có tài khoản: mọi dữ liệu của bạn nằm trên máy. Clip tải từ kho trên mạng.
+App Flutter giúp học sinh, sinh viên vào học nhanh hơn: nhắc vào giờ rảnh, clip động lực ngắn trước khi học, khoảng dừng 10 giây khi mở app giải trí giữa phiên Focus. Không cần tài khoản: dữ liệu của bạn nằm trên máy. Đăng nhập thì dùng chung dữ liệu với bản web, riêng tâm trạng không gửi đi đâu. Clip tải từ kho trên mạng.
 
 Dựng lại từ đầu theo gói thiết kế `DisGret-Flow-Design` (bản sáng và tối, 68 màn). Chỉ lấy video từ repo cũ, không lấy code.
 

@@ -541,7 +541,9 @@ class _CalAddScreenState extends State<CalAddScreen> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Đặt tên cho lịch trước nhé.')));
       return;
     }
-    final e = widget.edit ?? CalEvent(id: newId(), title: '', start: start, end: end);
+    // Tìm lại theo id: dữ liệu từ tài khoản có thể vừa thay bản ghi trong lúc bảng này mở.
+    final old = app.events.where((x) => x.id == widget.edit?.id).firstOrNull;
+    final e = old ?? CalEvent(id: newId(), title: '', start: start, end: end);
     e
       ..title = title.text.trim()
       ..place = place.text.trim()
@@ -553,7 +555,7 @@ class _CalAddScreenState extends State<CalAddScreen> {
       ..quiet = quiet
       ..prep = prep
       ..fromKey = days.isEmpty ? null : (e.fromKey ?? app.todayK);
-    if (widget.edit == null) app.events.add(e);
+    if (old == null) app.events.add(e);
     app.changed();
     Reminders.reschedule(app);
     Navigator.of(context).pop();

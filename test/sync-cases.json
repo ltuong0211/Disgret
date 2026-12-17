@@ -1,0 +1,66 @@
+{
+  "ghi chu": "Ca thử chung của web và app. Sửa ở đây thì chép sang repo app (test/sync-cases.json).",
+  "state": {
+    "version": 1,
+    "profile": { "name": "Khang", "maxLen": 30, "motives": ["exam", "family"], "onboarded": true, "blocked": ["tiktok"], "themeMode": "dark", "notifAllowed": true },
+    "habits": [
+      { "id": "h1", "name": "Uống 8 ly nước", "anchor": "", "days": [1, 2, 3, 4, 5, 6, 7], "small": "", "icon": "water", "autoFocus": false, "startKey": "2026-12-01", "archived": false, "goal": 8, "unit": "ly" },
+      { "id": "h2", "name": "Ôn bài", "anchor": "Sau bữa tối", "days": [1, 3, 5], "small": "1 trang", "icon": "timer", "autoFocus": true, "startKey": "2026-12-02", "archived": true, "goal": 1, "unit": "" }
+    ],
+    "ticks": { "h1": ["2026-12-14", "2026-12-15"], "h2": [] },
+    "counts": { "h1": { "2026-12-16": 3 }, "h2": {} },
+    "tasks": [
+      { "id": "t1", "title": "Nộp bài", "dueKey": "2026-12-16", "minutes": null, "doneAt": "2026-12-16T01:30:00.000Z" },
+      { "id": "t2", "title": "Làm đề", "dueKey": "2026-12-17", "minutes": 45, "doneAt": null, "goal": 2, "unit": "đề", "count": 1 }
+    ],
+    "events": [
+      { "id": "e1", "title": "Toán", "kind": "study", "days": [2], "dateKey": null, "start": 420, "end": 510, "place": "A1", "fromKey": "2026-12-01", "untilKey": null, "skip": ["2026-12-15"], "quiet": true, "prep": false }
+    ],
+    "moods": { "2026-12-15": { "score": 2, "reasons": ["sleep"], "text": "riêng tư" } },
+    "focusLogs": [{ "start": "2026-12-15T12:00:00.500Z", "planned": 25, "done": 25, "label": "Toán", "pauses": 1 }],
+    "pauseLog": ["2026-12-15T12:10:00.000Z"],
+    "pearls": 12.4,
+    "owned": ["day", "gold", "night"],
+    "wear": { "hat": "bow" },
+    "scene": "night",
+    "perfectPaid": ["2026-12-14"],
+    "focusPaid": ["2026-12-15"],
+    "moodPromptShownKey": "2026-12-16",
+    "clips": { "bag": ["c9"], "history": [[1765850000000, "c1"]], "affinity": { "theme:sea": 0.4 }, "liked": ["c1"], "pinnedDay": {} }
+  },
+  "cells": {
+    "profile/name": "Khang",
+    "profile/maxLen": 30,
+    "profile/motives": ["exam", "family"],
+    "profile/onboarded": true,
+    "habits/h1": { "name": "Uống 8 ly nước", "anchor": "", "days": [1, 2, 3, 4, 5, 6, 7], "small": "", "icon": "water", "autoFocus": false, "startKey": "2026-12-01", "archived": false, "goal": 8, "unit": "ly" },
+    "habits/h2": { "name": "Ôn bài", "anchor": "Sau bữa tối", "days": [1, 3, 5], "small": "1 trang", "icon": "timer", "autoFocus": true, "startKey": "2026-12-02", "archived": true, "goal": 1, "unit": "" },
+    "ticks/h1/2026-12-14": 1,
+    "ticks/h1/2026-12-15": 1,
+    "counts/h1": { "2026-12-16": 3 },
+    "tasks/t1": { "title": "Nộp bài", "dueKey": "2026-12-16", "minutes": null, "doneAt": "2026-12-16T01:30:00.000Z" },
+    "tasks/t2": { "title": "Làm đề", "dueKey": "2026-12-17", "minutes": 45, "doneAt": null, "goal": 2, "unit": "đề", "count": 1 },
+    "events/e1": { "title": "Toán", "kind": "study", "days": [2], "dateKey": null, "start": 420, "end": 510, "place": "A1", "fromKey": "2026-12-01", "untilKey": null, "skip": ["2026-12-15"], "quiet": true, "prep": false },
+    "focus/2026-12-15T12:00:00.500Z": { "planned": 25, "done": 25, "label": "Toán", "pauses": 1 },
+    "pearls/may1": 12.4,
+    "owned/night": 1,
+    "wear/hat": "bow",
+    "scene": "night",
+    "perfect/2026-12-14": 1,
+    "paid/2026-12-15": 1,
+    "liked/c1": 1
+  },
+  "parts": {
+    "profile/name": "main", "scene": "main", "habits/h1": "main", "counts/h1": "main", "events/e1": "main", "pearls/may1": "main", "owned/night": "main", "liked/c1": "main",
+    "tasks/t1": "tasks",
+    "ticks/h1/2026-12-14": "y2026", "focus/2027-01-01T01:00:00.000Z": "y2027", "perfect/2026-12-14": "y2026", "paid/2026-12-15": "y2026"
+  },
+  "merge": [
+    { "name": "bên sửa sau thắng", "local": { "a": [5, "cũ"] }, "remote": { "a": [9, "mới"] }, "out": { "a": [9, "mới"] }, "won": true },
+    { "name": "máy này sửa sau thì giữ", "local": { "a": [9, "mới"] }, "remote": { "a": [5, "cũ"] }, "out": { "a": [9, "mới"] }, "won": false },
+    { "name": "xoá sau thì mất", "local": { "a": [5, "x"] }, "remote": { "a": [9, null] }, "out": { "a": [9, null] }, "won": true },
+    { "name": "cùng mốc thì theo máy chủ", "local": { "a": [5, "x"] }, "remote": { "a": [5, "y"] }, "out": { "a": [5, "y"] }, "won": true },
+    { "name": "giống hệt thì không tính là đổi", "local": { "a": [5, { "x": 1, "y": [2] }] }, "remote": { "a": [5, { "y": [2], "x": 1.0 }] }, "out": { "a": [5, { "x": 1, "y": [2] }] }, "won": false },
+    { "name": "mỗi bên một mục thì có đủ cả hai", "local": { "a": [5, 1] }, "remote": { "b": [6, 2] }, "out": { "a": [5, 1], "b": [6, 2] }, "won": true }
+  ]
+}

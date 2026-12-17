@@ -1,8 +1,9 @@
-// Cài đặt: không có tài khoản. Dữ liệu chỉ ở trên máy; có Xuất .json và Xoá toàn bộ.
+// Cài đặt: tài khoản (không bắt buộc), nhắc nhở, động lực, Focus; có Xuất .json và Xoá toàn bộ.
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../data/day.dart';
+import '../../data/models.dart';
 import '../../data/options.dart';
 import '../../data/store.dart';
 import '../../logic/reminders.dart';
@@ -12,6 +13,7 @@ import '../calendar/calendar.dart';
 import '../focus/focus.dart';
 import '../onboarding/onboarding.dart';
 import '../widgets/common.dart';
+import 'account.dart';
 
 void _push(BuildContext c, Widget w) => Navigator.of(c).push(MaterialPageRoute<void>(builder: (_) => w));
 
@@ -24,6 +26,10 @@ class SettingsScreen extends StatelessWidget {
     final p = app.profile;
     final t = context.tok;
     final weekly = app.events.where((e) => e.days.isNotEmpty).fold(0, (a, e) => a + e.days.length);
+    return ListenableBuilder(listenable: app.account, builder: (context, _) => _body(context, app, p, t, weekly, app.account.session != null));
+  }
+
+  Widget _body(BuildContext context, AppState app, Profile p, Tok t, int weekly, bool signedIn) {
     return StepScaffold(
       title: 'Cài đặt',
       children: [
@@ -44,7 +50,7 @@ class SettingsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(p.name.isEmpty ? 'Bạn' : p.name, style: context.tx.titleMedium),
-                    Text('Dùng trên máy này, không cần tài khoản', style: context.tx.bodySmall),
+                    Text(signedIn ? 'Dùng chung dữ liệu trên các máy' : 'Dùng trên máy này', style: context.tx.bodySmall),
                   ],
                 ),
               ),
@@ -53,7 +59,7 @@ class SettingsScreen extends StatelessWidget {
                 onPressed: () async {
                   final v = await askText(context, 'Dizzy gọi bạn là gì?', 'Tên hoặc biệt danh', initial: p.name, maxLength: 20);
                   if (v != null) {
-                    p.name = v.trim();
+                    app.profile.name = v.trim();
                     app.changed();
                   }
                 },
@@ -61,6 +67,15 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
         ),
+        _group(context, 'Tài khoản', [
+          _row(
+            context,
+            Icons.cloud_outlined,
+            signedIn ? app.account.session!.email : 'Đăng nhập',
+            signedIn ? syncText(app.account) : 'Dùng chung dữ liệu với máy tính',
+            () => _push(context, const AccountScreen()),
+          ),
+        ]),
         _group(context, 'Dizzy và nhắc nhở', [
           _row(context, Icons.record_voice_over_outlined, 'Giọng của Dizzy', labelOf(tones, p.tone), () => _push(context, const RemindSettings())),
           _row(context, Icons.notifications_none, 'Mức nhắc', labelOf(levels, p.level), () => _push(context, const RemindSettings())),
@@ -129,7 +144,13 @@ class SettingsScreen extends StatelessWidget {
             app.changed();
             Navigator.of(context).popUntil((r) => r.isFirst);
           }),
-          _row(context, Icons.lock_outline, 'Quyền riêng tư', 'Dữ liệu ở trên máy', () => _privacy(context)),
+          _row(
+            context,
+            Icons.lock_outline,
+            'Quyền riêng tư',
+            signedIn ? 'Dữ liệu ở trên máy và trên tài khoản của bạn' : 'Dữ liệu ở trên máy',
+            () => _privacy(context),
+          ),
         ]),
         _group(context, 'Dữ liệu', [
           _row(context, Icons.download_outlined, 'Xuất dữ liệu', 'File .json', () async {
@@ -144,7 +165,7 @@ class SettingsScreen extends StatelessWidget {
           _row(context, Icons.delete_forever_outlined, 'Xoá toàn bộ dữ liệu', null, () => _wipe(context), danger: true),
         ]),
         const SizedBox(height: 16),
-        Center(child: Text('DisGret 2.0 · Không có tài khoản, không đồng bộ mạng', style: context.tx.bodySmall)),
+        Center(child: Text('DisGret 2.0', style: context.tx.bodySmall)),
       ],
     );
   }
@@ -209,11 +230,14 @@ class SettingsScreen extends StatelessWidget {
     context: context,
     builder: (c) => AlertDialog(
       title: const Text('Quyền riêng tư'),
-      content: const Text(
-        'DisGret không có tài khoản. Thói quen, việc, tâm trạng, lịch đều lưu trong máy này, không gửi lên mạng.\n\n'
-        'Clip động lực nằm trên kho Firebase của Google, nên cần mạng để xem clip mới. Kho chỉ thấy máy bạn tải clip nào, không biết bạn là ai trong DisGret.\n\n'
-        'Khoảng dừng 10 giây dùng dịch vụ Hỗ trợ tiếp cận của Android chỉ để biết tên app đang mở trong giờ Focus. Dizzy không đọc nội dung màn hình.\n\n'
-        'Xoá app là xoá hết dữ liệu. Muốn giữ lại, dùng Xuất dữ liệu.',
+      content: const SingleChildScrollView(
+        child: Text(
+          'Không đăng nhập thì thói quen, việc, tâm trạng, lịch đều lưu trong máy này, không gửi lên mạng.\n\n'
+          'Đăng nhập thì tên, hồ sơ động lực, thói quen, việc, lịch, lịch sử Focus, ngọc trai và đồ đã đổi có thêm một bản trên Firebase của Google ở Singapore, để các máy của bạn dùng chung. Tâm trạng thì không gửi đi đâu, dù có đăng nhập hay không.\n\n'
+          'Clip động lực nằm trên kho Firebase của Google, nên cần mạng để xem clip mới. Kho chỉ thấy máy bạn tải clip nào, không biết bạn là ai trong DisGret.\n\n'
+          'Khoảng dừng 10 giây dùng dịch vụ Hỗ trợ tiếp cận của Android chỉ để biết tên app đang mở trong giờ Focus. Dizzy không đọc nội dung màn hình.\n\n'
+          'Xoá app là mất những gì chỉ có trên máy. Muốn giữ lại, dùng Xuất dữ liệu.',
+        ),
       ),
       actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Đã hiểu'))],
     ),
@@ -225,7 +249,10 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Xoá toàn bộ dữ liệu?'),
-        content: const Text('Mọi thói quen, việc, tâm trạng, lịch, ngọc trai và đồ đã đổi sẽ mất, không khôi phục được. Bạn sẽ bắt đầu lại từ màn chào.'),
+        content: Text(
+          'Mọi thói quen, việc, tâm trạng, lịch, ngọc trai và đồ đã đổi sẽ mất, không khôi phục được. '
+          '${app.account.session != null ? 'Bạn đang đăng nhập nên dữ liệu trên tài khoản và trên các máy khác cũng bị xoá. Chỉ muốn xoá ở máy này thì đăng xuất rồi chọn xoá khỏi máy này.' : 'Bạn sẽ bắt đầu lại từ màn chào.'}',
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Thôi')),
           FilledButton(
@@ -383,7 +410,8 @@ class RemindSettings extends StatelessWidget {
                     'Bật',
                     filled: true,
                     onPressed: () async {
-                      p.notifAllowed = await Reminders.requestPermission();
+                      final ok = await Reminders.requestPermission();
+                      app.profile.notifAllowed = ok;
                       save();
                     },
                   ),
