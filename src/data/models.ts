@@ -19,7 +19,7 @@ export const defaultProfile = {
   scrollBand: 2,
   feels: [] as string[],
   need: 'comfort',
-  blocked: ['youtube', 'tiktok', 'facebook', 'instagram'],
+  blocked: ['youtube', 'tiktok', 'facebook', 'instagram', 'threads', 'lienquan'], // không hỏi lúc mở đầu, đổi trong Cài đặt
   pledge: '',
   reward: '',
   onboarded: false,

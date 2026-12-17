@@ -7,10 +7,6 @@ export interface Opt {
 const o = (id: string, label: string, sub?: string): Opt => ({ id, label, sub });
 export const labelOf = (opts: Opt[], id: string) => opts.find((x) => x.id === id)?.label ?? id;
 
-export const sources = [
-  o('youtube', 'YouTube'), o('tiktok', 'TikTok'), o('fb_ig', 'Facebook, Instagram'),
-  o('friend', 'Bạn bè giới thiệu'), o('teacher', 'Thầy cô, lớp học'), o('other', 'Khác'),
-];
 export const moments = [
   o('start', 'Lúc bắt đầu', 'Biết phải học mà mãi không ngồi vào được'),
   o('back', 'Lúc quay lại', 'Lướt xong rồi khó quay về bàn học'),
@@ -85,9 +81,6 @@ export const habitPresets = [
   { group: 'Tinh thần', name: 'Ngủ trước 23:00', anchor: 'Sau 22:00 Dizzy không nhắc', icon: 'bed' },
   { group: 'Tinh thần', name: 'Thiền 10 phút', anchor: 'Sau khi thức dậy', icon: 'calm' },
 ];
-
-export const scrollBands = [o('0', 'Dưới 2 giờ'), o('1', '2 đến 4 giờ'), o('2', '4 đến 6 giờ'), o('3', '6 đến 8 giờ'), o('4', 'Trên 8 giờ')];
-export const scrollMid = [1.5, 3, 5, 7, 9];
 
 export const feels = [
   o('guilty', 'Áy náy'), o('empty', 'Trống rỗng'), o('anxious', 'Lo lắng'), o('wasted', 'Như đang phí đời'),

@@ -1,10 +1,11 @@
-// Mở đầu: làm quen, chat, hướng dẫn, bộ câu hỏi, rồi vào trang. Làm lại (retake) chỉ đi qua phần động lực.
-import { ArrowLeft, ArrowRight, Bell, Calendar, CalendarOff, CirclePause, CirclePlay, EyeOff, Fingerprint, Info as InfoIcon, MessageCircle, Moon, Pencil, Plus, Timer, Upload } from 'lucide-react';
+// Mở đầu: làm quen, chat, hướng dẫn, 6 câu hỏi để chọn clip, rồi vào trang. Làm lại (retake) chỉ đi qua 6 câu hỏi đó.
+// Còn lại lấy mặc định, đổi trong Cài đặt: trang hay kéo đi, giọng Nhẹ nhàng, mức nhắc Vừa, 3 thói quen mẫu, chưa có thời khoá biểu.
+import { ArrowLeft, Bell, Calendar, CalendarOff, CirclePause, CirclePlay, EyeOff, Fingerprint, Info as InfoIcon, MessageCircle, Moon } from 'lucide-react';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { longDate } from '../data/day';
 import { makeHabit, type Profile } from '../data/models';
 import {
-  blockSites, energies, feels, formatAny, formats, habitPresets, labelOf, langs, lengths, levels, moments, motives, needFromFeels, nevers, type Opt, scrollBands, scrollMid, sources, sports, themes, tones,
+  energies, feels, formatAny, formats, habitPresets, labelOf, langs, lengths, levels, moments, motives, needFromFeels, nevers, type Opt, sports, themes, tones,
 } from '../data/options';
 import { app, useApp } from '../data/store';
 import { useAccount } from '../logic/account';
@@ -12,23 +13,19 @@ import { pickClips } from '../logic/clips';
 import { askNotif, notifState } from '../logic/flow';
 import { step1, step3 } from '../logic/voice';
 import { AccountModal } from './Account';
-import { importIcs, WeekTemplate } from './Calendar';
 import { Chat } from './Chat';
-import { Chip, Chips, Dizzy, type Face, go, HoldButton, Info, OptRow, Sea, toggleIn } from './common';
-import { habitIcons } from './icons';
+import { Chips, Dizzy, type Face, go, HoldButton, Info, OptRow, Sea, toggleIn } from './common';
 import { ClipCard } from './Reel';
 
 const full = [
-  'welcome', 'source', 'notice', 'chat', 'guide1', 'guide2', 'guide3', 'qMoment', 'qMotive', 'qTheme', 'qClip', 'qVibe', 'qTone', 'qIntensity', 'qHabits', 'qSchedule',
-  'qScroll', 'math', 'year', 'qFeel', 'dontWorry', 'result', 'apps', 'notif', 'hold', 'start',
+  'welcome', 'notice', 'chat', 'guide1', 'guide2', 'guide3', 'qMoment', 'qMotive', 'qTheme', 'qClip', 'qVibe', 'qFeel', 'dontWorry', 'result', 'notif', 'hold', 'start',
 ] as const;
 type Step = (typeof full)[number];
-const again: Step[] = ['qMoment', 'qMotive', 'qTheme', 'qClip', 'qVibe', 'qTone', 'qIntensity', 'qFeel', 'result'];
+const again: Step[] = ['qMoment', 'qMotive', 'qTheme', 'qClip', 'qVibe', 'qFeel', 'result'];
 
 /** Mặt và lời của Dizzy ở nửa biển bên trái. */
 const side: Record<Step, [Face, string]> = {
   welcome: ['wink', 'Chào bạn! Mình là Dizzy, cá đèn lồng sống dưới biển.'],
-  source: ['happy', 'Cảm ơn nha.'],
   notice: ['notice', 'Mình có chuyện muốn nói với bạn.'],
   chat: ['notice', 'Chuyện riêng, nên mình nhắn tin cho bạn.'],
   guide1: ['reel', 'Việc thứ nhất: giúp bạn bắt đầu.'],
@@ -39,33 +36,24 @@ const side: Record<Step, [Face, string]> = {
   qTheme: ['reel', 'Mình có gần 200 clips lận.'],
   qClip: ['reel', 'Clip ngắn thôi, xem xong là vào học.'],
   qVibe: ['think', 'Mỗi người hợp một kiểu.'],
-  qTone: ['wink', 'Bạn thích mình nói kiểu nào?'],
-  qIntensity: ['notice', 'Mình hứa không làm phiền ban đêm.'],
-  qHabits: ['cheer', 'Chọn ít thôi, dễ giữ hơn.'],
-  qSchedule: ['ask', 'Biết lúc bạn bận thì mình im.'],
-  qScroll: ['gentle', 'Không phán xét đâu nha.'],
-  math: ['worried', 'Mình tính thử nhé.'],
-  year: ['worried', 'Nhìn cả năm nè.'],
   qFeel: ['gentle', 'Thành thật với mình thôi.'],
   dontWorry: ['hug', 'Có mình ở đây rồi.'],
   result: ['proud', 'Hồ sơ của bạn đây!'],
-  apps: ['ask', 'Trang nào hay kéo bạn đi?'],
   notif: ['notice', 'Mình nhắn như vầy nè.'],
   hold: ['excited', 'Sẵn sàng chưa?'],
   start: ['cheer', 'Đi thôi!'],
 };
 
-const DRAFT = 'disgret.draft';
+const DRAFT = 'disgret.draft2'; // đổi tên khi đổi thứ tự các màn
+const starters = ['Ôn bài 25 phút', 'Đọc sách 20 phút', 'Uống 8 ly nước'];
 interface Draft {
   i: number;
   p: Profile;
-  habits: string[];
-  custom: string[];
 }
 const fresh = (retake: boolean): Draft => {
   const p = structuredClone(app.profile);
-  if (!retake) Object.assign(p, { motives: [], themes: [], formats: [], source: '' });
-  return { i: 0, p, habits: ['Ôn bài 25 phút', 'Đọc sách 20 phút', 'Uống 8 ly nước'], custom: [] };
+  if (!retake) Object.assign(p, { motives: [], themes: [], formats: [] });
+  return { i: 0, p };
 };
 const loadDraft = (retake: boolean): Draft => {
   if (!retake)
@@ -99,8 +87,7 @@ export function Onboarding({ retake = false }: { retake?: boolean }) {
     if (!retake) {
       const startKey = app.todayK;
       app.habits.push(
-        ...habitPresets.filter((h) => d.habits.includes(h.name)).map((h) => makeHabit({ name: h.name, anchor: h.anchor, icon: h.icon, autoFocus: !!h.autoFocus, goal: h.goal ?? 1, unit: h.unit ?? '', startKey })),
-        ...d.custom.map((n) => makeHabit({ name: n, startKey })),
+        ...habitPresets.filter((h) => starters.includes(h.name)).map((h) => makeHabit({ name: h.name, anchor: h.anchor, icon: h.icon, autoFocus: !!h.autoFocus, goal: h.goal ?? 1, unit: h.unit ?? '', startKey })),
       );
       app.moodPromptShownKey = app.todayK; // ngày đầu đã trả lời nhiều rồi, sáng mai mới hỏi tâm trạng
       sessionStorage.removeItem(DRAFT);
@@ -130,13 +117,13 @@ export function Onboarding({ retake = false }: { retake?: boolean }) {
           </button>
         )}
         <div className="fade" key={step}>
-          <Page step={step} d={d} setD={setD} p={p} up={up} next={next} name={name} retake={retake} />
+          <Page step={step} p={p} up={up} next={next} name={name} retake={retake} />
         </div>
       </main>
     </div>
   );
 }
-const retakeKeys = ['moment', 'motives', 'themes', 'sports', 'formats', 'lang', 'maxLen', 'energy', 'never', 'tone', 'level', 'feels', 'need'] as const;
+const retakeKeys = ['moment', 'motives', 'themes', 'sports', 'formats', 'lang', 'maxLen', 'energy', 'never', 'feels', 'need'] as const;
 
 const Frame = ({ title, sub, children, onNext, disabled, label = 'Tiếp tục', hint }: { title?: string; sub?: string; children?: ReactNode; onNext?: () => void; disabled?: boolean; label?: string; hint?: ReactNode }) => (
   <form
@@ -168,8 +155,6 @@ const Frame = ({ title, sub, children, onNext, disabled, label = 'Tiếp tục',
   </form>
 );
 
-const fmt = (h: number) => `${h}`.replace('.', ',');
-
 /** Người đã có tài khoản thì lấy dữ liệu về, khỏi làm lại bộ câu hỏi. */
 function LoginLink() {
   const acc = useAccount();
@@ -192,15 +177,13 @@ function LoginLink() {
 
 interface PageProps {
   step: Step;
-  d: Draft;
-  setD: React.Dispatch<React.SetStateAction<Draft>>;
   p: Profile;
   up: (o: Partial<Profile>) => void;
   next: () => void;
   name: string;
   retake: boolean;
 }
-function Page({ step, d, setD, p, up, next, name, retake }: PageProps) {
+function Page({ step, p, up, next, name, retake }: PageProps) {
   const single = (title: string, sub: string, opts: Opt[], v: string, on: (id: string) => void) => (
     <Frame title={title} sub={sub} onNext={next} disabled={!v}>
       <div className="grid2">
@@ -240,8 +223,6 @@ function Page({ step, d, setD, p, up, next, name, retake }: PageProps) {
           <LoginLink />
         </>
       );
-    case 'source':
-      return single('Bạn biết DisGret từ đâu?', 'Để nhóm biết nên kể về DisGret ở đâu.', sources, p.source, (source) => up({ source }));
     case 'notice':
       return (
         <div className="col g20" style={{ maxWidth: 560 }}>
@@ -346,145 +327,19 @@ function Page({ step, d, setD, p, up, next, name, retake }: PageProps) {
           <p className="sm mut">Clip có nhãn này sẽ không bao giờ hiện. Đổi được trong Cài đặt.</p>
         </Frame>
       );
-    case 'qTone':
-      return single('Dizzy nên nói với bạn kiểu nào?', 'Dùng cho lời nhắc, khoảng dừng 10 giây và lời chào clip.', tones, p.tone, (tone) => up({ tone }));
-    case 'qIntensity':
-      return (
-        <Frame title="Dizzy nhắc bạn dày cỡ nào?" sub="Đổi lúc nào cũng được trong Cài đặt." onNext={next}>
-          <div className="grid2">
-            {levels.map((o) => (
-              <OptRow key={o.id} on={p.level === o.id} title={o.label} sub={o.sub} onClick={() => up({ level: o.id })} />
-            ))}
-          </div>
-          <div className="card pad g10">
-            <p className="lbl">Mỗi ngày</p>
-            {[
-              ['1', 'Nhắc nhẹ', 'Đến giờ rảnh, còn việc chưa làm'],
-              ['2', 'Nhắc động lực', 'Câu bạn tự viết hoặc 1 clip'],
-              ['3', 'Hỏi bạn', '“Dời hay làm bản nhỏ?”'],
-              ['■', 'Dừng', 'Hôm nay không nhắc nữa'],
-            ].map(([n, a, b]) => (
-              <div key={n} className="flex g10">
-                <span className="it" style={{ width: 28, height: 28, borderRadius: 99, fontWeight: 700 }}>
-                  {n}
-                </span>
-                <b>{a}</b>
-                <span className="sm mut">{b}</span>
-              </div>
-            ))}
-          </div>
-          <Info icon={Moon}>Từ 22:00 đến 07:00 Dizzy luôn im lặng.</Info>
-        </Frame>
-      );
-    case 'qHabits':
-      return <HabitStep d={d} setD={setD} next={next} />;
-    case 'qSchedule':
-      return <ScheduleStep next={next} />;
-    case 'qScroll':
-      return single('Mỗi ngày bạn đang lướt khoảng bao lâu?', 'Không cần chính xác. Đoán gần đúng là được.', scrollBands, `${p.scrollBand}`, (v) => up({ scrollBand: +v }));
-    case 'math': {
-      const h = scrollMid[p.scrollBand];
-      const year = Math.round((h * 365) / 24);
-      const big = (n: string, unit: string, red = false) => (
-        <div style={{ textAlign: 'center' }}>
-          <div className={`num${red ? ' red' : ''}`} style={{ fontSize: 60, fontWeight: 800, letterSpacing: '-.04em', lineHeight: 1 }}>
-            {n}
-          </div>
-          <span className="mut">{unit}</span>
-        </div>
-      );
-      return (
-        <Frame title={`Tính nhanh nhé, ${name}`} onNext={next}>
-          <div className="flex wrap" style={{ gap: 26, margin: '24px 0' }}>
-            {big(fmt(h), 'giờ mỗi ngày')}
-            <ArrowRight color="var(--ink2)" />
-            {big(`${Math.round(h * 30)}`, 'giờ mỗi tháng')}
-            <ArrowRight color="var(--ink2)" />
-            {big(`${year}`, 'ngày mỗi năm', true)}
-          </div>
-          <p style={{ fontSize: 18, fontWeight: 700 }}>…trôi vào việc lướt</p>
-          <p className="sm mut">
-            Lấy giữa khoảng bạn chọn ({scrollBands[p.scrollBand].label.toLowerCase()}): {fmt(h)} giờ × 365 ngày ÷ 24 ≈ {year} ngày.
-          </p>
-        </Frame>
-      );
-    }
-    case 'year': {
-      const free = 122;
-      const lost = Math.min(Math.round((scrollMid[p.scrollBand] * 365) / 24), free);
-      return (
-        <Frame title="Đây là một năm của bạn" sub={`Mỗi chấm là 1 ngày. Trừ ngủ, học, ăn uống và việc vặt, còn khoảng ${free} ngày rảnh.`} onNext={next}>
-          <div className="flex wrap" style={{ gap: 5, maxWidth: 620 }} role="img" aria-label={`${lost} trên ${free} ngày rảnh đang dành cho việc lướt`}>
-            {Array.from({ length: 365 }, (_, i) => (
-              <span key={i} style={{ width: 12, height: 12, borderRadius: 99, background: i < 365 - free ? 'var(--miss)' : i < 365 - free + lost ? 'var(--red)' : 'var(--green)' }} />
-            ))}
-          </div>
-          <div className="flex wrap g14 sm mut">
-            {[
-              ['var(--miss)', 'Ngủ, học, việc khác'],
-              ['var(--green)', 'Thời gian rảnh'],
-              ['var(--red)', 'Lướt'],
-            ].map(([c, l]) => (
-              <span key={l} className="flex g6">
-                <span style={{ width: 10, height: 10, borderRadius: 99, background: c }} />
-                {l}
-              </span>
-            ))}
-          </div>
-          <p style={{ fontSize: 18, fontWeight: 700 }}>
-            {lost} trên {free} ngày rảnh đang dành cho việc lướt.
-          </p>
-        </Frame>
-      );
-    }
     case 'qFeel':
       return multi('Lướt xong, bạn có thấy như vậy không?', 'Chọn những gì đúng với bạn.', feels, 'feels');
     case 'dontWorry':
       return guide(`Đừng lo, ${name}. Chuyện đó sắp thay đổi!`, 'Với DisGret, bạn không cần ý chí sắt đá. Chỉ cần bắt đầu, và quay lại khi lỡ trượt.');
     case 'result':
       return <Result p={p} next={next} retake={retake} />;
-    case 'apps':
-      return (
-        <Frame
-          title="Trang nào hay kéo bạn đi?"
-          sub="Bấm để chọn. Dizzy không đọc nội dung bạn xem."
-          onNext={next}
-          label={p.blocked.length ? `Dừng ${p.pauseSeconds} giây với ${p.blocked.length} trang trong giờ Focus` : 'Không chọn trang nào'}
-        >
-          <div className="grid2">
-            {blockSites.map((b) => (
-              <OptRow key={b.id} on={p.blocked.includes(b.id)} title={b.name} sub={b.host} onClick={() => up({ blocked: toggleIn(p.blocked, b.id) })} />
-            ))}
-          </div>
-          <div className="card pad g12">
-            <div className="flex g12">
-              <span className="it" style={{ background: 'var(--amberT)', color: 'var(--amber)' }}>
-                <Timer size={18} />
-              </span>
-              <div>
-                <b>Trong giờ Focus</b>
-                <div className="sm mut">Rời tab rồi quay lại sẽ gặp khoảng dừng {p.pauseSeconds} giây. Trang web không tự chặn được trang khác.</div>
-              </div>
-            </div>
-            <div className="flex g12">
-              <span className="it" style={{ background: 'var(--greenT)', color: 'var(--green)' }}>
-                <CirclePlay size={18} />
-              </span>
-              <div>
-                <b>Ngoài giờ Focus</b>
-                <div className="sm mut">Không dừng gì cả. Bạn dùng thoải mái</div>
-              </div>
-            </div>
-          </div>
-        </Frame>
-      );
     case 'notif':
       return (
         <div className="col g14">
           <div>
             <h1 className="ttl">Dizzy sẽ nhắc bạn như thế này</h1>
             <p className="mut" style={{ marginTop: 6 }}>
-              Theo giọng {labelOf(tones, p.tone)}, mức {labelOf(levels, p.level)} bạn vừa chọn.
+              Giọng {labelOf(tones, p.tone)}, mức nhắc {labelOf(levels, p.level)}. Đổi lúc nào cũng được trong Cài đặt, mục Nhắc nhở.
             </p>
           </div>
           {[
@@ -554,84 +409,6 @@ function Page({ step, d, setD, p, up, next, name, retake }: PageProps) {
   }
 }
 
-function HabitStep({ d, setD, next }: Pick<PageProps, 'd' | 'setD' | 'next'>) {
-  const [v, setV] = useState('');
-  const add = () => {
-    const t = v.trim();
-    if (t && !d.custom.includes(t)) setD((x) => ({ ...x, custom: [...x.custom, t] }));
-    setV('');
-  };
-  return (
-    <Frame title="Tháng này bạn muốn giữ thói quen nào?" sub="Mỗi ngày tick đã làm hoặc chưa, có thói quen thì bấm từng lần. Giữa tháng vẫn thêm được." onNext={next} hint={`Đã chọn ${d.habits.length + d.custom.length}`}>
-      {['Học tập', 'Thể chất', 'Tinh thần'].map((g) => (
-        <div key={g} className="col g8">
-          <p className="lbl">{g}</p>
-          <div className="grid2">
-            {habitPresets
-              .filter((h) => h.group === g)
-              .map((h) => {
-                const I = habitIcons[h.icon];
-                return <OptRow key={h.name} on={d.habits.includes(h.name)} title={h.name} sub={h.anchor} right={<I size={18} color="var(--ink2)" />} onClick={() => setD((x) => ({ ...x, habits: toggleIn(x.habits, h.name) }))} />;
-              })}
-          </div>
-        </div>
-      ))}
-      <p className="lbl">Tự thêm</p>
-      <div className="flex wrap g8">
-        {d.custom.map((c) => (
-          <Chip key={c} on label={`Bỏ ${c}`} onClick={() => setD((x) => ({ ...x, custom: x.custom.filter((y) => y !== c) }))}>
-            {c} ✕
-          </Chip>
-        ))}
-      </div>
-      <div className="flex g8" style={{ maxWidth: 460 }}>
-        <input
-          className="inp"
-          maxLength={40}
-          value={v}
-          placeholder="Ví dụ: Học từ vựng 15 phút"
-          aria-label="Thói quen mới"
-          onChange={(e) => setV(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key !== 'Enter') return;
-            e.preventDefault();
-            add();
-          }}
-        />
-        <button type="button" className="btn b2" disabled={!v.trim()} onClick={add}>
-          <Plus size={16} /> Thêm
-        </button>
-      </div>
-    </Frame>
-  );
-}
-
-function ScheduleStep({ next }: { next: () => void }) {
-  const [tpl, setTpl] = useState(false);
-  const row = (Icon: typeof Upload, title: string, sub: string, on: () => void) => (
-    <button type="button" className="opt" onClick={on}>
-      <span className="it">
-        <Icon size={18} />
-      </span>
-      <span className="grow">
-        <b>{title}</b>
-        <span className="sm mut">{sub}</span>
-      </span>
-    </button>
-  );
-  return (
-    <>
-      <Frame title="Bạn có thời khoá biểu không?" sub="Dizzy chỉ nhắc vào giờ trống, nên cần biết lúc nào bạn bận." onNext={next} label={app.events.length ? 'Tiếp tục' : 'Để sau'} hint={app.events.length ? `Đã có ${app.events.length} lịch` : 'Thêm sau trong mục Lịch cũng được'}>
-        <div className="grid2">
-          {row(Upload, 'Nhập file lịch (.ics)', 'Xuất từ Google Calendar hoặc cổng thông tin trường', importIcs)}
-          {row(Pencil, 'Tự nhập tuần mẫu', 'Vài phút, lặp lại mỗi tuần', () => setTpl(true))}
-        </div>
-      </Frame>
-      {tpl && <WeekTemplate onClose={() => setTpl(false)} />}
-    </>
-  );
-}
-
 function Result({ p, next, retake }: Pick<PageProps, 'p' | 'next' | 'retake'>) {
   const need = needFromFeels(p.feels);
   // Chọn thử trên bản sao để clip mẫu không bị tính là đã xem.
@@ -645,7 +422,6 @@ function Result({ p, next, retake }: Pick<PageProps, 'p' | 'next' | 'retake'>) {
     ['Kiểu clip', names(formats, p.formats)],
     ['Năng lượng', labelOf(energies, p.energy)],
     ['Không xem', p.never.length ? names(nevers, p.never) : 'Không có'],
-    ['Giọng, mức nhắc', `${labelOf(tones, p.tone)} · ${labelOf(levels, p.level)}`],
     ['Sau khi lướt cần', need === 'comfort' ? 'Được vỗ về trước' : 'Được thúc một chút'],
     ['Ngôn ngữ, độ dài', `${labelOf(langs, p.lang)} · ${labelOf(lengths, `${p.maxLen}`)}`],
   ];

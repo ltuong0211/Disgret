@@ -45,7 +45,7 @@ describe('ô dữ liệu: ca thử chung với app', () => {
     applyCells(d.s, Object.fromEntries(Object.entries(cases.cells).map(([k, v]) => [k, [5, v]])) as Cells);
     d.j.cells = Object.fromEntries(Object.entries(cases.cells).map(([k, v]) => [k, [5, v]])) as Cells;
     expect(touch(d.j, d.s, T)).toBe(false); // không sinh thay đổi giả
-    expect(d.s.profile.blocked).toEqual(['youtube', 'tiktok', 'facebook', 'instagram']);
+    expect(d.s.profile.blocked).toEqual(['youtube', 'tiktok', 'facebook', 'instagram', 'threads', 'lienquan']);
     expect(d.s.pearls).toBe(12.4);
     expect(d.s.owned.sort()).toEqual(['day', 'gold', 'night']);
   });

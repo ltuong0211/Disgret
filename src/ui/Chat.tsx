@@ -1,4 +1,4 @@
-// Mở đầu: chat với Dizzy theo kịch bản của nhóm. Dizzy gõ từng dòng, người dùng chọn câu trả lời.
+// Mở đầu: chat ngắn với Dizzy (3 lượt). Dizzy gõ từng dòng, người dùng chọn câu trả lời.
 import { useEffect, useRef, useState } from 'react';
 import { blockSites } from '../data/options';
 import { Dizzy } from './common';
@@ -10,35 +10,13 @@ interface Part {
   research?: boolean;
 }
 const script = (name: string): Part[] => [
-  {
-    lines: [`hey ${name}`, 'nghe có quen không nè?', 'bạn lướt', 'thấy áy náy', 'tự nhủ “thôi, dừng thôi”', 'rồi lướt tiếp', 'rồi còn áy náy hơn', 'lặp lại.'],
-    replies: ['mình toang rồi hả? 💀', 'vậy là tệ lắm hả?'],
-  },
-  { lines: ['bình tĩnh…', 'bạn không đặc biệt đâu 😌', 'có rất nhiều người đang y chang bạn', 'ai cũng bắt đầu từ đúng chỗ bạn đang đứng'], replies: ['ờ ok', 'vậy là mình không cô đơn'] },
-  {
-    lines: [
-      'cái này gọi là brainrot', 'chắc bạn biết rồi', 'cái bạn chưa biết là…', 'mỗi lần bạn nói “thêm 5 phút nữa thôi”', 'rồi lướt tiếp',
-      'não bạn học được một điều…', 'là bạn không tin nổi chính mình', 'nên lướt xong mới thấy tệ vậy đó',
-    ],
-    replies: ['ok câu đó thấm', 'á đau'],
-  },
-  {
-    lines: [
-      'chắc bạn cũng từng thử cai rồi', 'nhưng', 'giới hạn thời gian → bạn bấm “bỏ qua”', 'app chặn → bạn gỡ luôn app chặn', 'xoá app → 2 hôm sau tải lại',
-      'đổi qua điện thoại cục gạch → trụ được 2 ngày', 'ý chí → 😂', 'nhưng nói thật nè', 'không phải lỗi của bạn',
-    ],
-    replies: ['hả?', 'nói tiếp đi'],
-  },
+  { lines: [`hey ${name}`, 'nghe quen không nè?', 'lướt, thấy áy náy, tự nhủ “dừng thôi”', 'rồi lướt tiếp.'], replies: ['quen lắm 💀', 'đúng là mình luôn'] },
   {
     apps: true,
-    lines: [
-      'mấy app nổi tiếng có hàng nghìn kỹ sư', 'chuyên gia tâm lý', 'hàng tỉ đô tiền đầu tư', 'cùng làm một việc: giữ bạn ở lại lâu nhất có thể',
-      'bạn. không. dừng. nổi.', 'trận này đâu có cân sức',
-    ],
+    lines: ['không phải lỗi của bạn đâu', 'mấy app đó có hàng nghìn kỹ sư chỉ để giữ bạn ở lại', 'trận này đâu có cân sức'],
     replies: ['thì ra là vậy', 'nghe nhẹ lòng hơn chút'],
   },
-  { research: true, lines: ['nhưng có cách lấy lại thế trận!', 'muốn xem làm sao không?'], replies: ['chỉ mình đi!'] },
-  { lines: ['được luôn', 'DisGret làm 3 việc cho bạn', 'xem nhanh nha, rồi mình hỏi bạn vài câu để làm riêng cho bạn'], replies: ['xem nào'] },
+  { research: true, lines: ['nhưng có cách lấy lại thế trận!', 'mình hỏi bạn vài câu để chọn clip động lực hợp riêng với bạn nha'], replies: ['ok, hỏi đi'] },
 ];
 const research = [
   ['Lên kế hoạch kiểu “nếu… thì…” giúp làm điều mình định làm nhiều hơn rõ rệt', 'Gollwitzer và Sheeran, 2006, tổng hợp 94 nghiên cứu'],
@@ -117,7 +95,7 @@ export function Chat({ name, onDone }: { name: string; onDone: () => void }) {
               ))}
             </div>
           ) : (
-            <div key={i} className={`bub fade ${m.kind === 'me' ? 'bu' : 'bd'}`} style={/không phải lỗi|bạn\. không/.test(m.text) ? { fontWeight: 800 } : undefined}>
+            <div key={i} className={`bub fade ${m.kind === 'me' ? 'bu' : 'bd'}`} style={/không phải lỗi/.test(m.text) ? { fontWeight: 800 } : undefined}>
               {m.text}
             </div>
           ),
