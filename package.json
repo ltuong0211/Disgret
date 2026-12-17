@@ -8,6 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "emulators": "firebase emulators:start --only auth,firestore --project demo-disgret",
+    "test:cloud": "vitest run --mode emulator",
+    "dev:cloud": "vite --mode emulator",
     "clips": "node kho-video/tai-len.ts",
     "deploy": "npm test && npm run build && firebase deploy --only hosting"
   },

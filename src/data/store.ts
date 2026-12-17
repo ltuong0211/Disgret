@@ -1,5 +1,6 @@
 // Trạng thái toàn app. Lưu một chuỗi JSON trong localStorage của trình duyệt, ghi lại sau mỗi thay đổi.
 import { useSyncExternalStore } from 'react';
+import { applyCells, type Cells, type Journal, newJournal, touch } from '../logic/cells';
 import { type ClipState, clipStateFrom } from '../logic/clips';
 import { addDays, dayOf, keyOf, minOf, quietEnd, quietStart, wd } from './day';
 import { type CalEvent, type FocusLog, type Habit, type Mood, type Task, defaultProfile, makeEvent, makeHabit, type Profile, profileFrom } from './models';
@@ -68,6 +69,10 @@ export class AppState {
   moodPromptShownKey: string | null = null;
   clips: ClipState = clipStateFrom();
   sent: Sent | null = null;
+  /** Sổ ghi mốc để đồng bộ tài khoản, lưu chung một lần ghi với dữ liệu nên không bao giờ lệch nhau. */
+  journal: Journal = newJournal();
+  /** Gọi sau mỗi lần sửa có gì đó cần đồng bộ (không gọi khi nhận dữ liệu từ tài khoản). */
+  afterChange?: () => void;
 
   // ---------- Lưu, tải, báo thay đổi ----------
 
@@ -88,22 +93,50 @@ export class AppState {
     const raw = localStorage.getItem(KEY);
     if (!raw) return;
     try {
-      this.fromJson(JSON.parse(raw));
+      this.restore(raw);
     } catch {
       localStorage.setItem(`${KEY}.broken`, raw); // hỏng: giữ bản sao rồi bắt đầu lại
     }
   }
+  restore(raw: string) {
+    const j = JSON.parse(raw);
+    this.fromJson(j);
+    this.journal = { ...newJournal(), ...j.sync };
+  }
 
   changed() {
+    const hit = touch(this.journal, this, this.now().getTime());
+    this.save();
+    this.notify();
+    if (hit) this.afterChange?.();
+  }
+
+  /** Nhận dữ liệu đã gộp từ tài khoản. Có ô hỏng thì ném lỗi và không đổi gì trên máy. */
+  receive(cells: Cells) {
+    applyCells(this, cells);
+    this.journal.cells = cells;
+    this.save();
+    this.notify();
+  }
+
+  /** Xoá dữ liệu khỏi máy này mà không xoá trên tài khoản. Giữ cài đặt riêng của máy. */
+  forget() {
+    const { blocked, notifAllowed, themeMode } = this.profile;
+    this.fromJson({ profile: { blocked, notifAllowed, themeMode } });
+    this.journal = newJournal();
+    this.save();
+    this.notify();
+  }
+
+  save() {
     if (this.persist) {
       try {
-        localStorage.setItem(KEY, JSON.stringify(this.toJson()));
+        localStorage.setItem(KEY, JSON.stringify({ ...this.toJson(), sync: this.journal }));
         this.saveFailed = false;
       } catch {
         this.saveFailed = true;
       }
     }
-    this.notify();
   }
 
   toJson() {
@@ -428,7 +461,7 @@ export function syncTabs() {
   addEventListener('storage', (e) => {
     if (e.key !== KEY || !e.newValue) return;
     try {
-      app.fromJson(JSON.parse(e.newValue));
+      app.restore(e.newValue);
       app.notify();
     } catch {
       /* bỏ qua bản ghi lạ */
