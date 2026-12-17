@@ -25,7 +25,8 @@ class Profile {
   int scrollBand = 2;
   List<String> feels = [];
   String need = 'comfort';
-  List<String> blocked = ['youtube', 'tiktok', 'facebook', 'instagram'];
+  /// Mặc định: mạng xã hội và game. Không hỏi lúc mở đầu, đổi trong Cài đặt.
+  List<String> blocked = ['youtube', 'tiktok', 'facebook', 'instagram', 'threads', 'lienquan'];
   String pledge = '';
   String reward = '';
   bool onboarded = false;

@@ -1,5 +1,6 @@
 // Mở đầu bắt buộc: không có Bỏ qua, không hiện số câu, chỉ có nút quay lại câu trước.
-import 'dart:math';
+// Chỉ hỏi những gì dùng để chọn clip. Còn lại lấy mặc định, đổi trong Cài đặt:
+// app bị dừng (mạng xã hội, game), giọng Nhẹ nhàng, mức nhắc Vừa, 3 thói quen mẫu, chưa có thời khoá biểu.
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +14,6 @@ import '../../logic/native.dart';
 import '../../logic/reminders.dart';
 import '../../logic/voice.dart';
 import '../../theme.dart';
-import '../calendar/calendar.dart';
 import '../focus/reel.dart';
 import '../settings/account.dart';
 import '../widgets/common.dart';
@@ -22,7 +22,6 @@ import 'chat.dart';
 
 enum Step {
   welcome,
-  source,
   notice,
   chat,
   guide1,
@@ -33,17 +32,9 @@ enum Step {
   qTheme,
   qClip,
   qVibe,
-  qTone,
-  qIntensity,
-  qHabits,
-  qSchedule,
-  qScroll,
-  math,
-  year,
   qFeel,
   dontWorry,
   result,
-  apps,
   notif,
   hold,
   start,
@@ -52,7 +43,7 @@ enum Step {
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key, this.retake = false, this.onFinished});
 
-  /// Làm lại bộ câu hỏi từ Cài đặt: chỉ đi qua 11 câu hỏi và màn kết quả.
+  /// Làm lại bộ câu hỏi từ Cài đặt: chỉ đi qua 6 câu hỏi chọn clip và màn kết quả.
   final bool retake;
   final VoidCallback? onFinished;
   @override
@@ -61,7 +52,7 @@ class Onboarding extends StatefulWidget {
 
 class _OnboardingState extends State<Onboarding> {
   late final List<Step> steps = widget.retake
-      ? [Step.qMoment, Step.qMotive, Step.qTheme, Step.qClip, Step.qVibe, Step.qTone, Step.qIntensity, Step.qFeel, Step.result]
+      ? [Step.qMoment, Step.qMotive, Step.qTheme, Step.qClip, Step.qVibe, Step.qFeel, Step.result]
       : Step.values;
   int i = 0;
   final nameCtl = TextEditingController();
@@ -253,8 +244,6 @@ class _OnboardingState extends State<Onboarding> {
             ],
           ),
         );
-      case Step.source:
-        return _single('Bạn biết DisGret từ đâu?', 'Để nhóm biết nên kể về app ở đâu.', sources, p.source, (v) => p.source = v, backFn);
       case Step.notice:
         return Scaffold(
           body: SafeArea(
@@ -451,197 +440,6 @@ class _OnboardingState extends State<Onboarding> {
             Text('Clip có nhãn này sẽ không bao giờ hiện. Đổi được trong Cài đặt.', style: context.tx.bodySmall),
           ],
         );
-      case Step.qTone:
-        return StepScaffold(
-          onBack: back,
-          title: 'Dizzy nên nói với bạn kiểu nào?',
-          sub: 'Dùng cho lời nhắc, khoảng dừng 10 giây và lời chào clip.',
-          bottom: BigButton('Tiếp tục', onPressed: next),
-          children: [
-            for (final o in tones) OptionTile(title: o.label, sub: o.sub, multi: false, selected: p.tone == o.id, onTap: () => setState(() => p.tone = o.id)),
-          ],
-        );
-      case Step.qIntensity:
-        return StepScaffold(
-          onBack: back,
-          title: 'Dizzy nhắc bạn dày cỡ nào?',
-          sub: 'Đổi lúc nào cũng được trong Cài đặt.',
-          bottom: BigButton('Tiếp tục', onPressed: next),
-          children: [
-            for (final o in levels)
-              OptionTile(title: o.label, sub: o.sub, icon: o.icon, multi: false, selected: p.level == o.id, onTap: () => setState(() => p.level = o.id)),
-            const SizedBox(height: 8),
-            CardBox(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Lbl('Mỗi việc, mỗi ngày'),
-                  const SizedBox(height: 10),
-                  for (final (n, a, b) in const [
-                    ('1', 'Nhắc nhẹ', 'Đến giờ rảnh, còn việc chưa làm'),
-                    ('2', 'Nhắc động lực', 'Câu bạn tự viết hoặc 1 clip'),
-                    ('3', 'Hỏi bạn', '“Dời hay làm bản nhỏ?”'),
-                    ('■', 'Dừng', 'Hôm nay không nhắc việc đó nữa'),
-                  ])
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 13,
-                            backgroundColor: t.cell,
-                            child: Text(n, style: context.tx.labelMedium),
-                          ),
-                          const SizedBox(width: 10),
-                          Text(a, style: context.tx.titleSmall),
-                          const SizedBox(width: 8),
-                          Expanded(child: Text(b, style: context.tx.bodySmall)),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            const InfoLine(Icons.bedtime_outlined, 'Từ 22:00 đến 07:00 Dizzy luôn im lặng.'),
-          ],
-        );
-      case Step.qHabits:
-        return StepScaffold(
-          onBack: back,
-          title: 'Tháng này bạn muốn giữ thói quen nào?',
-          sub: 'Mỗi ngày tick đã làm hoặc chưa. Giữa tháng vẫn thêm được.',
-          bottom: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Đã chọn ${pickedHabits.length + customHabits.length}', style: context.tx.bodySmall),
-              const SizedBox(height: 8),
-              BigButton('Tiếp tục', onPressed: next),
-            ],
-          ),
-          children: [
-            for (final g in ['Học tập', 'Thể chất', 'Tinh thần']) ...[
-              Lbl(g),
-              const SizedBox(height: 8),
-              for (final h in habitPresets.where((h) => h.group == g))
-                OptionTile(
-                  title: h.name,
-                  icon: h.icon,
-                  selected: pickedHabits.contains(h.name),
-                  onTap: () => setState(() => pickedHabits.contains(h.name) ? pickedHabits.remove(h.name) : pickedHabits.add(h.name)),
-                ),
-              const SizedBox(height: 6),
-            ],
-            for (final c in customHabits) OptionTile(title: c, icon: Icons.edit_outlined, selected: true, onTap: () => setState(() => customHabits.remove(c))),
-            SmallButton(
-              'Tự thêm thói quen',
-              icon: Icons.add,
-              onPressed: () async {
-                final v = await askText(context, 'Thói quen mới', 'Ví dụ: Học từ vựng 15 phút');
-                if (v != null && v.trim().isNotEmpty) setState(() => customHabits.add(v.trim()));
-              },
-            ),
-          ],
-        );
-      case Step.qSchedule:
-        return StepScaffold(
-          onBack: back,
-          title: 'Bạn có thời khoá biểu không?',
-          sub: 'Dizzy chỉ nhắc vào giờ trống, nên cần biết lúc nào bạn bận.',
-          bottom: BigButton('Tiếp tục', onPressed: next),
-          children: [
-            OptionTile(
-              title: 'Nhập file lịch (.ics)',
-              sub: context.app.events.isEmpty ? 'Xuất từ Google Calendar hoặc cổng thông tin trường' : 'Đã có ${context.app.events.length} buổi',
-              icon: Icons.upload_file,
-              selected: false,
-              multi: false,
-              onTap: () async {
-                final n = await importIcs(context);
-                if (n > 0 && mounted) setState(() {});
-              },
-            ),
-            OptionTile(
-              title: 'Tự nhập tuần mẫu',
-              sub: 'Vài phút, lặp lại tới hết học kỳ',
-              icon: Icons.edit_calendar_outlined,
-              selected: false,
-              multi: false,
-              onTap: () async {
-                await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WeekTemplateScreen()));
-                if (mounted) setState(() {});
-              },
-            ),
-            OptionTile(title: 'Để sau', sub: 'Dizzy nhắc theo giờ bạn hay làm việc đó', icon: Icons.schedule, selected: false, multi: false, onTap: next),
-            const SizedBox(height: 8),
-            Text('Ví dụ: ô đậm là giờ bận, phần còn lại là giờ Dizzy được nhắc', style: context.tx.bodySmall),
-            const SizedBox(height: 8),
-            _weekPreview(context),
-          ],
-        );
-      case Step.qScroll:
-        return _single(
-          'Mỗi ngày bạn đang lướt khoảng bao lâu?',
-          'Không cần chính xác. Đoán gần đúng là được.',
-          scrollBands,
-          '${p.scrollBand}',
-          (v) => p.scrollBand = int.parse(v),
-          back,
-        );
-      case Step.math:
-        final h = scrollMid[p.scrollBand];
-        final month = (h * 30).round();
-        final year = (h * 365 / 24).round();
-        return StepScaffold(
-          onBack: back,
-          bottom: BigButton('Tiếp tục', onPressed: next),
-          children: [
-            Text('Tính nhanh nhé, $name', style: context.tx.headlineMedium),
-            const SizedBox(height: 24),
-            _bigNum(context, _fmt(h), 'giờ mỗi ngày'),
-            Icon(Icons.arrow_downward, color: t.ink2),
-            _bigNum(context, '$month', 'giờ mỗi tháng'),
-            Icon(Icons.arrow_downward, color: t.ink2),
-            _bigNum(context, '$year', 'ngày mỗi năm', color: t.red),
-            const SizedBox(height: 8),
-            Text('…trôi vào việc lướt', textAlign: TextAlign.center, style: context.tx.titleMedium),
-            const SizedBox(height: 20),
-            Text(
-              'Lấy giữa khoảng bạn chọn (${scrollBands[p.scrollBand].label.toLowerCase()}): ${_fmt(h)} giờ × 365 ngày ÷ 24 ≈ $year ngày.',
-              style: context.tx.bodySmall,
-            ),
-          ],
-        );
-      case Step.year:
-        final scroll = (scrollMid[p.scrollBand] * 365 / 24).round();
-        const free = 122;
-        return StepScaffold(
-          onBack: back,
-          title: 'Đây là một năm của bạn',
-          sub: 'Mỗi chấm là 1 ngày. Trừ ngủ, học, ăn uống và việc vặt, còn khoảng $free ngày rảnh.',
-          bottom: BigButton('Tiếp tục', onPressed: next),
-          children: [
-            Wrap(
-              spacing: 3,
-              runSpacing: 3,
-              children: [
-                for (var d = 0; d < 365; d++)
-                  Container(
-                    width: 9,
-                    height: 9,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: d < 365 - free ? t.miss : (d < 365 - free + min(scroll, free) ? t.red : t.green)),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 14,
-              children: [_legend(context, t.miss, 'Ngủ, học, việc khác'), _legend(context, t.green, 'Thời gian rảnh'), _legend(context, t.red, 'Lướt')],
-            ),
-            const SizedBox(height: 16),
-            Text('${min(scroll, free)} trên $free ngày rảnh đang dành cho việc lướt.', style: context.tx.titleMedium),
-          ],
-        );
       case Step.qFeel:
         return _multi('Lướt xong, bạn có thấy như vậy không?', 'Chọn những gì đúng với bạn.', feels, p.feels, null);
       case Step.dontWorry:
@@ -664,15 +462,13 @@ class _OnboardingState extends State<Onboarding> {
       case Step.result:
         p.need = needFromFeels(p.feels);
         return ResultScreen(profile: p, onBack: back, onNext: next, retake: widget.retake);
-      case Step.apps:
-        return _AppsStep(p: p, onBack: back, onNext: next);
       case Step.notif:
         final app = context.appRead;
         final tone = p.tone;
         return StepScaffold(
           onBack: back,
           title: 'Dizzy sẽ nhắc bạn như thế này',
-          sub: 'Theo giọng ${labelOf(tones, tone)}, mức ${labelOf(levels, p.level)} bạn vừa chọn.',
+          sub: 'Giọng ${labelOf(tones, tone)}, mức nhắc ${labelOf(levels, p.level)}. Đổi lúc nào cũng được trong Cài đặt › Nhắc nhở.',
           bottom: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -781,31 +577,6 @@ class _OnboardingState extends State<Onboarding> {
     next();
   }
 
-  String _fmt(double h) => h == h.roundToDouble() ? '${h.round()}' : h.toString().replaceAll('.', ',');
-
-  Widget _bigNum(BuildContext context, String n, String unit, {Color? color}) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Column(
-      children: [
-        Text(n, style: context.tx.displaySmall?.copyWith(fontSize: 54, color: color)),
-        Text(unit, style: context.tx.titleMedium?.copyWith(color: context.tok.ink2)),
-      ],
-    ),
-  );
-
-  Widget _legend(BuildContext context, Color c, String s) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Container(
-        width: 10,
-        height: 10,
-        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-      ),
-      const SizedBox(width: 6),
-      Text(s, style: context.tx.bodySmall),
-    ],
-  );
-
   Widget _miniEvent(BuildContext context, String s, Color c) => Container(
     margin: const EdgeInsets.symmetric(vertical: 4),
     padding: const EdgeInsets.all(8),
@@ -816,57 +587,6 @@ class _OnboardingState extends State<Onboarding> {
     ),
     child: Text(s, style: context.tx.labelMedium),
   );
-
-  Widget _weekPreview(BuildContext context) {
-    final t = context.tok;
-    final app = context.app;
-    final monday = addDays(app.today, -(app.today.weekday - 1));
-    return CardBox(
-      padding: const EdgeInsets.all(12),
-      child: Row(
-        children: [
-          for (var d = 0; d < 7; d++)
-            Expanded(
-              child: Column(
-                children: [
-                  Text(weekdayShort[d], style: context.tx.labelMedium),
-                  const SizedBox(height: 6),
-                  SizedBox(
-                    height: 90,
-                    child: Stack(
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
-                          decoration: BoxDecoration(color: t.cell, borderRadius: BorderRadius.circular(6)),
-                        ),
-                        for (final e in (app.events.isEmpty ? _sampleWeek(d) : app.eventsOn(addDays(monday, d)).map((e) => (e.start, e.end))))
-                          Positioned(
-                            left: 3,
-                            right: 3,
-                            top: 90 * ((e.$1 - 420).clamp(0, 900)) / 900,
-                            height: max(4, 90 * (e.$2 - e.$1) / 900),
-                            child: Container(
-                              decoration: BoxDecoration(color: t.slate2, borderRadius: BorderRadius.circular(4)),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  List<(int, int)> _sampleWeek(int d) => switch (d) {
-    0 => [(450, 570), (780, 900)],
-    1 => [(540, 720), (1200, 1245)],
-    2 => [(450, 570), (780, 900), (1020, 1110)],
-    3 => [(450, 690)],
-    _ => [],
-  };
 
   Widget _notifCard(BuildContext context, String time, String body, {List<String> actions = const []}) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
@@ -1008,7 +728,6 @@ class _ResultScreenState extends State<ResultScreen> {
       ('Chủ đề', '${names(themes, p.themes)}${p.sports.isEmpty ? '' : ' · ${names(sports, p.sports)}'}'),
       ('Kiểu clip', names(formats, p.formats)),
       ('Năng lượng · Không xem', '${labelOf(energies, p.energy)}${p.never.isEmpty ? '' : ' · ${names(nevers, p.never)}'}'),
-      ('Giọng · Mức nhắc', '${labelOf(tones, p.tone)} · ${labelOf(levels, p.level)}'),
       ('Sau khi lướt cần', p.need == 'comfort' ? 'Được vỗ về trước' : 'Được thúc một chút'),
       ('Ngôn ngữ · Độ dài', '${labelOf(langs, p.lang)} · ${labelOf(lengths, '${p.maxLen}')}'),
     ];
@@ -1051,133 +770,6 @@ class _ResultScreenState extends State<ResultScreen> {
           const SizedBox(height: 8),
           Text('Thả tim nếu hợp, Dizzy sẽ chọn thêm clip giống vậy. Lượt tim chỉ mình bạn thấy.', style: context.tx.bodySmall),
         ],
-      ],
-    );
-  }
-}
-
-class _AppsStep extends StatefulWidget {
-  const _AppsStep({required this.p, required this.onBack, required this.onNext});
-  final Profile p;
-  final VoidCallback onBack;
-  final VoidCallback onNext;
-  @override
-  State<_AppsStep> createState() => _AppsStepState();
-}
-
-class _AppsStepState extends State<_AppsStep> {
-  @override
-  Widget build(BuildContext context) {
-    final p = widget.p;
-    final t = context.tok;
-    return StepScaffold(
-      onBack: widget.onBack,
-      title: 'App nào hay kéo bạn đi?',
-      sub: 'Chạm để chọn. Dizzy chỉ biết tên app và thời gian dùng, không đọc nội dung.',
-      bottom: BigButton(
-        p.blocked.isEmpty ? 'Không chặn app nào' : 'Chặn ${p.blocked.length} app trong giờ Focus',
-        onPressed: () async {
-          if (p.blocked.isNotEmpty && Theme.of(context).platform == TargetPlatform.android && !await NativeBridge.accessibilityEnabled()) {
-            if (!context.mounted) return;
-            await showAccessibilityExplainer(context);
-          }
-          widget.onNext();
-        },
-      ),
-      children: [
-        GridView.count(
-          crossAxisCount: 4,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
-          childAspectRatio: .8,
-          children: [
-            for (final a in blockApps)
-              Semantics(
-                selected: p.blocked.contains(a.id),
-                button: true,
-                label: a.name,
-                child: GestureDetector(
-                  onTap: () => setState(() => p.blocked.contains(a.id) ? p.blocked.remove(a.id) : p.blocked.add(a.id)),
-                  child: Column(
-                    children: [
-                      Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 150),
-                            width: 58,
-                            height: 58,
-                            decoration: BoxDecoration(
-                              color: a.color,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: p.blocked.contains(a.id) ? t.ring : Colors.transparent, width: 3),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              a.name.characters.first,
-                              style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800),
-                            ),
-                          ),
-                          if (p.blocked.contains(a.id))
-                            Positioned(
-                              right: -4,
-                              top: -4,
-                              child: CircleAvatar(
-                                radius: 10,
-                                backgroundColor: t.green,
-                                child: const Icon(Icons.check, size: 13, color: Colors.white),
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.tx.labelMedium),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        CardBox(
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  IconBox(Icons.timer_outlined, bg: t.amberT, fg: t.amber),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Trong giờ Focus', style: context.tx.titleSmall),
-                        Text('Mở app này sẽ gặp khoảng dừng 10 giây', style: context.tx.bodySmall),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  IconBox(Icons.lock_open, bg: t.greenT, fg: t.green),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Ngoài giờ Focus', style: context.tx.titleSmall),
-                        Text('Không chặn. Bạn dùng thoải mái', style: context.tx.bodySmall),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }

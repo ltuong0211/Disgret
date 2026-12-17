@@ -58,7 +58,7 @@ void main() {
       d.j.cells = want.map((k, v) => MapEntry(k, (5, v)));
       applyCells(d.s, d.j.cells);
       expect(touch(d.j, d.s, t0), isFalse);
-      expect(d.s.profile.blocked, ['youtube', 'tiktok', 'facebook', 'instagram']);
+      expect(d.s.profile.blocked, ['youtube', 'tiktok', 'facebook', 'instagram', 'threads', 'lienquan']);
       expect(d.s.pearls, 12.4);
       expect(d.s.owned, {'day', 'gold', 'night'});
     });
