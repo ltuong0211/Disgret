@@ -1,17 +1,20 @@
-// Cài đặt: không có tài khoản. Dữ liệu chỉ ở trên máy; xuất, nhập, xoá tại mục Dữ liệu.
-import { ChevronRight, Clock, Download, Eye, Lock, type LucideIcon, MessageCircle, Moon, Palette, RotateCcw, Sparkles, TriangleAlert, Trash2, Upload, UserRound, Bell, Timer, Heart } from 'lucide-react';
+// Cài đặt: tài khoản (không bắt buộc), nhắc nhở, động lực; xuất, nhập, xoá tại mục Dữ liệu.
+import { ChevronRight, Clock, Cloud, Download, Eye, Lock, type LucideIcon, MessageCircle, Moon, Palette, RotateCcw, Sparkles, TriangleAlert, Trash2, Upload, UserRound, Bell, Timer, Heart } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { hhmm } from '../data/day';
 import { blockSites, energies, formats, labelOf, langs, lengths, levels, moments, motives, needs, nevers, type Opt, sounds, sports, themes, tones } from '../data/options';
 import { app, scenes, useApp } from '../data/store';
+import { useAccount } from '../logic/account';
 import { askNotif, notifState, notify, setFlow } from '../logic/flow';
 import { planDay } from '../logic/reminders';
 import { toneSample } from '../logic/voice';
+import { AccountTab, syncText } from './Account';
 import { WeekTemplate } from './Calendar';
 import { Chip, Chips, Confirm, Dizzy, go, Info, Modal, OptRow, toast, Toggle, toggleIn } from './common';
 
 const tabs = [
   ['', 'Tổng quan', Overview],
+  ['tai-khoan', 'Tài khoản', AccountTab],
   ['nhac-nho', 'Nhắc nhở', Reminders],
   ['dong-luc', 'Hồ sơ động lực', Motivation],
   ['khoang-dung', 'Khoảng dừng', Pausing],
@@ -105,6 +108,7 @@ function TextModal({ title, hint, value, max, onSave, onClose }: { title: string
 
 function Overview() {
   const p = app.profile;
+  const acc = useAccount();
   const [dlg, setDlg] = useState('');
   const weekly = app.events.reduce((a, e) => a + e.days.length, 0);
   return (
@@ -116,12 +120,13 @@ function Overview() {
           </span>
           <div className="grow">
             <b>{p.name || 'Bạn'}</b>
-            <div className="sm mut">Dùng trên máy này, không cần tài khoản</div>
+            <div className="sm mut">{acc.session ? 'Dùng chung dữ liệu trên các máy' : 'Dùng trên máy này'}</div>
           </div>
           <button className="btn b2 sml" onClick={() => setDlg('name')}>
             Đổi tên
           </button>
         </div>
+        <Row icon={Cloud} title="Tài khoản" sub={acc.session ? `${acc.session.email} · ${syncText()}` : 'Đăng nhập để dùng chung dữ liệu với điện thoại'} onClick={() => go('/cai-dat/tai-khoan')} />
         <Row icon={MessageCircle} title="Giọng của Dizzy" sub={labelOf(tones, p.tone)} onClick={() => go('/cai-dat/nhac-nho')} />
         <Row icon={Bell} title="Mức nhắc" sub={labelOf(levels, p.level)} onClick={() => go('/cai-dat/nhac-nho')} />
         <Row icon={Moon} title="Giờ im lặng" sub="22:00 – 07:00, cố định" right={<Lock size={16} />} />
@@ -129,7 +134,7 @@ function Overview() {
         <Row icon={Timer} title={`Dừng ${p.pauseSeconds} giây`} sub={`${p.blocked.length} trang hay kéo bạn đi`} onClick={() => go('/cai-dat/khoang-dung')} />
         <Row icon={Clock} title="Thời khoá biểu" sub={weekly ? `Tuần mẫu · ${weekly} buổi` : 'Chưa có'} onClick={() => setDlg('week')} />
         <Row icon={UserRound} title="Xem lại hướng dẫn" sub="3 bước ở Trang chủ" onClick={() => (set({ tourPending: true }), go('/'))} />
-        <Row icon={Lock} title="Quyền riêng tư" sub="Dữ liệu ở trên máy" onClick={() => setDlg('privacy')} />
+        <Row icon={Lock} title="Quyền riêng tư" sub={acc.session ? 'Dữ liệu ở trên máy và trên tài khoản của bạn' : 'Dữ liệu ở trên máy'} onClick={() => setDlg('privacy')} />
       </section>
       <Section title="Giao diện">
         <div className="flex wrap g12">
@@ -160,15 +165,16 @@ function Overview() {
           Mở màn chọn thời gian
         </button>
       </Section>
-      <p className="sm mut">DisGret bản web · Không có tài khoản, không đồng bộ mạng</p>
+      <p className="sm mut">DisGret bản web</p>
       {dlg === 'name' && <TextModal title="Dizzy gọi bạn là gì?" hint="Tên hoặc biệt danh" value={p.name} max={20} onSave={(name) => set({ name })} onClose={() => setDlg('')} />}
       {dlg === 'week' && <WeekTemplate onClose={() => setDlg('')} />}
       {dlg === 'privacy' && (
         <Modal title="Quyền riêng tư" onClose={() => setDlg('')}>
-          <p>DisGret không có tài khoản. Thói quen, việc, tâm trạng, lịch đều lưu trong trình duyệt trên máy này, không gửi lên mạng.</p>
+          <p>Không đăng nhập thì thói quen, việc, tâm trạng, lịch đều lưu trong trình duyệt trên máy này, không gửi lên mạng.</p>
+          <p>Đăng nhập thì tên, hồ sơ động lực, thói quen, việc, lịch, lịch sử Focus, ngọc trai và đồ đã đổi có thêm một bản trên Firebase của Google ở Singapore, để các máy của bạn dùng chung. Tâm trạng thì không gửi đi đâu, dù có đăng nhập hay không.</p>
           <p>Clip động lực nằm trên kho Firebase của Google, nên cần mạng để xem. Kho chỉ thấy máy bạn tải clip nào, không biết bạn là ai trong DisGret.</p>
           <p>Trong giờ Focus, trang chỉ biết bạn rời tab lúc nào và bao lâu. Dizzy không biết bạn mở trang gì hay xem gì.</p>
-          <p>Xoá dữ liệu duyệt web là mất hết. Muốn giữ lại, dùng Xuất dữ liệu.</p>
+          <p>Xoá dữ liệu duyệt web là mất những gì chỉ có trên máy. Muốn giữ lại, dùng Xuất dữ liệu.</p>
           <button className="btn b1" onClick={() => setDlg('')}>
             Đã hiểu
           </button>
@@ -369,6 +375,7 @@ function Pausing() {
 }
 
 function Data() {
+  const signedIn = !!useAccount().session;
   const [ask, setAsk] = useState<'wipe' | { name: string; json: Record<string, unknown> } | null>(null);
   const download = () => {
     const a = document.createElement('a');
@@ -411,7 +418,7 @@ function Data() {
   };
   return (
     <>
-      <p className="mut">Mọi thứ lưu trong trình duyệt này. Đổi máy hoặc đổi trình duyệt thì xuất ra file rồi nhập lại.</p>
+      <p className="mut">{signedIn ? 'Dữ liệu lưu trong trình duyệt này và trên tài khoản của bạn. Riêng tâm trạng chỉ có ở đây, đổi máy thì xuất ra file rồi nhập lại.' : 'Mọi thứ lưu trong trình duyệt này. Đổi máy hoặc đổi trình duyệt thì đăng nhập tài khoản, hoặc xuất ra file rồi nhập lại.'}</p>
       <section className="card" style={{ overflow: 'hidden' }}>
         <Row icon={Download} title="Xuất dữ liệu" sub="Tải về một file .json" onClick={download} />
         <Row icon={Upload} title="Nhập dữ liệu" sub="Nhận file xuất từ web hoặc từ app trên điện thoại" onClick={pick} />
@@ -421,7 +428,7 @@ function Data() {
         <Confirm
           danger
           title="Xoá toàn bộ dữ liệu?"
-          text="Mọi thói quen, việc, tâm trạng, lịch, ngọc trai và đồ đã đổi sẽ mất, không khôi phục được. Bạn sẽ bắt đầu lại từ màn chào."
+          text={`Mọi thói quen, việc, tâm trạng, lịch, ngọc trai và đồ đã đổi sẽ mất, không khôi phục được. ${signedIn ? 'Bạn đang đăng nhập nên dữ liệu trên tài khoản và trên các máy khác cũng bị xoá. Chỉ muốn xoá ở máy này thì đăng xuất rồi chọn xoá khỏi máy này.' : 'Bạn sẽ bắt đầu lại từ màn chào.'}`}
           yes="Xoá hết"
           no="Thôi"
           onYes={() => {
@@ -431,7 +438,7 @@ function Data() {
           onClose={() => setAsk(null)}
         />
       )}
-      {ask && ask !== 'wipe' && <Confirm title="Thay dữ liệu hiện tại?" text={`Dữ liệu trong ${ask.name} sẽ thay toàn bộ dữ liệu đang có trên trang này.`} yes="Nhập" no="Thôi" onYes={() => load(ask.json)} onClose={() => setAsk(null)} />}
+      {ask && ask !== 'wipe' && <Confirm title="Thay dữ liệu hiện tại?" text={`Dữ liệu trong ${ask.name} sẽ thay toàn bộ dữ liệu đang có trên trang này${signedIn ? ' và trên tài khoản của bạn' : ''}.`} yes="Nhập" no="Thôi" onYes={() => load(ask.json)} onClose={() => setAsk(null)} />}
     </>
   );
 }

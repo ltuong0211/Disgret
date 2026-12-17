@@ -1,12 +1,14 @@
 // Khung trang: thanh bên, chọn màn theo địa chỉ, lớp phủ, lời nhắc nổi, hướng dẫn 3 bước.
-import { Calendar as CalIcon, ChartNoAxesColumn, House, Lock, Settings as Cog, ShoppingBag, Timer, TriangleAlert, X } from 'lucide-react';
+import { Calendar as CalIcon, ChartNoAxesColumn, Cloud, House, Lock, Settings as Cog, ShoppingBag, Timer, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { hhmm } from '../data/day';
 import { app, useApp } from '../data/store';
 import { pearlRule, pearlText } from '../data/options';
+import { useAccount } from '../logic/account';
 import { handlePayload, postponeNudge, setFlow, startFlow, useFlow } from '../logic/flow';
 import { mmss, useFocus } from '../logic/focus';
 import { staggerCards } from '../logic/ripple';
+import { syncText } from './Account';
 import { Calendar } from './Calendar';
 import { Dizzy, go, Pearl, Toasts, useHold, useRoute } from './common';
 import { FocusPage, PauseScreen } from './Focus';
@@ -101,6 +103,7 @@ export function App() {
 
 function Side({ base }: { base: string }) {
   const f = useFocus();
+  const acc = useAccount();
   // Giữ 3 giây là vào luồng học; bấm nhanh thì mở trang Vào học.
   const { p, bind } = useHold(startFlow, 3000, () => go('/vao-hoc'));
   return (
@@ -135,9 +138,9 @@ function Side({ base }: { base: string }) {
             <div className="sm mut">+{pearlText(pearlRule.focusDay)} khi đủ {pearlRule.focusGoal} phút Focus mỗi ngày</div>
           </div>
         </div>
-        <div className="sm mut flex g6" style={{ padding: '0 6px' }}>
-          <Lock size={13} /> Dữ liệu ở trên máy này
-        </div>
+        <a href="#/cai-dat/tai-khoan" className="sm mut flex g6" style={{ padding: '0 6px' }}>
+          {acc.session ? <Cloud size={13} /> : <Lock size={13} />} {acc.session ? syncText() : 'Dữ liệu ở trên máy này'}
+        </a>
       </div>
     </aside>
   );

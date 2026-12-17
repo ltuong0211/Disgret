@@ -7,9 +7,11 @@ import {
   blockSites, energies, feels, formatAny, formats, habitPresets, labelOf, langs, lengths, levels, moments, motives, needFromFeels, nevers, type Opt, scrollBands, scrollMid, sources, sports, themes, tones,
 } from '../data/options';
 import { app, useApp } from '../data/store';
+import { useAccount } from '../logic/account';
 import { pickClips } from '../logic/clips';
 import { askNotif, notifState } from '../logic/flow';
 import { step1, step3 } from '../logic/voice';
+import { AccountModal } from './Account';
 import { importIcs, WeekTemplate } from './Calendar';
 import { Chat } from './Chat';
 import { Chip, Chips, Dizzy, type Face, go, HoldButton, Info, OptRow, Sea, toggleIn } from './common';
@@ -168,6 +170,26 @@ const Frame = ({ title, sub, children, onNext, disabled, label = 'Tiếp tục',
 
 const fmt = (h: number) => `${h}`.replace('.', ',');
 
+/** Người đã có tài khoản thì lấy dữ liệu về, khỏi làm lại bộ câu hỏi. */
+function LoginLink() {
+  const acc = useAccount();
+  const [open, setOpen] = useState(false);
+  if (acc.session)
+    return (
+      <p className="sm mut" style={{ marginTop: 18 }}>
+        Đã đăng nhập {acc.session.email}.
+      </p>
+    );
+  return (
+    <>
+      <button className="link" style={{ marginTop: 18 }} onClick={() => setOpen(true)}>
+        Đã có tài khoản? Đăng nhập
+      </button>
+      {open && <AccountModal onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
 interface PageProps {
   step: Step;
   d: Draft;
@@ -207,13 +229,16 @@ function Page({ step, d, setD, p, up, next, name, retake }: PageProps) {
   switch (step) {
     case 'welcome':
       return (
-        <Frame title="Chào bạn, mình là Dizzy" sub="Mình giúp bạn bắt đầu học, và quay lại khi lỡ bị cuốn đi." onNext={next} disabled={!p.name.trim()} label={p.name.trim() ? `Bắt đầu với tên ${p.name.trim()}` : 'Nhập tên để bắt đầu'}>
-          <label className="f" style={{ maxWidth: 420, marginTop: 12 }}>
-            Mình gọi bạn là gì?
-            <input className="inp" autoFocus maxLength={20} value={p.name} placeholder="Tên hoặc biệt danh" autoComplete="off" onChange={(e) => up({ name: e.target.value })} />
-          </label>
-          <p className="sm mut">Tên chỉ lưu trên máy này. Không cần tài khoản.</p>
-        </Frame>
+        <>
+          <Frame title="Chào bạn, mình là Dizzy" sub="Mình giúp bạn bắt đầu học, và quay lại khi lỡ bị cuốn đi." onNext={next} disabled={!p.name.trim()} label={p.name.trim() ? `Bắt đầu với tên ${p.name.trim()}` : 'Nhập tên để bắt đầu'}>
+            <label className="f" style={{ maxWidth: 420, marginTop: 12 }}>
+              Mình gọi bạn là gì?
+              <input className="inp" autoFocus maxLength={20} value={p.name} placeholder="Tên hoặc biệt danh" autoComplete="off" onChange={(e) => up({ name: e.target.value })} />
+            </label>
+            <p className="sm mut">Không cần tài khoản. Tên chỉ lưu trên máy này, trừ khi bạn đăng nhập.</p>
+          </Frame>
+          <LoginLink />
+        </>
       );
     case 'source':
       return single('Bạn biết DisGret từ đâu?', 'Để nhóm biết nên kể về DisGret ở đâu.', sources, p.source, (source) => up({ source }));

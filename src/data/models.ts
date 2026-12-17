@@ -1,4 +1,4 @@
-// Dữ liệu của app. Mọi thứ lưu trong trình duyệt trên máy này (không tài khoản, không gửi đi đâu).
+// Dữ liệu của app. Mọi thứ lưu trong trình duyệt trên máy này (đăng nhập thì có thêm bản trên tài khoản, xem logic/cells.ts).
 // Tên trường giữ giống bản mobile để file .json xuất từ điện thoại nhập được vào đây.
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
