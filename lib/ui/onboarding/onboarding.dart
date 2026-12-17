@@ -15,6 +15,7 @@ import '../../logic/voice.dart';
 import '../../theme.dart';
 import '../calendar/calendar.dart';
 import '../focus/reel.dart';
+import '../settings/account.dart';
 import '../widgets/common.dart';
 import '../widgets/hold.dart';
 import 'chat.dart';
@@ -214,7 +215,7 @@ class _OnboardingState extends State<Onboarding> {
                         onChanged: (_) => setState(() {}),
                         onSubmitted: (_) => nameCtl.text.trim().isEmpty ? null : _saveName(),
                       ),
-                      Text('Tên chỉ lưu trên máy này. Không cần tài khoản.', style: context.tx.bodySmall),
+                      Text('Không cần tài khoản. Tên chỉ lưu trên máy này, trừ khi bạn đăng nhập.', style: context.tx.bodySmall),
                     ],
                   ),
                 ),
@@ -223,9 +224,29 @@ class _OnboardingState extends State<Onboarding> {
                 top: false,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                  child: BigButton(
-                    nameCtl.text.trim().isEmpty ? 'Nhập tên để bắt đầu' : 'Bắt đầu với tên ${nameCtl.text.trim()}',
-                    onPressed: nameCtl.text.trim().isEmpty ? null : _saveName,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      BigButton(
+                        nameCtl.text.trim().isEmpty ? 'Nhập tên để bắt đầu' : 'Bắt đầu với tên ${nameCtl.text.trim()}',
+                        onPressed: nameCtl.text.trim().isEmpty ? null : _saveName,
+                      ),
+                      const SizedBox(height: 4),
+                      ListenableBuilder(
+                        listenable: context.appRead.account,
+                        builder: (context, _) => switch (context.appRead.account.session) {
+                          // Người đã có tài khoản thì lấy dữ liệu về, khỏi làm lại bộ câu hỏi.
+                          null => TextButton(
+                            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AccountScreen(welcome: true))),
+                            child: Text(
+                              'Đã có tài khoản? Đăng nhập',
+                              style: TextStyle(color: t.ink, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          final s => Text('Đã đăng nhập ${s.email}.', style: context.tx.bodySmall),
+                        },
+                      ),
+                    ],
                   ),
                 ),
               ),

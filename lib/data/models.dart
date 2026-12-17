@@ -1,9 +1,11 @@
-// Dữ liệu của app. Mọi thứ lưu trong một file JSON trên máy (không tài khoản, không mạng).
+// Dữ liệu của app. Mọi thứ lưu trong một file JSON trên máy (đăng nhập thì có thêm bản trên tài khoản, xem logic/cells.dart).
 import 'dart:math';
 
 String newId() => '${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}${Random().nextInt(1 << 20).toRadixString(36)}';
 
 int _goal(Object? v) => v is num ? v.round().clamp(1, 99) : 1;
+/// Giờ có thể đến từ web (UTC, có Z) hoặc từ máy này: luôn đổi về giờ máy để tính đúng ngày.
+DateTime _time(Object? v) => DateTime.parse(v as String).toLocal();
 List<String> _strs(Object? v) => (v as List?)?.map((e) => e.toString()).toList() ?? [];
 
 class Profile {
@@ -222,7 +224,7 @@ class Task {
     title: j['title'] as String,
     dueKey: j['dueKey'] as String,
     minutes: j['minutes'] as int?,
-    doneAt: j['doneAt'] == null ? null : DateTime.parse(j['doneAt'] as String),
+    doneAt: j['doneAt'] == null ? null : _time(j['doneAt']),
     goal: _goal(j['goal']),
     unit: (j['unit'] ?? '') as String,
     count: (j['count'] as num? ?? 0).toInt(),
@@ -318,7 +320,7 @@ class FocusLog {
   final int pauses;
   Map<String, Object?> toJson() => {'start': start.toIso8601String(), 'planned': planned, 'done': done, 'label': label, 'pauses': pauses};
   static FocusLog fromJson(Map<String, Object?> j) => FocusLog(
-    start: DateTime.parse(j['start'] as String),
+    start: _time(j['start']),
     planned: j['planned'] as int,
     done: j['done'] as int,
     label: (j['label'] ?? '') as String,

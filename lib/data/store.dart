@@ -7,6 +7,8 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../logic/account.dart';
+import '../logic/cells.dart';
 import '../logic/clip_store.dart';
 import '../logic/clips.dart';
 import 'day.dart';
@@ -87,6 +89,13 @@ class AppState extends ChangeNotifier {
   ClipLibrary? library;
   Recommender? _rec;
 
+  /// Sổ ghi mốc để đồng bộ tài khoản, lưu chung file với dữ liệu nên không bao giờ lệch nhau.
+  Journal journal = Journal();
+  late final account = Account(this);
+
+  /// Gọi sau mỗi lần sửa có gì đó cần đồng bộ (không gọi khi nhận dữ liệu từ tài khoản).
+  VoidCallback? afterChange;
+
   Recommender get rec => _rec ??= Recommender(library!, clipState);
 
   // ---------- Lưu, tải ----------
@@ -103,7 +112,9 @@ class AppState extends ChangeNotifier {
     _file = File('${dir.path}/disgret.json');
     if (await _file!.exists()) {
       try {
-        fromJson(jsonDecode(await _file!.readAsString()) as Map<String, Object?>);
+        final j = jsonDecode(await _file!.readAsString()) as Map<String, Object?>;
+        fromJson(j);
+        if (j['sync'] case final Map<String, Object?> sync) journal = Journal.fromJson(sync);
       } catch (_) {
         // File hỏng: giữ bản sao để không mất dữ liệu, rồi bắt đầu lại.
         await _file!.copy('${_file!.path}.broken');
@@ -181,17 +192,50 @@ class AppState extends ChangeNotifier {
   }
 
   void changed() {
+    final hit = touch(journal, this, now().millisecondsSinceEpoch);
     notifyListeners();
+    _saveSoon();
+    if (hit) afterChange?.call();
+  }
+
+  void _saveSoon() {
     if (!persist || _file == null) return;
     _saveTimer?.cancel();
     _saveTimer = Timer(const Duration(milliseconds: 250), flush);
   }
 
-  Future<void> flush() async {
+  Future<void> _writing = Future.value();
+
+  /// Ghi lần lượt, không để hai lần ghi chồng lên cùng một file tạm.
+  Future<void> flush() => _writing = _writing.then((_) => _write(), onError: (_) => _write());
+  Future<void> _write() async {
     if (_file == null) return;
     final tmp = File('${_file!.path}.tmp');
-    await tmp.writeAsString(jsonEncode(toJson()));
+    await tmp.writeAsString(jsonEncode({...toJson(), 'sync': journal.toJson()}));
     await tmp.rename(_file!.path);
+  }
+
+  /// Nhận dữ liệu đã gộp từ tài khoản. Có ô hỏng thì ném lỗi và không đổi gì trên máy.
+  void receive(Cells cells) {
+    applyCells(this, cells);
+    journal.cells = cells;
+    notifyListeners();
+    _saveSoon();
+  }
+
+  /// Xoá dữ liệu khỏi máy này mà không xoá trên tài khoản. Giữ cài đặt riêng của máy.
+  void forget() {
+    fromJson({
+      'profile':
+          (Profile()
+                ..blocked = profile.blocked
+                ..notifAllowed = profile.notifAllowed
+                ..themeMode = profile.themeMode)
+              .toJson(),
+    });
+    journal = Journal();
+    notifyListeners();
+    _saveSoon();
   }
 
   Future<File> exportFile() async {

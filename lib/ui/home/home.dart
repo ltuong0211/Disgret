@@ -12,20 +12,7 @@ import '../settings/settings.dart';
 import '../widgets/common.dart';
 
 /// Icon được lưu dưới dạng mã số; tra lại trong danh sách icon cố định để giữ tree-shaking.
-const habitIcons = <IconData>[
-  Icons.check_circle_outline,
-  Icons.timer_outlined,
-  Icons.menu_book_outlined,
-  Icons.water_drop_outlined,
-  Icons.fitness_center,
-  Icons.directions_run,
-  Icons.bedtime_outlined,
-  Icons.self_improvement,
-  Icons.edit_note,
-  Icons.language,
-  Icons.music_note_outlined,
-  Icons.cleaning_services_outlined,
-];
+final habitIcons = habitIconNames.values.toList(growable: false);
 
 IconData habitIcon(Habit h) {
   for (final i in [...habitIcons, ...habitPresets.map((p) => p.icon)]) {

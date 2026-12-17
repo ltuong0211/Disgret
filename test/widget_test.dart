@@ -67,7 +67,11 @@ void main() {
     ClipCache.instance = ClipCache(() async => dir); // flutter_test chặn mạng: mọi lượt tải đều lỗi
     var done = false;
     await t.pumpWidget(DisGretApp(state: s));
-    navKey.currentState!.push(MaterialPageRoute<void>(builder: (_) => ReelScreen(clips: [s.library!.clips.first], onDone: () => done = true)));
+    navKey.currentState!.push(
+      MaterialPageRoute<void>(
+        builder: (_) => ReelScreen(clips: [s.library!.clips.first], onDone: () => done = true),
+      ),
+    );
     // Đọc ghi file là việc thật, nên phải xen kẽ thời gian thật với khung hình giả.
     for (var i = 0; i < 20; i++) {
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
@@ -102,6 +106,36 @@ void main() {
     await t.tap(find.text('Thêm việc'));
     await t.pump(const Duration(milliseconds: 500));
     expect((s.tasks.last.title, s.tasks.last.goal, s.tasks.last.unit), ('Làm đề', 7, 'lần'));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('màn chào có chỗ đăng nhập; tạo tài khoản thì thấy rõ cái gì được lưu, cái gì ở lại máy', (t) async {
+    t.view.physicalSize = const Size(360, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final s = seeded(onboarded: false);
+    await t.pumpWidget(DisGretApp(state: s));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.text('Đã có tài khoản? Đăng nhập'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 500));
+    await t.tap(find.widgetWithText(BigButton, 'Đăng nhập'));
+    await t.pump();
+    expect(find.text('Nhập email trước nhé.'), findsOneWidget);
+    await t.ensureVisible(find.text('Tạo tài khoản'));
+    await t.pump();
+    await t.tap(find.text('Tạo tài khoản'));
+    await t.pump();
+    expect(find.textContaining('Tâm trạng và những gì bạn viết về nó'), findsOneWidget);
+    await t.enterText(find.byType(TextField).at(0), 'a@example.com');
+    await t.enterText(find.byType(TextField).at(1), 'ngan');
+    await t.pump(const Duration(milliseconds: 500)); // ô nhập tự cuộn cho thấy con trỏ
+    await t.ensureVisible(find.text('Đồng ý và tạo tài khoản'));
+    await t.pump();
+    await t.tap(find.text('Đồng ý và tạo tài khoản'));
+    await t.pump();
+    expect(find.text('Mật khẩu cần ít nhất 8 ký tự.'), findsOneWidget);
+    expect(s.account.session, isNull);
     expect(t.takeException(), isNull);
   });
 

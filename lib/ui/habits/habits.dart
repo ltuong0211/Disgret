@@ -786,7 +786,8 @@ class _HabitSheetState extends State<_HabitSheet> {
               onPressed: () {
                 final n = name.text.trim();
                 if (n.isEmpty) return;
-                final e = widget.edit;
+                // Tìm lại theo id: dữ liệu từ tài khoản có thể vừa thay bản ghi trong lúc bảng này mở.
+                final e = app.habits.where((h) => h.id == widget.edit?.id).firstOrNull;
                 if (e == null) {
                   app.addHabit(
                     Habit(
