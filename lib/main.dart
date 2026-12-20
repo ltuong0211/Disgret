@@ -4,6 +4,7 @@ import 'app.dart';
 import 'data/store.dart';
 import 'logic/focus.dart';
 import 'logic/reminders.dart';
+import 'release.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +15,6 @@ Future<void> main() async {
   try {
     payload = await Reminders.init();
   } catch (_) {}
-  await state.account.start();
+  if (accountsOn) await state.account.start();
   runApp(DisGretApp(state: state, launchPayload: payload));
 }

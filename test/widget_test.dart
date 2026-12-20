@@ -5,6 +5,7 @@ import 'package:disgret/data/models.dart';
 import 'package:disgret/data/store.dart';
 import 'package:disgret/logic/clip_store.dart';
 import 'package:disgret/logic/clips.dart';
+import 'package:disgret/release.dart';
 import 'package:disgret/ui/focus/reel.dart';
 import 'package:disgret/ui/widgets/common.dart';
 import 'package:flutter/material.dart';
@@ -109,7 +110,34 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('bản phát hành không có đăng nhập: màn chào và Cài đặt không nhắc tới tài khoản', (t) async {
+    t.view.physicalSize = const Size(360, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final login = RegExp('đăng nhập|tài khoản', caseSensitive: false);
+    await t.pumpWidget(DisGretApp(state: seeded(onboarded: false)));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining(login), findsNothing);
+    await t.pumpWidget(DisGretApp(state: seeded()));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.byTooltip('Cài đặt'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.text('Giọng của Dizzy'), findsOneWidget);
+    expect(find.textContaining(login), findsNothing);
+    await t.scrollUntilVisible(find.text('Quyền riêng tư'), 300, scrollable: find.byType(Scrollable).first);
+    await t.pump();
+    await t.tap(find.text('Quyền riêng tư'));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.textContaining('lưu trong máy này'), findsOneWidget);
+    expect(find.textContaining('Muốn giữ lại, dùng Xuất dữ liệu'), findsOneWidget);
+    expect(find.textContaining(login), findsNothing);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('màn chào có chỗ đăng nhập; tạo tài khoản thì thấy rõ cái gì được lưu, cái gì ở lại máy', (t) async {
+    accountsOn = true;
+    addTearDown(() => accountsOn = false);
     t.view.physicalSize = const Size(360, 640);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);

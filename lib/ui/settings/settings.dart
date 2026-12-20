@@ -13,6 +13,7 @@ import '../calendar/calendar.dart';
 import '../focus/focus.dart';
 import '../onboarding/onboarding.dart';
 import '../widgets/common.dart';
+import '../../release.dart';
 import 'account.dart';
 
 void _push(BuildContext c, Widget w) => Navigator.of(c).push(MaterialPageRoute<void>(builder: (_) => w));
@@ -67,7 +68,8 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
         ),
-        _group(context, 'Tài khoản', [
+        if (accountsOn)
+          _group(context, 'Tài khoản', [
           _row(
             context,
             Icons.cloud_outlined,
@@ -230,13 +232,15 @@ class SettingsScreen extends StatelessWidget {
     context: context,
     builder: (c) => AlertDialog(
       title: const Text('Quyền riêng tư'),
-      content: const SingleChildScrollView(
+      content: SingleChildScrollView(
         child: Text(
-          'Không đăng nhập thì thói quen, việc, tâm trạng, lịch đều lưu trong máy này, không gửi lên mạng.\n\n'
-          'Đăng nhập thì tên, hồ sơ động lực, thói quen, việc, lịch, lịch sử Focus, ngọc trai và đồ đã đổi có thêm một bản trên Firebase của Google ở Singapore, để các máy của bạn dùng chung. Tâm trạng thì không gửi đi đâu, dù có đăng nhập hay không.\n\n'
-          'Clip động lực nằm trên kho Firebase của Google, nên cần mạng để xem clip mới. Kho chỉ thấy máy bạn tải clip nào, không biết bạn là ai trong DisGret.\n\n'
-          'Khoảng dừng 10 giây dùng dịch vụ Hỗ trợ tiếp cận của Android chỉ để biết tên app đang mở trong giờ Focus. Dizzy không đọc nội dung màn hình.\n\n'
-          'Xoá app là mất những gì chỉ có trên máy. Muốn giữ lại, dùng Xuất dữ liệu.',
+          '${accountsOn
+                  ? 'Không đăng nhập thì thói quen, việc, tâm trạng, lịch đều lưu trong máy này, không gửi lên mạng.\n\n'
+                        'Đăng nhập thì tên, hồ sơ động lực, thói quen, việc, lịch, lịch sử Focus, ngọc trai và đồ đã đổi có thêm một bản trên Firebase của Google ở Singapore, để các máy của bạn dùng chung. Tâm trạng thì không gửi đi đâu, dù có đăng nhập hay không.\n\n'
+                  : 'Thói quen, việc, tâm trạng, lịch đều lưu trong máy này, không gửi lên mạng.\n\n'}'
+              'Clip động lực nằm trên kho Firebase của Google, nên cần mạng để xem clip mới. Kho chỉ thấy máy bạn tải clip nào, không biết bạn là ai trong DisGret.\n\n'
+                  'Khoảng dừng 10 giây dùng dịch vụ Hỗ trợ tiếp cận của Android chỉ để biết tên app đang mở trong giờ Focus. Dizzy không đọc nội dung màn hình.\n\n'
+                  'Xoá app là mất những gì chỉ có trên máy. Muốn giữ lại, dùng Xuất dữ liệu.',
         ),
       ),
       actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Đã hiểu'))],

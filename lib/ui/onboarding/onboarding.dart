@@ -15,6 +15,7 @@ import '../../logic/reminders.dart';
 import '../../logic/voice.dart';
 import '../../theme.dart';
 import '../focus/reel.dart';
+import '../../release.dart';
 import '../settings/account.dart';
 import '../widgets/common.dart';
 import '../widgets/hold.dart';
@@ -206,7 +207,7 @@ class _OnboardingState extends State<Onboarding> {
                         onChanged: (_) => setState(() {}),
                         onSubmitted: (_) => nameCtl.text.trim().isEmpty ? null : _saveName(),
                       ),
-                      Text('Không cần tài khoản. Tên chỉ lưu trên máy này, trừ khi bạn đăng nhập.', style: context.tx.bodySmall),
+                      Text(accountsOn ? 'Không cần tài khoản. Tên chỉ lưu trên máy này, trừ khi bạn đăng nhập.' : 'Tên chỉ lưu trên máy này.', style: context.tx.bodySmall),
                     ],
                   ),
                 ),
@@ -222,9 +223,10 @@ class _OnboardingState extends State<Onboarding> {
                         nameCtl.text.trim().isEmpty ? 'Nhập tên để bắt đầu' : 'Bắt đầu với tên ${nameCtl.text.trim()}',
                         onPressed: nameCtl.text.trim().isEmpty ? null : _saveName,
                       ),
-                      const SizedBox(height: 4),
-                      ListenableBuilder(
-                        listenable: context.appRead.account,
+                      if (accountsOn) const SizedBox(height: 4),
+                      if (accountsOn)
+                        ListenableBuilder(
+                          listenable: context.appRead.account,
                         builder: (context, _) => switch (context.appRead.account.session) {
                           // Người đã có tài khoản thì lấy dữ liệu về, khỏi làm lại bộ câu hỏi.
                           null => TextButton(
