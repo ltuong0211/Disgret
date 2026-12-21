@@ -14,6 +14,7 @@ import '../../providers/app_providers.dart';
 import '../../theme/web_theme.dart';
 import '../account/web_account_cards.dart';
 import '../away/tab_presence.dart';
+import '../eval/web_eval_card.dart';
 import '../data/web_onboarding.dart';
 import '../data/web_prefs_repository.dart';
 import '../shell/web_tabs.dart';
@@ -31,7 +32,7 @@ class WebSettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final narrow = MediaQuery.sizeOf(context).width < WebConfig.narrowBreakpoint;
     const account = [WebAccountCard(), WebProfileCard(), _NameCard(), _MinutesCard(), _SetupCard()];
-    const device = [_LookCard(), _AwayCard()];
+    const device = [_LookCard(), _AwayCard(), WebEvalCard()];
     return WebPage(
       title: WebStrings.settingsTitle,
       children: [

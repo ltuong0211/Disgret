@@ -166,3 +166,12 @@ Profile box, phone-bound key `diji_settings` (not synced): new keys with default
 tone value `persistent` (Kiên trì) is never the default. Key `diji_reactions` (not phone-bound, not
 synced, at most 200 records) holds the local measurements; `diji_copy_last` the last sentence used per
 situation and tone. See [dizzy-notifications.md](dizzy-notifications.md).
+
+## Evaluation (spec 039, ADR-0027)
+
+- Events, local only and never synced: `focus_paused` (time = when the pause began; meta
+  `sessionId`, `seconds`; id `pause-<sessionId>-<ms>`) and `motivation_rating` (meta `pair`,
+  `phase` = `before` | `after`, `score` 1–5; id `<pair>-<phase>`).
+- Profile key `eval_participant` (`code`, `joinedAt`): set by "Tham gia đánh giá", removed by
+  "Thôi tham gia" and at sign-out; not synced.
+- Export format `disgret-eval/1` and the R1–R4 rules: `lib/data/eval_metrics.dart`.

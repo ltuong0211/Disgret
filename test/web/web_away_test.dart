@@ -127,6 +127,19 @@ void main() {
       expect(entries(), isEmpty);
     });
 
+    test('spec 039: a pause is logged when it ends, with how long it lasted', () async {
+      final c = started();
+      wait(const Duration(minutes: 3));
+      final paused = now;
+      c.read(focusSessionProvider.notifier).togglePause();
+      wait(const Duration(minutes: 4, seconds: 30));
+      c.read(focusSessionProvider.notifier).togglePause();
+      await Future<void>.delayed(Duration.zero);
+      final pause = EventRepository().getAll().singleWhere((e) => e.type == EventType.focusPaused);
+      expect(pause.time, paused);
+      expect(pause.meta[FocusPausedMeta.seconds], 270);
+    });
+
     test('the phone choice events are not written', () {
       final c = started();
       leaveFor(c, const Duration(minutes: 2));
@@ -438,6 +451,48 @@ void main() {
     expect(player.createdAssets, hasLength(1), reason: 'exactly one clip');
     expect(entries().single.action, AwayAction.reel);
     expect(EventRepository().getAll().where((e) => e.type == EventType.reelWatched), hasLength(1));
+  });
+
+  testWidgets('spec 039: a participant rates motivation before and after the clip', (tester) async {
+    final player = FakeVideoPlayerPlatform();
+    VideoPlayerPlatform.instance = player;
+    await Hive.box<dynamic>('profile')
+        .put('eval_participant', {'code': 'P-TEST', 'joinedAt': DateTime(2026).toIso8601String()});
+    await openRunning(tester, reels: const [_clip]);
+    await away(tester, const Duration(minutes: 2));
+    await tester.tap(find.text('Xem reels lấy động lực'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Lúc này bạn muốn học cỡ nào?'), findsOneWidget);
+    expect(player.createdAssets, isEmpty, reason: 'the clip waits for the answer');
+
+    await tester.tap(find.byKey(const ValueKey('motivation-2')));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(player.playingAssets, hasLength(1));
+    player.complete('https://clips.test/clips/cloud1.mp4');
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text('Còn bây giờ thì sao?'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('motivation-4')));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text('Còn bây giờ thì sao?'), findsNothing);
+    final answers = EventRepository().getAll().where((e) => e.type == EventType.motivationRating);
+    expect({for (final e in answers) e.meta['phase']: e.meta['score']}, {'before': 2, 'after': 4});
+    expect(answers.map((e) => e.meta['pair']).toSet(), hasLength(1));
+  });
+
+  testWidgets('spec 039: without taking part, the clip opens with no question', (tester) async {
+    VideoPlayerPlatform.instance = FakeVideoPlayerPlatform();
+    await openRunning(tester, reels: const [_clip]);
+    await away(tester, const Duration(minutes: 2));
+    await tester.tap(find.text('Xem reels lấy động lực'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Lúc này bạn muốn học cỡ nào?'), findsNothing);
+    expect(find.text('Một clip, rồi học tiếp'), findsOneWidget);
   });
 
   testWidgets('a clip the browser cannot open still offers "Quay lại học"', (tester) async {

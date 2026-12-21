@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DisGret · Bảng đánh giá R1–R4</title>
+<!-- 8.3 Evaluation dashboard (spec 039). Shows tools/eval_dashboard/cohort.js, which
+     tool/eval/build_cohort.dart writes from the evaluation files. Every rule is computed there,
+     in Dart; this page only draws. Opens from disk, no server and no network. -->
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f6f5f1;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --neutral: #b4b4b4;
+  --good: #0aac23;
+  --good-text: #006c10;
+  --critical: #dc3c3d;
+  --warn-bg: #fff4d6;
+  --warn-ink: #6b4a00;
+  --accent: #1f3238;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --neutral: #5e5e5e;
+    --good-text: #53c556; --warn-bg: #3a2f12; --warn-ink: #f5d27a; --accent: #cfe3e8;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --neutral: #5e5e5e;
+  --good-text: #53c556; --warn-bg: #3a2f12; --warn-ink: #f5d27a; --accent: #cfe3e8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root {
+  min-height: 100vh; background: var(--page); color: var(--text-primary);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 28px 32px 48px;
+}
+.wrap { max-width: 1280px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end;
+  justify-content: space-between; margin-bottom: 18px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 17px; margin: 0 0 2px; }
+.sub { color: var(--text-secondary); font-size: 14px; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.seg { display: inline-flex; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: var(--text-secondary); font: inherit;
+  font-size: 14px; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface-1); font-weight: 600; }
+.seg button:focus-visible, .ghost:focus-visible, th button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.ghost { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+  font: inherit; font-size: 14px; border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+.banner { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 10px 14px;
+  font-size: 14px; margin-bottom: 18px; display: flex; gap: 10px; align-items: flex-start; }
+.banner b { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.kpi .v { font-size: 28px; font-weight: 700; }
+.kpi .l { color: var(--text-secondary); font-size: 13px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 20px; margin-bottom: 16px; }
+.grid2 { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid2 .card { margin-bottom: 0; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin: 8px 0 4px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+svg text { fill: var(--text-secondary); font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+svg .ink { fill: var(--text-primary); }
+svg .strong { fill: var(--text-primary); font-weight: 600; font-size: 13px; }
+.status { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.status.met { color: var(--good-text); }
+.status.miss { color: var(--critical); }
+.status.na { color: var(--text-secondary); font-weight: 500; }
+details { margin-top: 10px; font-size: 13px; }
+summary { cursor: pointer; color: var(--text-secondary); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; white-space: nowrap; position: sticky; top: 0; background: var(--surface-1); }
+th button { all: unset; cursor: pointer; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: color-mix(in srgb, var(--series-1) 6%, transparent); }
+.scroll { max-height: 560px; overflow: auto; }
+.pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px;
+  border: 1px solid var(--border); color: var(--text-secondary); margin-left: 6px; }
+.tip { position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1);
+  font-size: 12.5px; padding: 7px 10px; border-radius: 8px; max-width: 280px; z-index: 10;
+  opacity: 0; transition: opacity .08s; }
+.method { columns: 2; column-gap: 32px; font-size: 14px; }
+.method p { break-inside: avoid; margin: 0 0 10px; }
+.empty { color: var(--text-secondary); padding: 24px 0; text-align: center; }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid2 { grid-template-columns: 1fr; }
+  .method { columns: 1; }
+  .viz-root { padding: 18px 14px 40px; }
+}
+@media (forced-colors: active) { .seg button[aria-pressed="true"] { outline: 2px solid; } }
+</style>
+<script src="cohort.js"></script>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Bảng đánh giá DisGret · R1–R4</h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Nguồn dữ liệu" id="sourceSeg">
+        <button data-src="all">Tất cả</button>
+        <button data-src="real">Người dùng thật</button>
+        <button data-src="sim">Mô phỏng</button>
+      </div>
+      <button class="ghost" id="themeBtn" aria-label="Đổi giao diện sáng/tối">Sáng / Tối</button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="note" hidden></div>
+  <section class="kpis" id="kpis" aria-label="Tổng quan"></section>
+
+  <section class="card" aria-labelledby="t-crit">
+    <h2 id="t-crit">Các tiêu chí so với mục tiêu</h2>
+    <div class="sub">Thanh: tỉ lệ người dùng đạt quy tắc riêng của tiêu chí, trên số người đủ dữ liệu. Vạch đứng: mục tiêu trong báo cáo.</div>
+    <div id="critChart"></div>
+    <details><summary>Xem bảng số liệu</summary><div id="critTable"></div></details>
+  </section>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="t-r1">
+      <h2 id="t-r1">R1 · Khi Dizzy hiện lúc quay lại tab, người dùng chọn gì</h2>
+      <div class="sub">Mọi lần màn quay lại hiện ra (rời tab Focus quá 20 giây).</div>
+      <div class="legend" id="r1Legend"></div>
+      <div id="r1Chart"></div>
+      <details><summary>Xem bảng số liệu</summary><div id="r1Table"></div></details>
+    </section>
+    <section class="card" aria-labelledby="t-r21">
+      <h2 id="t-r21">R2.1 · Muốn học cỡ nào, trước và sau một clip (1–5)</h2>
+      <div class="sub" id="r21Sub"></div>
+      <div class="legend" id="r21Legend"></div>
+      <div id="r21Chart"></div>
+      <details><summary>Xem bảng số liệu</summary><div id="r21Table"></div></details>
+    </section>
+    <section class="card" aria-labelledby="t-r31">
+      <h2 id="t-r31">R3.1 · Rời tab Focus bao lâu thì quay lại</h2>
+      <div class="sub">Số lần rời tab có Dizzy hiện, theo thời gian vắng mặt. Mốc tiêu chí: 5 phút.</div>
+      <div id="r31Chart"></div>
+      <details><summary>Xem bảng số liệu</summary><div id="r31Table"></div></details>
+    </section>
+    <section class="card" aria-labelledby="t-r42">
+      <h2 id="t-r42">R4.2 · Phút tập trung: tuần đầu so với 7 ngày gần nhất</h2>
+      <div class="sub">Mỗi chấm là một người dùng từ 14 ngày trở lên. Trên đường chéo: tuần gần nhất bằng hoặc hơn tuần đầu.</div>
+      <div id="r42Chart"></div>
+      <details><summary>Xem bảng số liệu</summary><div id="r42Table"></div></details>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="t-people" style="margin-top:16px">
+    <h2 id="t-people">Từng người tham gia</h2>
+    <div class="sub">✓ đạt quy tắc của tiêu chí · ✗ chưa đạt · – chưa đủ dữ liệu để tính. Bấm tiêu đề cột để sắp xếp.</div>
+    <div class="scroll" id="people"></div>
+  </section>
+
+  <section class="card" aria-labelledby="t-method">
+    <h2 id="t-method">Cách tính trên bản web</h2>
+    <div class="method" id="method"></div>
+  </section>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+</div>
+
+<script>
+(() => {
+  const C = window.COHORT;
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const pct = (x) => x == null ? '–' : Math.round(x * 100) + '%';
+  const fmt1 = (x) => x == null ? '–' : x.toFixed(2).replace('.', ',');
+  const tip = $('tip');
+  const NAMES = {
+    'R1': 'R1 · Chọn quay lại học trên màn Dizzy',
+    'R2.2': 'R2.2 · Bắt đầu học trong 10 phút quanh giờ đã hẹn',
+    'R3.1': 'R3.1 · Rời tab, quay lại trong 5 phút',
+    'R3.2': 'R3.2 · Nghỉ xong quay lại đúng hẹn ≥ 70%',
+    'R4.1': 'R4.1 · Chạy hết giờ ở ≥ 60% phiên',
+    'R4.2': 'R4.2 · Tuần gần nhất ≥ tuần đầu (≥ 14 ngày)',
+  };
+
+  if (!C) {
+    document.querySelector('.wrap').insertAdjacentHTML('beforeend',
+      '<p class="empty">Chưa có cohort.js. Chạy <code>dart run tool/eval/build_cohort.dart</code> rồi mở lại trang.</p>');
+    return;
+  }
+
+  let source = C.real.participantCount > 0 ? 'all' : 'sim';
+
+  function el(tag, attrs = {}, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function text(parent, x, y, s, attrs = {}) {
+    const t = el('text', { x, y, ...attrs }, parent);
+    t.textContent = s;
+    return t;
+  }
+  function showTip(e, html) {
+    tip.innerHTML = html;
+    tip.style.opacity = 1;
+    const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + pad, y = e.clientY + pad;
+    if (x + w > innerWidth - 8) x = e.clientX - w - pad;
+    if (y + h > innerHeight - 8) y = e.clientY - h - pad;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  const hideTip = () => { tip.style.opacity = 0; };
+  function hover(node, html) {
+    node.addEventListener('mousemove', (e) => showTip(e, html));
+    node.addEventListener('mouseleave', hideTip);
+  }
+  function svgBox(container, w, h, label) {
+    container.innerHTML = '';
+    const s = el('svg', { viewBox: `0 0 ${w} ${h}`, width: '100%', role: 'img', 'aria-label': label });
+    container.appendChild(s);
+    return s;
+  }
+  function table(container, head, rows, numCols = []) {
+    container.innerHTML = '<table><thead><tr>' +
+      head.map((h, i) => `<th class="${numCols.includes(i) ? 'num' : ''}">${h}</th>`).join('') +
+      '</tr></thead><tbody>' +
+      rows.map(r => '<tr>' + r.map((c, i) => `<td class="${numCols.includes(i) ? 'num' : ''}">${c}</td>`).join('') + '</tr>').join('') +
+      '</tbody></table>';
+  }
+  function statusHtml(met, hasData) {
+    if (!hasData) return '<span class="status na">– Chưa đủ dữ liệu</span>';
+    return met ? '<span class="status met">✓ Đạt</span>' : '<span class="status miss">✗ Chưa đạt</span>';
+  }
+  function legend(container, items) {
+    container.innerHTML = items.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('');
+  }
+
+  function render() {
+    const R = C[source];
+    document.querySelectorAll('#sourceSeg button').forEach(b =>
+      b.setAttribute('aria-pressed', b.dataset.src === source));
+
+    const simN = C.sim.participantCount, realN = C.real.participantCount;
+    const banner = $('banner');
+    if (source !== 'real' && simN > 0) {
+      banner.hidden = false;
+      banner.innerHTML = `<span aria-hidden="true">⚠</span><span><b>Đang xem dữ liệu mô phỏng.</b> ` +
+        `${simN} người dùng do AI đóng vai theo 10 kiểu tính cách để chạy thử hệ thống đo` +
+        (source === 'all' ? `, cùng ${realN} người dùng thật` : '') +
+        `. Số liệu mô phỏng chỉ để kiểm tra cách đo, không phải kết quả khảo sát.</span>`;
+    } else banner.hidden = true;
+
+    const gen = new Date(C.generatedAt);
+    $('subtitle').textContent =
+      `${R.participantCount} người tham gia · ${R.sessions} phiên Focus · ` +
+      `${Math.round(R.focusMinutes / 60)} giờ tập trung · cập nhật ${gen.toLocaleString('vi-VN')}`;
+
+    if (R.participantCount === 0) {
+      ['kpis','critChart','critTable','r1Chart','r1Table','r21Chart','r21Table','r31Chart','r31Table','r42Chart','r42Table','people']
+        .forEach(id => $(id).innerHTML = '');
+      $('critChart').innerHTML = '<p class="empty">Chưa có file nào từ nguồn này. Đặt file đánh giá vào eval/exports rồi chạy lại build_cohort.</p>';
+      $('r1Legend').innerHTML = $('r21Legend').innerHTML = $('r21Sub').innerHTML = '';
+      return;
+    }
+
+    // KPIs
+    const met = R.criteria.filter(c => c.met).length + (R.r21.met ? 1 : 0);
+    const counted = R.criteria.filter(c => c.eligible > 0).length + (R.r21.before != null ? 1 : 0);
+    const kpis = [
+      [R.participantCount, 'người tham gia'],
+      [R.sessions, 'phiên Focus đã lưu'],
+      [Math.round(R.focusMinutes / 60).toLocaleString('vi-VN'), 'giờ tập trung'],
+      [`${met}/${counted}`, 'tiêu chí đạt mục tiêu'],
+    ];
+    $('kpis').innerHTML = kpis.map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+    drawCriteria(R);
+    drawR1(R);
+    drawR21(R);
+    drawR31(R);
+    drawR42(R);
+    drawPeople(R);
+  }
+
+  function drawCriteria(R) {
+    const rows = R.criteria;
+    const W = 1200, rowH = 46, top = 26, labelW = 400, statusW = 150, barX = labelW + 12;
+    const barW = W - barX - statusW - 70;
+    const H = top + rows.length * rowH + rowH + 10;
+    const s = svgBox($('critChart'), W, H, 'Tỉ lệ đạt từng tiêu chí so với mục tiêu');
+    // grid
+    for (const t of [0, .25, .5, .75, 1]) {
+      const x = barX + t * barW;
+      el('line', { x1: x, x2: x, y1: top - 6, y2: H - 8, stroke: 'var(--grid)' }, s);
+      text(s, x, top - 12, Math.round(t * 100) + '%', { 'text-anchor': 'middle' });
+    }
+    rows.forEach((c, i) => {
+      const y = top + i * rowH + 8;
+      text(s, 0, y + 17, NAMES[c.code] || c.code, { class: 'strong' });
+      text(s, 0, y + 33, `${c.passed}/${c.eligible} người đủ dữ liệu`);
+      const share = c.share ?? 0;
+      const w = Math.max(c.share == null ? 0 : 4, share * barW);
+      const bar = el('rect', { x: barX, y: y + 6, width: w, height: 18, rx: 4, fill: 'var(--series-1)' }, s);
+      const tx = barX + c.target * barW;
+      el('line', { x1: tx, x2: tx, y1: y + 1, y2: y + 29, stroke: 'var(--text-primary)', 'stroke-width': 2 }, s);
+      // Keep the value clear of the target line.
+      const lx = Math.abs(barX + w - tx) < 40 ? Math.max(barX + w, tx) + 8 : barX + w + 8;
+      text(s, lx, y + 20, pct(c.share), { class: 'ink' });
+      const hit = el('rect', { x: barX, y: y, width: barW, height: 32, fill: 'transparent' }, s);
+      hover(hit, `<b>${NAMES[c.code]}</b><br>${c.passed} trên ${c.eligible} người đạt (${pct(c.share)})<br>Mục tiêu ≥ ${pct(c.target)}`);
+      const fo = el('foreignObject', { x: W - statusW, y: y + 4, width: statusW, height: 26 }, s);
+      fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml">${statusHtml(c.met, c.eligible > 0)}</div>`;
+      void bar;
+    });
+    // R2.1 row, on its own 1–5 scale
+    const y = top + rows.length * rowH + 8;
+    const r = R.r21;
+    text(s, 0, y + 17, 'R2.1 · Điểm muốn học tăng sau clip (1–5)', { class: 'strong' });
+    text(s, 0, y + 33, `${r.participants} người có cặp điểm trước/sau`);
+    if (r.before != null) {
+      const sx = (v) => barX + (v - 1) / 4 * barW;
+      el('line', { x1: sx(r.before), x2: sx(r.after), y1: y + 15, y2: y + 15, stroke: 'var(--axis)', 'stroke-width': 2 }, s);
+      el('circle', { cx: sx(r.before), cy: y + 15, r: 7, fill: 'var(--series-1)', stroke: 'var(--surface-1)', 'stroke-width': 2 }, s);
+      el('circle', { cx: sx(r.after), cy: y + 15, r: 7, fill: 'var(--series-2)', stroke: 'var(--surface-1)', 'stroke-width': 2 }, s);
+      text(s, sx(r.before) - 12, y + 19, 'trước ' + fmt1(r.before), { 'text-anchor': 'end', class: 'ink' });
+      text(s, sx(r.after) + 12, y + 19, 'sau ' + fmt1(r.after) + ` (+${fmt1(r.after - r.before)})`, { class: 'ink' });
+      const fo = el('foreignObject', { x: W - statusW, y: y + 4, width: statusW, height: 26 }, s);
+      fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml">${statusHtml(r.met, true)}</div>`;
+    } else {
+      const fo = el('foreignObject', { x: W - statusW, y: y + 4, width: statusW, height: 26 }, s);
+      fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml">${statusHtml(false, false)}</div>`;
+    }
+    table($('critTable'), ['Tiêu chí', 'Đủ dữ liệu', 'Đạt', 'Tỉ lệ', 'Mục tiêu', 'Kết quả'],
+      [...rows.map(c => [NAMES[c.code], c.eligible, c.passed, pct(c.share), '≥ ' + pct(c.target), statusHtml(c.met, c.eligible > 0)]),
+       ['R2.1 · Điểm trước → sau clip', r.participants, '', r.before == null ? '–' : `${fmt1(r.before)} → ${fmt1(r.after)}`, `tăng ≥ ${fmt1(r.minRise)}`, statusHtml(r.met, r.before != null)]],
+      [1, 2, 3]);
+  }
+
+  function drawR1(R) {
+    const ch = R.choices, total = ch.study + ch.reel + ch.none;
+    const parts = [['study', 'Quay lại học', 'var(--series-1)'], ['reel', 'Xem 1 clip', 'var(--series-2)'], ['none', 'Không chọn (đóng / hết giờ)', 'var(--neutral)']];
+    legend($('r1Legend'), parts.map(([, l, c]) => [c, l]));
+    const W = 560, H = 96;
+    const s = svgBox($('r1Chart'), W, H, 'Tỉ lệ các lựa chọn trên màn Dizzy');
+    let x = 0;
+    parts.forEach(([k, l, c]) => {
+      const w = total ? ch[k] / total * W : 0;
+      if (w <= 0) return;
+      const r = el('rect', { x: x + (x ? 1 : 0), y: 14, width: Math.max(0, w - (x ? 2 : 0)), height: 34, rx: 4, fill: c }, s);
+      hover(r, `<b>${l}</b><br>${ch[k]} lần · ${pct(ch[k] / total)}`);
+      if (w > 60) text(s, x + 8, 72, pct(ch[k] / total), { class: 'strong' });
+      x += w;
+    });
+    text(s, 0, 92, `Tổng ${total} lần màn quay lại hiện ra`);
+    table($('r1Table'), ['Lựa chọn', 'Số lần', 'Tỉ lệ'], parts.map(([k, l]) => [l, ch[k], pct(total ? ch[k] / total : null)]), [1, 2]);
+  }
+
+  function drawR21(R) {
+    const r = R.r21, b = r.beforeHistogram, a = r.afterHistogram;
+    $('r21Sub').textContent = r.before == null ? 'Chưa có câu trả lời.' :
+      `Trung bình theo người: ${fmt1(r.before)} → ${fmt1(r.after)} · ${b.reduce((x, y) => x + y, 0)} cặp câu trả lời của ${r.participants} người.`;
+    legend($('r21Legend'), [['var(--series-1)', 'Trước clip'], ['var(--series-2)', 'Sau clip']]);
+    const W = 560, H = 230, left = 36, bottom = 30, top = 10;
+    const s = svgBox($('r21Chart'), W, H, 'Phân bố điểm muốn học trước và sau clip');
+    const max = Math.max(1, ...b, ...a);
+    const ph = H - bottom - top, gw = (W - left) / 5, bw = Math.min(34, gw / 2 - 6);
+    for (const t of [0, .5, 1]) {
+      const y = top + ph - t * ph;
+      el('line', { x1: left, x2: W, y1: y, y2: y, stroke: t === 0 ? 'var(--axis)' : 'var(--grid)' }, s);
+      text(s, left - 6, y + 4, Math.round(t * max), { 'text-anchor': 'end' });
+    }
+    for (let i = 0; i < 5; i++) {
+      const cx = left + gw * i + gw / 2;
+      [[b[i], 'var(--series-1)', -1, 'Trước clip'], [a[i], 'var(--series-2)', 1, 'Sau clip']].forEach(([v, c, side, l]) => {
+        const h = v / max * ph;
+        const x = side < 0 ? cx - bw - 1 : cx + 1;
+        if (h > 0) el('path', { d: roundTop(x, top + ph - h, bw, h, 4), fill: c }, s);
+        const hit = el('rect', { x, y: top, width: bw, height: ph, fill: 'transparent' }, s);
+        hover(hit, `<b>Mức ${i + 1}</b> · ${l}<br>${v} câu trả lời`);
+      });
+      text(s, cx, H - 10, 'Mức ' + (i + 1), { 'text-anchor': 'middle' });
+    }
+    table($('r21Table'), ['Mức', 'Trước clip', 'Sau clip'], [0, 1, 2, 3, 4].map(i => [i + 1, b[i], a[i]]), [1, 2]);
+  }
+
+  function roundTop(x, y, w, h, r) {
+    r = Math.min(r, h, w / 2);
+    return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+  }
+
+  function drawR31(R) {
+    const v = R.returnBuckets, labels = ['dưới 1 phút', '1–5 phút', '5–15 phút', 'trên 15 phút'];
+    const total = v.reduce((x, y) => x + y, 0);
+    const W = 560, H = 210, left = 92, rowH = 40, top = 10;
+    const s = svgBox($('r31Chart'), W, H, 'Số lần rời tab theo thời gian vắng mặt');
+    const max = Math.max(1, ...v), bw = W - left - 80;
+    v.forEach((n, i) => {
+      const y = top + i * rowH;
+      text(s, left - 10, y + 20, labels[i], { 'text-anchor': 'end' });
+      const w = n / max * bw;
+      if (w > 0) el('rect', { x: left, y: y + 6, width: Math.max(4, w), height: 22, rx: 4, fill: 'var(--series-1)' }, s);
+      text(s, left + w + 8, y + 22, `${n} · ${pct(total ? n / total : null)}`, { class: 'ink' });
+      const hit = el('rect', { x: left, y, width: bw + 70, height: rowH - 4, fill: 'transparent' }, s);
+      hover(hit, `<b>${labels[i]}</b><br>${n} lần (${pct(total ? n / total : null)})`);
+    });
+    el('line', { x1: left, x2: left + bw, y1: top + 2 * rowH - 3, y2: top + 2 * rowH - 3, stroke: 'var(--text-primary)', 'stroke-dasharray': '4 4' }, s);
+    text(s, left, H - 8, `${pct(total ? (v[0] + v[1]) / total : null)} số lần rời tab quay lại trong 5 phút (trên vạch đứt)`, { class: 'ink' });
+    table($('r31Table'), ['Thời gian vắng', 'Số lần', 'Tỉ lệ'], v.map((n, i) => [labels[i], n, pct(total ? n / total : null)]), [1, 2]);
+  }
+
+  function drawR42(R) {
+    const pts = R.participants.filter(p => p.r42.passes != null);
+    const W = 560, H = 300, left = 48, bottom = 40, top = 12, right = 12;
+    const s = svgBox($('r42Chart'), W, H, 'Phút tập trung tuần đầu so với tuần gần nhất');
+    const max = Math.max(60, ...pts.map(p => Math.max(p.r42.firstWeek, p.r42.lastWeek)));
+    const nice = Math.ceil(max * 1.08 / 200) * 200;
+    const sx = (v) => left + v / nice * (W - left - right);
+    const sy = (v) => H - bottom - v / nice * (H - bottom - top);
+    for (const t of [0, .25, .5, .75, 1]) {
+      const v = t * nice;
+      el('line', { x1: left, x2: W - right, y1: sy(v), y2: sy(v), stroke: t === 0 ? 'var(--axis)' : 'var(--grid)' }, s);
+      text(s, left - 6, sy(v) + 4, Math.round(v), { 'text-anchor': 'end' });
+      text(s, sx(v), H - bottom + 16, Math.round(v), { 'text-anchor': 'middle' });
+    }
+    text(s, (W + left) / 2, H - 6, 'Phút tuần đầu', { 'text-anchor': 'middle' });
+    const yl = text(s, 12, (H - bottom) / 2, 'Phút 7 ngày gần nhất', { 'text-anchor': 'middle', transform: `rotate(-90 12 ${(H - bottom) / 2})` });
+    void yl;
+    el('line', { x1: sx(0), y1: sy(0), x2: sx(nice), y2: sy(nice), stroke: 'var(--text-secondary)', 'stroke-dasharray': '5 5' }, s);
+    text(s, sx(nice) - 4, sy(nice * .86) + 4, 'bằng tuần đầu', { 'text-anchor': 'end' });
+    pts.forEach(p => {
+      const c = el('circle', { cx: sx(p.r42.firstWeek), cy: sy(p.r42.lastWeek), r: 5.5, fill: 'var(--series-1)', 'fill-opacity': .85, stroke: 'var(--surface-1)', 'stroke-width': 2 }, s);
+      const who = p.persona ? `${p.persona.alias} · ${p.persona.archetype}` : p.participant;
+      hover(c, `<b>${p.participant}</b> ${who !== p.participant ? '· ' + who : ''}<br>Tuần đầu ${p.r42.firstWeek} phút → gần nhất ${p.r42.lastWeek} phút<br>${p.r42.passes ? '✓ giữ được hoặc tăng' : '✗ giảm'}`);
+    });
+    const pass = pts.filter(p => p.r42.passes).length;
+    table($('r42Table'), ['Mã', 'Tuần đầu (phút)', '7 ngày gần nhất (phút)', 'Kết quả'],
+      pts.map(p => [p.participant, p.r42.firstWeek, p.r42.lastWeek, p.r42.passes ? '✓' : '✗']), [1, 2]);
+    void pass;
+  }
+
+  let sortKey = 'participant', sortDir = 1;
+  function drawPeople(R) {
+    const cell = (c) => c.passes == null ? `<span class="status na">– ${c.n ? pct(c.rate) : ''}</span>` :
+      `<span class="status ${c.passes ? 'met' : 'miss'}">${c.passes ? '✓' : '✗'} ${pct(c.rate)}</span>`;
+    const cols = [
+      ['participant', 'Mã', p => p.participant, p => `${p.participant}${p.source === 'sim' ? '<span class="pill">mô phỏng</span>' : ''}`],
+      ['persona', 'Kiểu người dùng', p => p.persona ? p.persona.archetype : '', p => p.persona ? `<span title="${p.persona.about}">${p.persona.alias} · ${p.persona.level}<br><span class="sub">${p.persona.archetype}</span></span>` : '<span class="sub">người dùng thật</span>'],
+      ['days', 'Ngày', p => p.days, p => p.days, true],
+      ['sessions', 'Phiên', p => p.sessions, p => p.sessions, true],
+      ['focusMinutes', 'Phút', p => p.focusMinutes, p => p.focusMinutes, true],
+      ['r1', 'R1', p => p.r1.rate ?? -1, p => cell(p.r1)],
+      ['r21', 'R2.1 trước → sau', p => p.r21.after != null ? p.r21.after - p.r21.before : -9, p => p.r21.before == null ? '<span class="status na">–</span>' : `${fmt1(p.r21.before)} → ${fmt1(p.r21.after)}`],
+      ['r22', 'R2.2', p => p.r22.rate ?? -1, p => cell(p.r22)],
+      ['r31', 'R3.1', p => p.r31.rate ?? -1, p => cell(p.r31)],
+      ['r32', 'R3.2', p => p.r32.rate ?? -1, p => cell(p.r32)],
+      ['r41', 'R4.1', p => p.r41.rate ?? -1, p => cell(p.r41)],
+      ['r42', 'R4.2', p => p.r42.passes == null ? -1 : p.r42.passes ? 1 : 0, p => p.r42.passes == null ? '<span class="status na">–</span>' : `<span class="status ${p.r42.passes ? 'met' : 'miss'}">${p.r42.passes ? '✓' : '✗'} ${p.r42.firstWeek}→${p.r42.lastWeek}′</span>`],
+    ];
+    const col = cols.find(c => c[0] === sortKey) || cols[0];
+    const rows = [...R.participants].sort((a, b) => {
+      const x = col[2](a), y = col[2](b);
+      return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
+    });
+    $('people').innerHTML = '<table><thead><tr>' + cols.map(c =>
+      `<th class="${c[4] ? 'num' : ''}" aria-sort="${c[0] === sortKey ? (sortDir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-k="${c[0]}">${c[1]}${c[0] === sortKey ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('') +
+      '</tr></thead><tbody>' + rows.map(p => '<tr>' + cols.map(c => `<td class="${c[4] ? 'num' : ''}">${c[3](p)}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+    $('people').querySelectorAll('th button').forEach(b => b.addEventListener('click', () => {
+      if (sortKey === b.dataset.k) sortDir = -sortDir; else { sortKey = b.dataset.k; sortDir = 1; }
+      drawPeople(C[source]);
+    }));
+  }
+
+  const r = C.rules;
+  $('method').innerHTML = [
+    `<p><b>Nguồn số liệu.</b> Bản web ghi sự kiện ngay trên trình duyệt (Hive), không gửi lên máy chủ. Người tham gia bật “Tham gia đánh giá” trong Cài đặt và tự tải file <code>disgret-eval-&lt;mã&gt;.json</code> gửi cho nhóm. File chỉ có giờ, số phút, lựa chọn và điểm 1–5, không có tên, email, tên thói quen hay ghi chú. Chỉ tính dữ liệu từ ngày tham gia.</p>`,
+    `<p><b>R1.</b> Trên web, Reset Break là màn Dizzy hiện khi quay lại tab Focus sau hơn 20 giây. Một người đạt khi chọn “Quay lại học” ở ít nhất ${pct(r.r1StudyShare)} số lần màn này hiện (cần ≥ 2 lần).</p>`,
+    `<p><b>R2.1.</b> Khi đang tham gia, bấm “Xem reels lấy động lực” thì Dizzy hỏi “Lúc này bạn muốn học cỡ nào?” (1–5) trước clip và một lần nữa sau clip. Lấy trung bình của từng người rồi trung bình cả nhóm. Đạt khi tăng ≥ ${fmt1(r.r21MinRise)} điểm.</p>`,
+    `<p><b>R2.2.</b> Lời nhắc là giờ bắt đầu của thói quen có giờ cố định. Một giờ hẹn được tính là đáp ứng nếu có phiên bắt đầu từ 5 phút trước tới 10 phút sau. Chỉ tính những ngày có học, vì web không nhắc được khi trang đang đóng. Một người đạt khi đáp ứng ≥ ${pct(r.r22SlotShare)} số giờ hẹn (cần ≥ 3 giờ hẹn).</p>`,
+    `<p><b>R3.1.</b> Mỗi lần rời tab Focus đủ lâu để Dizzy hiện. Một người đạt khi quay lại trong ${r.r31ReturnMinutes} phút ở ≥ ${pct(r.r31ReturnShare)} số lần rời tab.</p>`,
+    `<p><b>R3.2.</b> Một lần “Tạm dừng” được tính là một lần nghỉ. Đúng hẹn nghĩa là bấm “Tiếp tục” trong ${r.r32BreakMinutes} phút, bằng độ dài “Nghỉ 5 phút” trên điện thoại. Một người đạt khi ≥ ${pct(r.r32OnTimeShare)} số lần nghỉ đúng hẹn (cần ≥ 2 lần).</p>`,
+    `<p><b>R4.1.</b> Một phiên được tính là hoàn thành khi phút tập trung bằng số phút đã đặt (cho phép lệch 5 giây). Một người đạt khi ≥ ${pct(r.r41CompleteShare)} số phiên hoàn thành (cần ≥ 3 phiên).</p>`,
+    `<p><b>R4.2.</b> Áp dụng cho người tham gia từ ${r.r42MinDays} ngày trở lên. So phút tập trung của 7 ngày đầu với 7 ngày trước khi tải file. Người bỏ app giữa chừng vẫn được tính, và tính là giảm.</p>`,
+  ].join('');
+
+  document.querySelectorAll('#sourceSeg button').forEach(b =>
+    b.addEventListener('click', () => { source = b.dataset.src; render(); }));
+  $('themeBtn').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+  render();
+})();
+</script>
+</body>
+</html>

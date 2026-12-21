@@ -1,0 +1,255 @@
+{
+  "schema": "disgret-eval/1",
+  "source": "sim",
+  "platform": "web",
+  "participant": "P-UG4R",
+  "joinedAt": "2026-12-04T18:00:00.000",
+  "exportedAt": "2026-12-20T21:09:00.000",
+  "persona": {
+    "alias": "Quỳnh",
+    "level": "ĐH năm 4",
+    "archetype": "Mê clip động lực",
+    "about": "Gần như luôn bấm xem clip, điểm động lực tăng rõ sau clip.",
+    "scheduled": true
+  },
+  "sessions": [
+    {
+      "start": "2026-12-04T21:33:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1500,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-07T21:40:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 498,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-09T19:34:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1073,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-10T20:24:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1499,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-10T22:07:59.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1499,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-12T21:41:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1499,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-13T20:47:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1498,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-14T18:34:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 594,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-15T21:27:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 863,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-18T20:01:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1499,
+      "habit": ""
+    }
+  ],
+  "away": [
+    {
+      "at": "2026-12-04T21:41:37.000",
+      "seconds": 149,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-07T21:46:37.000",
+      "seconds": 23,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-10T20:25:13.000",
+      "seconds": 41,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-10T22:18:51.000",
+      "seconds": 13,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-10T22:28:33.000",
+      "seconds": 340,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-12T21:50:13.000",
+      "seconds": 140,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-13T20:48:08.000",
+      "seconds": 53,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-14T18:35:35.000",
+      "seconds": 4,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-14T18:36:39.000",
+      "seconds": 113,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-14T18:36:58.000",
+      "seconds": 14,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-15T21:36:29.000",
+      "seconds": 5,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-15T21:41:04.000",
+      "seconds": 10,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-18T20:23:17.000",
+      "seconds": 17,
+      "prompted": false,
+      "action": null
+    }
+  ],
+  "pauses": [
+    {
+      "at": "2026-12-07T21:42:53.000",
+      "seconds": 574
+    },
+    {
+      "at": "2026-12-10T22:32:11.000",
+      "seconds": 268
+    }
+  ],
+  "ratings": [
+    {
+      "at": "2026-12-04T21:44:06.000",
+      "before": 2,
+      "after": 4
+    },
+    {
+      "at": "2026-12-07T21:47:00.000",
+      "before": 3,
+      "after": 5
+    },
+    {
+      "at": "2026-12-10T20:25:54.000",
+      "before": 3,
+      "after": 5
+    },
+    {
+      "at": "2026-12-10T22:34:13.000",
+      "before": 3,
+      "after": 5
+    }
+  ],
+  "slots": [
+    {
+      "at": "2026-12-04T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-05T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-06T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-07T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-08T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-09T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-10T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-11T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-12T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-13T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-14T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-15T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-16T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-17T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-18T21:30:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-19T21:30:00.000",
+      "habit": "h1"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "schema": "disgret-eval/1",
+  "source": "sim",
+  "platform": "web",
+  "participant": "P-RCFX",
+  "joinedAt": "2026-12-06T16:00:00.000",
+  "exportedAt": "2026-12-20T21:40:00.000",
+  "persona": {
+    "alias": "Long",
+    "level": "ĐH năm 3",
+    "archetype": "Ôn thi nước rút",
+    "about": "Tuần đầu dùng ít, gần thi thì học dày lên hẳn.",
+    "scheduled": true
+  },
+  "sessions": [
+    {
+      "start": "2026-12-08T20:26:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 871,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-08T20:59:31.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2698,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-11T18:05:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1498,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-11T18:46:58.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1498,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-12T20:01:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2698,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-13T20:05:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1214,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-13T21:53:14.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 1597,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-13T22:53:51.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2699,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-15T18:02:00.000",
+      "plannedMinutes": 60,
+      "focusedSeconds": 1828,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-16T19:33:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2699,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-16T21:02:59.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 1021,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-17T18:53:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 960,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-17T19:38:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2244,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-17T20:38:24.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2699,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-18T19:42:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 1219,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-18T20:41:19.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1500,
+      "habit": ""
+    }
+  ],
+  "away": [
+    {
+      "at": "2026-12-11T18:18:05.000",
+      "seconds": 5,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-12T20:43:10.000",
+      "seconds": 57,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-13T20:16:37.000",
+      "seconds": 417,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-13T20:17:40.000",
+      "seconds": 13,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-13T22:05:14.000",
+      "seconds": 85,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-13T23:03:17.000",
+      "seconds": 120,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-13T23:19:24.000",
+      "seconds": 10,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-13T23:34:01.000",
+      "seconds": 15,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-15T18:05:40.000",
+      "seconds": 14,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-15T18:31:10.000",
+      "seconds": 11,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-16T21:04:07.000",
+      "seconds": 85,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-16T21:18:52.000",
+      "seconds": 5,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-17T19:05:02.000",
+      "seconds": 17,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-18T19:44:49.000",
+      "seconds": 43,
+      "prompted": true,
+      "action": null
+    }
+  ],
+  "pauses": [
+    {
+      "at": "2026-12-08T20:26:45.000",
+      "seconds": 138
+    },
+    {
+      "at": "2026-12-08T20:26:47.000",
+      "seconds": 234
+    },
+    {
+      "at": "2026-12-11T18:29:54.000",
+      "seconds": 421
+    },
+    {
+      "at": "2026-12-11T18:55:47.000",
+      "seconds": 195
+    },
+    {
+      "at": "2026-12-13T20:06:15.000",
+      "seconds": 378
+    },
+    {
+      "at": "2026-12-13T20:11:48.000",
+      "seconds": 299
+    },
+    {
+      "at": "2026-12-13T20:25:02.000",
+      "seconds": 296
+    },
+    {
+      "at": "2026-12-17T19:00:32.000",
+      "seconds": 152
+    },
+    {
+      "at": "2026-12-17T20:15:10.000",
+      "seconds": 138
+    },
+    {
+      "at": "2026-12-17T20:40:23.000",
+      "seconds": 134
+    },
+    {
+      "at": "2026-12-17T21:09:54.000",
+      "seconds": 363
+    },
+    {
+      "at": "2026-12-17T21:22:52.000",
+      "seconds": 245
+    },
+    {
+      "at": "2026-12-18T19:52:15.000",
+      "seconds": 110
+    }
+  ],
+  "ratings": [
+    {
+      "at": "2026-12-13T20:23:34.000",
+      "before": 1,
+      "after": null
+    },
+    {
+      "at": "2026-12-16T21:05:32.000",
+      "before": 1,
+      "after": 3
+    }
+  ],
+  "slots": [
+    {
+      "at": "2026-12-06T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-07T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-08T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-09T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-10T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-11T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-12T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-13T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-14T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-15T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-16T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-17T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-18T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-19T20:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-20T20:00:00.000",
+      "habit": "h1"
+    }
+  ]
+}

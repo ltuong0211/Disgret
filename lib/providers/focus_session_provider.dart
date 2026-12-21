@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../data/habit_progress.dart';
+import '../data/models/event.dart';
 import '../data/models/habit.dart';
 import '../data/models/session.dart';
 import '../data/repositories/focus_session_store.dart';
@@ -468,7 +469,29 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     }
   }
 
+  /// Spec 039: one focus_paused event per pause, written when it ends (resumed or finished).
+  void _logPause() {
+    final since = _pausedAt;
+    final id = _sessionId;
+    _pausedAt = null;
+    if (since == null || id == null) return;
+    final seconds = ref.read(clockProvider)().difference(since).inSeconds;
+    unawaited(
+      ref
+          .read(eventRepositoryProvider)
+          .save(
+            Event(
+              id: 'pause-$id-${since.millisecondsSinceEpoch}',
+              type: EventType.focusPaused,
+              time: since,
+              meta: {FocusPausedMeta.sessionId: id, FocusPausedMeta.seconds: seconds},
+            ),
+          ),
+    );
+  }
+
   void _clearSessionMarks() {
+    _pausedAt = null;
     _pausedForReels = false;
     _breakEndsAt = null;
     _interventionCount = 0;
@@ -489,8 +512,12 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
     }
   }
 
+  /// Spec 039: when the web's "Tạm dừng" was pressed, so the pause can be logged as a break.
+  DateTime? _pausedAt;
+
   void _pause(FocusSessionTimer timer) {
     _blurredSince = null;
+    _pausedAt = ref.read(clockProvider)();
     timer.pause();
     _setScreenAwake(false);
     state = _snapshot();
@@ -498,6 +525,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
   }
 
   void _resume(FocusSessionTimer timer) {
+    _logPause();
     timer.resume();
     _setScreenAwake(true);
     state = _snapshot();
@@ -539,6 +567,7 @@ class FocusSessionNotifier extends Notifier<FocusSessionState> {
   }
 
   void _finish({required bool onTime}) {
+    _logPause();
     final closing = _timer!.finish();
     if (closing != null) _logDistraction(closing);
 

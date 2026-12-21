@@ -1,0 +1,188 @@
+{
+  "schema": "disgret-eval/1",
+  "source": "sim",
+  "platform": "web",
+  "participant": "P-WV3Q",
+  "joinedAt": "2026-12-07T12:00:00.000",
+  "exportedAt": "2026-12-20T21:38:00.000",
+  "persona": {
+    "alias": "Uyên",
+    "level": "ĐH năm 1",
+    "archetype": "Ôn thi nước rút",
+    "about": "Tuần đầu dùng ít, gần thi thì học dày lên hẳn.",
+    "scheduled": true
+  },
+  "sessions": [
+    {
+      "start": "2026-12-08T17:56:00.000",
+      "plannedMinutes": 60,
+      "focusedSeconds": 3598,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-08T19:26:58.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2698,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-08T20:24:56.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 1307,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-08T21:36:43.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 1769,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-09T18:03:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2698,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-09T19:42:58.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2170,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-09T21:25:08.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 1364,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-11T18:04:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2698,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-16T19:38:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2699,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-17T18:05:00.000",
+      "plannedMinutes": 45,
+      "focusedSeconds": 2699,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-17T19:15:59.000",
+      "plannedMinutes": 60,
+      "focusedSeconds": 2003,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-17T20:01:22.000",
+      "plannedMinutes": 60,
+      "focusedSeconds": 3599,
+      "habit": ""
+    }
+  ],
+  "away": [
+    {
+      "at": "2026-12-08T21:54:11.000",
+      "seconds": 24,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-09T18:17:11.000",
+      "seconds": 4,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-09T21:27:30.000",
+      "seconds": 119,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-09T21:45:18.000",
+      "seconds": 76,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-16T20:03:54.000",
+      "seconds": 192,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-17T20:22:18.000",
+      "seconds": 16,
+      "prompted": false,
+      "action": null
+    }
+  ],
+  "pauses": [
+    {
+      "at": "2026-12-08T19:57:23.000",
+      "seconds": 388
+    },
+    {
+      "at": "2026-12-08T20:40:27.000",
+      "seconds": 151
+    },
+    {
+      "at": "2026-12-17T19:25:38.000",
+      "seconds": 120
+    },
+    {
+      "at": "2026-12-17T20:18:14.000",
+      "seconds": 120
+    }
+  ],
+  "ratings": [],
+  "slots": [
+    {
+      "at": "2026-12-07T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-08T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-09T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-10T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-11T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-14T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-15T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-16T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-17T18:00:00.000",
+      "habit": "h1"
+    },
+    {
+      "at": "2026-12-18T18:00:00.000",
+      "habit": "h1"
+    }
+  ]
+}

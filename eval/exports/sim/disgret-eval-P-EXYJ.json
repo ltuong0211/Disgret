@@ -1,0 +1,83 @@
+{
+  "schema": "disgret-eval/1",
+  "source": "sim",
+  "platform": "web",
+  "participant": "P-EXYJ",
+  "joinedAt": "2026-11-26T12:00:00.000",
+  "exportedAt": "2026-12-20T21:09:00.000",
+  "persona": {
+    "alias": "Ngọc",
+    "level": "THPT lớp 11",
+    "archetype": "Dùng thử vài ngày",
+    "about": "Cài thử, dùng vài buổi rồi bỏ.",
+    "scheduled": false
+  },
+  "sessions": [
+    {
+      "start": "2026-11-27T20:58:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1499,
+      "habit": ""
+    },
+    {
+      "start": "2026-11-28T21:41:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 393,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-01T20:23:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 543,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-03T20:33:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1498,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-03T21:38:58.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1499,
+      "habit": ""
+    }
+  ],
+  "away": [
+    {
+      "at": "2026-11-27T21:14:44.000",
+      "seconds": 13,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-11-27T21:19:57.000",
+      "seconds": 97,
+      "prompted": true,
+      "action": null
+    },
+    {
+      "at": "2026-12-03T21:39:58.000",
+      "seconds": 258,
+      "prompted": true,
+      "action": "study"
+    }
+  ],
+  "pauses": [
+    {
+      "at": "2026-11-28T21:42:57.000",
+      "seconds": 151
+    },
+    {
+      "at": "2026-12-03T21:48:23.000",
+      "seconds": 139
+    },
+    {
+      "at": "2026-12-03T22:03:38.000",
+      "seconds": 217
+    }
+  ],
+  "ratings": [],
+  "slots": []
+}

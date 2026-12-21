@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/web_core_strings.dart';
+import '../../providers/app_providers.dart';
 import '../../providers/focus_session_provider.dart';
 import '../../services/time_format.dart';
 import '../../theme/web_theme.dart';
@@ -17,6 +18,8 @@ import '../data/web_away_log.dart';
 import '../data/web_dates.dart';
 import '../dizzy/dizzy_expression.dart';
 import '../dizzy/dizzy_view.dart';
+import '../eval/eval_participant.dart';
+import '../eval/web_motivation_ask.dart';
 import '../web_config.dart';
 import '../widgets/web_button.dart';
 import 'web_return_clip.dart';
@@ -82,6 +85,15 @@ class _ReturnViewState extends ConsumerState<_ReturnView> {
   /// The clip being shown, or null on the face.
   WebClip? _clip;
 
+  /// Spec 039: the evaluation question on screen, or null.
+  MotivationPhase? _asking;
+
+  /// The clip waiting for the first answer.
+  WebClip? _waiting;
+
+  /// Both answers around one clip share this.
+  String _pair = '';
+
   late final CurvedAnimation _fade = CurvedAnimation(
     parent: widget.animation,
     curve: WebConfig.ease,
@@ -110,7 +122,43 @@ class _ReturnViewState extends ConsumerState<_ReturnView> {
 
   void _watch(WebClip clip) {
     widget.route.onChoose(AwayAction.reel);
-    setState(() => _clip = clip);
+    if (ref.read(evalParticipantProvider) == null) {
+      setState(() => _clip = clip);
+      return;
+    }
+    _pair = 'rate-${ref.read(clockProvider)().millisecondsSinceEpoch}';
+    setState(() {
+      _waiting = clip;
+      _asking = MotivationPhase.before;
+    });
+  }
+
+  /// The clip ended or the student went back: ask again only after a first question.
+  void _clipDone() {
+    if (_pair.isEmpty) {
+      widget.route.onDone();
+      return;
+    }
+    setState(() {
+      _clip = null;
+      _asking = MotivationPhase.after;
+    });
+  }
+
+  void _answer(int? score) {
+    final phase = _asking!;
+    if (score != null) {
+      logMotivationRating(ref, pair: _pair, phase: phase, score: score);
+    }
+    if (phase == MotivationPhase.before) {
+      setState(() {
+        _asking = null;
+        _clip = _waiting;
+        _waiting = null;
+      });
+    } else {
+      widget.route.onDone();
+    }
   }
 
   @override
@@ -128,9 +176,11 @@ class _ReturnViewState extends ConsumerState<_ReturnView> {
           // otherwise walk out of the page, and Escape with it.
           const SingleActivator(LogicalKeyboardKey.tab): () => _move(forward: true),
           const SingleActivator(LogicalKeyboardKey.tab, shift: true): () => _move(forward: false),
-          const SingleActivator(LogicalKeyboardKey.escape): clip == null
+          const SingleActivator(LogicalKeyboardKey.escape): _asking != null
+              ? () => _answer(null)
+              : clip == null
               ? _study
-              : widget.route.onDone,
+              : _clipDone,
         },
         child: FadeTransition(
           opacity: _fade,
@@ -139,9 +189,11 @@ class _ReturnViewState extends ConsumerState<_ReturnView> {
             child: Center(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(WebSpacing.gutterNarrow),
-                child: clip == null
+                child: _asking != null
+                    ? WebMotivationAsk(phase: _asking!, onAnswer: _answer)
+                    : clip == null
                     ? _face(context)
-                    : WebReturnClip(clip: clip, onDone: widget.route.onDone),
+                    : WebReturnClip(clip: clip, onDone: _clipDone),
               ),
             ),
           ),

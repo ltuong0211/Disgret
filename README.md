@@ -43,6 +43,15 @@ chạy nhanh hơn 24 giờ thì app sẽ xoá sớm ảnh của chính họ kh�
 **Hướng phát triển (chưa làm):** camera ngay trong app như bảng thiết kế `Camera`; widget màn hình
 chính kiểu Locket.
 
+## Đo số liệu đánh giá (spec 039)
+
+Bản web tự đo các tiêu chí R1–R4 của báo cáo. Người dùng bật **Cài đặt › Tham gia đánh giá DisGret**,
+dùng app như bình thường, rồi bấm **Tải file đánh giá** và gửi file `.json` cho nhóm. Không có gì
+được gửi tự động ([ADR-0027](docs/decisions/0027-local-evaluation-log-and-manual-export.md)). Nhóm
+bỏ các file vào `eval/exports/real/`, chạy `dart run tool/eval/build_cohort.dart`, rồi mở
+`tools/eval_dashboard/index.html`. Muốn chạy thử với người dùng mô phỏng (có nhãn riêng trên bảng):
+`dart run tool/eval/simulate.dart`. Cách tính từng tiêu chí: [specs/039-eval-metrics/spec.md](specs/039-eval-metrics/spec.md).
+
 ## 4 tính năng nối với nhau
 
 ```text

@@ -79,3 +79,7 @@ test/firestore_rules/node_modules/
 /ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-57x57@*.png
 /ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-72x72@*.png
 /ios/Runner/Assets.xcassets/LaunchBackground.imageset/
+
+# Spec 039: evaluation files from real students and the dashboard data built from them.
+/eval/exports/real/
+/tools/eval_dashboard/cohort.js

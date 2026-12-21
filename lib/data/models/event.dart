@@ -15,6 +15,14 @@ enum EventType {
   /// Written by the web only and never synced.
   tabAway('tab_away'),
 
+  /// Spec 039: a pause of a web Focus session ("Tạm dừng" to "Tiếp tục"); see [FocusPausedMeta].
+  /// Local only, never synced.
+  focusPaused('focus_paused'),
+
+  /// Spec 039: one answer to "Lúc này bạn muốn học cỡ nào?" around a clip, asked only while the
+  /// student takes part in the evaluation; see [MotivationRatingMeta]. Local only, never synced.
+  motivationRating('motivation_rating'),
+
   // Social reel events from before spec 002. Never logged any more; kept only so events stored
   // by older versions still parse ([fromValue] throws on unknown values).
   reelLiked('reel_liked'),
@@ -66,6 +74,28 @@ class TabAwayMeta {
 
   /// An [AwayAction] name, or absent when nothing was chosen.
   static const String action = 'action';
+}
+
+/// Meta keys of focus_paused (spec 039). The event time is when the pause began.
+class FocusPausedMeta {
+  FocusPausedMeta._();
+
+  static const String sessionId = 'sessionId';
+  static const String seconds = 'seconds';
+}
+
+/// Meta keys of motivation_rating (spec 039).
+class MotivationRatingMeta {
+  MotivationRatingMeta._();
+
+  /// Both answers around one clip share this id.
+  static const String pair = 'pair';
+
+  /// `before` or `after` the clip.
+  static const String phase = 'phase';
+
+  /// 1 to 5.
+  static const String score = 'score';
 }
 
 /// Tên các khoá trong meta của sự kiện session_distracted.

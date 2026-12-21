@@ -1,0 +1,193 @@
+{
+  "schema": "disgret-eval/1",
+  "source": "sim",
+  "platform": "web",
+  "participant": "P-LVL7",
+  "joinedAt": "2026-12-08T15:00:00.000",
+  "exportedAt": "2026-12-20T21:28:00.000",
+  "persona": {
+    "alias": "Hà",
+    "level": "ĐH năm 2",
+    "archetype": "Mê clip động lực",
+    "about": "Gần như luôn bấm xem clip, điểm động lực tăng rõ sau clip.",
+    "scheduled": false
+  },
+  "sessions": [
+    {
+      "start": "2026-12-08T21:52:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1499,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-08T22:52:59.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1500,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-12T21:52:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1195,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-12T22:24:55.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1500,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-14T21:58:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1500,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-15T19:56:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1498,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-15T21:09:58.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1042,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-15T21:57:20.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1498,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-16T23:28:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1006,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-17T20:18:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1498,
+      "habit": ""
+    },
+    {
+      "start": "2026-12-19T22:36:00.000",
+      "plannedMinutes": 25,
+      "focusedSeconds": 1498,
+      "habit": ""
+    }
+  ],
+  "away": [
+    {
+      "at": "2026-12-08T21:55:30.000",
+      "seconds": 7,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-08T22:55:38.000",
+      "seconds": 127,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-08T23:11:26.000",
+      "seconds": 238,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-08T23:13:45.000",
+      "seconds": 4,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-12T21:55:50.000",
+      "seconds": 415,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-14T22:11:32.000",
+      "seconds": 104,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-14T22:18:56.000",
+      "seconds": 226,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-15T20:13:18.000",
+      "seconds": 692,
+      "prompted": true,
+      "action": "reel"
+    },
+    {
+      "at": "2026-12-15T21:26:30.000",
+      "seconds": 10,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-15T22:06:09.000",
+      "seconds": 36,
+      "prompted": true,
+      "action": "study"
+    },
+    {
+      "at": "2026-12-17T20:35:36.000",
+      "seconds": 4,
+      "prompted": false,
+      "action": null
+    },
+    {
+      "at": "2026-12-17T20:40:37.000",
+      "seconds": 10,
+      "prompted": false,
+      "action": null
+    }
+  ],
+  "pauses": [
+    {
+      "at": "2026-12-14T22:11:13.000",
+      "seconds": 163
+    },
+    {
+      "at": "2026-12-16T23:41:38.000",
+      "seconds": 396
+    },
+    {
+      "at": "2026-12-17T20:38:30.000",
+      "seconds": 223
+    },
+    {
+      "at": "2026-12-17T20:39:58.000",
+      "seconds": 89
+    }
+  ],
+  "ratings": [
+    {
+      "at": "2026-12-12T22:02:45.000",
+      "before": 2,
+      "after": 5
+    },
+    {
+      "at": "2026-12-14T22:22:42.000",
+      "before": 3,
+      "after": 5
+    },
+    {
+      "at": "2026-12-15T20:24:50.000",
+      "before": 2,
+      "after": 5
+    }
+  ],
+  "slots": []
+}
