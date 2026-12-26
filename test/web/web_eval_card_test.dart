@@ -6,7 +6,6 @@ import 'package:focus_app/web/shell/web_shell.dart';
 import 'package:focus_app/web/shell/web_tabs.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive/hive.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../test_helpers.dart';
 import 'web_test_helpers.dart';
