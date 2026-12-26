@@ -52,6 +52,15 @@ bỏ các file vào `eval/exports/real/`, chạy `dart run tool/eval/build_cohor
 `tools/eval_dashboard/index.html`. Muốn chạy thử với người dùng mô phỏng (có nhãn riêng trên bảng):
 `dart run tool/eval/simulate.dart`. Cách tính từng tiêu chí: [specs/039-eval-metrics/spec.md](specs/039-eval-metrics/spec.md).
 
+Xuất bảng ra một file để gửi hoặc mở ngoại tuyến:
+
+```bash
+python3 tool/eval/export_html.py bang-danh-gia.html
+python3 tool/eval/export_xlsx.py tools/eval_dashboard/cohort.js bang-danh-gia.xlsx   # cần openpyxl
+```
+
+File Excel hiện chỉ chứa dữ liệu **mô phỏng**.
+
 ## 4 tính năng nối với nhau
 
 ```text
